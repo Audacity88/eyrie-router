@@ -1,0 +1,172 @@
+{
+  "contract": "PK-C1-proposal",
+  "synthetic": true,
+  "assumptions": ["Q1: unscoped recommendations allowed", "Q4: retain existing free/local plan exemptions", "Q5: normalized workspace must equal bound workspace", "Q6: positive default/ceiling, server lifecycle defaults"],
+  "max_local_candidates_per_host": 3,
+  "projects": ["p-a", "p-open", "p-deny", "p-b", "p-missing", "p-limits", "p-no-models"],
+  "offerings": [
+    {"id": "paid-cli", "model": "m-a", "surface": "cli", "plans": ["Plan-A", "Plan-B"], "api": false},
+    {"id": "paid-web", "model": "m-a", "surface": "web", "plans": ["Plan-A"], "api": false},
+    {"id": "api", "model": "m-b", "surface": "api", "plans": [], "api": true},
+    {"id": "free", "model": "m-free", "surface": "web", "plans": [], "api": false},
+    {"id": "denied-1", "model": "m-denied-1", "surface": "local", "plans": [], "api": false, "installed": false, "host": "synthetic-host", "fit_score": 99},
+    {"id": "denied-2", "model": "m-denied-2", "surface": "local", "plans": [], "api": false, "installed": false, "host": "synthetic-host", "fit_score": 98},
+    {"id": "denied-3", "model": "m-denied-3", "surface": "local", "plans": [], "api": false, "installed": false, "host": "synthetic-host", "fit_score": 97},
+    {"id": "local-1", "model": "m-local-1", "surface": "local", "plans": [], "api": false, "installed": false, "host": "synthetic-host", "fit_score": 60},
+    {"id": "local-2", "model": "m-local-2", "surface": "local", "plans": [], "api": false, "installed": false, "host": "synthetic-host", "fit_score": 50},
+    {"id": "local-3", "model": "m-local-3", "surface": "local", "plans": [], "api": false, "installed": false, "host": "synthetic-host", "fit_score": 40},
+    {"id": "local-4", "model": "m-local-4", "surface": "local", "plans": [], "api": false, "installed": false, "host": "synthetic-host", "fit_score": 30},
+    {"id": "installed", "model": "m-local-0", "surface": "local", "plans": [], "api": false, "installed": true, "host": "synthetic-host", "fit_score": 0},
+    {"id": "installed-denied", "model": "m-denied-installed", "surface": "local", "plans": [], "api": false, "installed": true, "host": "synthetic-host", "fit_score": 0}
+  ],
+  "bindings": [
+    {"binding_ref": "bind-a", "binding_revision": "synthetic-v1", "project_id": "p-a", "workspace": "/synthetic/p-a", "policy": {"surfaces": ["cli", "local"], "models": ["m-a", "m-b", "m-local-0", "m-local-1", "m-local-2", "m-local-3", "m-local-4"], "only_plans": ["Plan-A"]}, "default_timeout_seconds": 300, "max_timeout_seconds": 600, "require_usage": true},
+    {"binding_ref": "bind-open", "binding_revision": "synthetic-v1", "project_id": "p-open", "workspace": "/synthetic/p-open", "policy": {"surfaces": null, "models": null, "only_plans": null}, "default_timeout_seconds": 300, "max_timeout_seconds": 600, "require_usage": false},
+    {"binding_ref": "bind-deny", "binding_revision": "synthetic-v1", "project_id": "p-deny", "workspace": "/synthetic/p-deny", "policy": {"surfaces": [], "models": null, "only_plans": null}, "default_timeout_seconds": 300, "max_timeout_seconds": 600, "require_usage": false},
+    {"binding_ref": "bind-b", "binding_revision": "synthetic-v1", "project_id": "p-b", "workspace": "/synthetic/p-b", "policy": {"surfaces": null, "models": null, "only_plans": null}, "default_timeout_seconds": 300, "max_timeout_seconds": 600, "require_usage": false},
+    {"binding_ref": "bind-a-conflict", "binding_revision": "synthetic-v1", "project_id": "p-a", "workspace": "/synthetic/p-a", "policy": {"surfaces": ["cli", "local"], "models": ["m-a", "m-b", "m-local-0", "m-local-1", "m-local-2", "m-local-3", "m-local-4"], "only_plans": ["Plan-A"]}, "default_timeout_seconds": 300, "max_timeout_seconds": 600, "require_usage": true},
+    {"binding_ref": "bind-missing", "binding_revision": "synthetic-v1", "project_id": "p-missing", "workspace": "/synthetic/p-missing", "policy": {"surfaces": null, "only_plans": null}, "default_timeout_seconds": 300, "max_timeout_seconds": 600, "require_usage": false},
+    {"binding_ref": "bind-missing-limits", "binding_revision": "synthetic-v1", "project_id": "p-limits", "workspace": "/synthetic/p-limits", "policy": {"surfaces": null, "models": null, "only_plans": null}, "max_timeout_seconds": 600, "require_usage": false},
+    {"binding_ref": "bind-no-models", "binding_revision": "synthetic-v1", "project_id": "p-no-models", "workspace": "/synthetic/p-no-models", "policy": {"surfaces": null, "models": [], "only_plans": null}, "default_timeout_seconds": 300, "max_timeout_seconds": 600, "require_usage": false}
+  ],
+  "cases": [
+    {
+      "id": "allowed-request-tightens",
+      "request": {"project_id": "p-a", "surfaces": ["cli"], "models": ["m-a"], "only_plans": null, "workspace": "/synthetic/p-a", "timeout_seconds": 120, "require_usage": false},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "allowed", "eligible_before_cap": ["paid-cli"], "candidates_after_cap": ["paid-cli"], "timeout_seconds": 120, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "restricted-disjoint-surfaces",
+      "request": {"project_id": "p-a", "surfaces": ["web"]},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "restricted", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "project_restricted", "timeout_seconds": 300, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "unknown-project",
+      "request": {"project_id": "p-unknown"},
+      "binding_matches": [],
+      "expected": {"state": "unknown", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "unknown_project"}
+    },
+    {
+      "id": "known-project-missing-binding",
+      "request": {"project_id": "p-a"},
+      "binding_matches": [],
+      "expected": {"state": "unknown", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "missing_binding"}
+    },
+    {
+      "id": "ambiguous-multiple-bindings",
+      "request": {"project_id": "p-a"},
+      "binding_matches": ["bind-a", "bind-a-conflict"],
+      "expected": {"state": "ambiguous", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "ambiguous_binding"}
+    },
+    {
+      "id": "ambiguous-conflicting-project",
+      "request": {"project_id": "p-a"},
+      "binding_matches": ["bind-b"],
+      "expected": {"state": "ambiguous", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "ambiguous_binding"}
+    },
+    {
+      "id": "unknown-incomplete-policy",
+      "request": {"project_id": "p-missing"},
+      "binding_matches": ["bind-missing"],
+      "expected": {"state": "unknown", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "missing_policy"}
+    },
+    {
+      "id": "unscoped-request-only",
+      "request": {"surfaces": ["web"], "only_plans": []},
+      "binding_matches": [],
+      "expected": {"state": "unscoped", "eligible_before_cap": ["free"], "candidates_after_cap": ["free"]}
+    },
+    {
+      "id": "request-empty-surfaces-is-unrestricted",
+      "request": {"project_id": "p-a", "surfaces": [], "models": ["m-a"]},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "allowed", "eligible_before_cap": ["paid-cli"], "candidates_after_cap": ["paid-cli"], "timeout_seconds": 300, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "project-empty-surfaces-denies-all",
+      "request": {"project_id": "p-deny"},
+      "binding_matches": ["bind-deny"],
+      "expected": {"state": "restricted", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "project_restricted", "timeout_seconds": 300, "require_usage": false, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "empty-model-intersection-denies-all",
+      "request": {"project_id": "p-a", "models": ["m-free"]},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "restricted", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "project_restricted", "timeout_seconds": 300, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "request-empty-models-invalid",
+      "request": {"project_id": "p-a", "models": []},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "invalid", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "invalid_models"}
+    },
+    {
+      "id": "different-plan-routes-do-not-widen",
+      "request": {"project_id": "p-a", "surfaces": ["cli"], "only_plans": ["Plan-B"], "have_plans": ["Plan-A", "Plan-B"]},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "restricted", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "project_restricted", "timeout_seconds": 300, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "empty-plans-preserve-free-local-assumption",
+      "request": {"project_id": "p-open", "models": ["m-a", "m-free", "m-local-0"], "only_plans": []},
+      "binding_matches": ["bind-open"],
+      "expected": {"state": "allowed", "eligible_before_cap": ["free", "installed"], "candidates_after_cap": ["free", "installed"], "timeout_seconds": 300, "require_usage": false, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "workspace-conflict-withholds",
+      "request": {"project_id": "p-a", "workspace": "/synthetic/other"},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "unknown", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "workspace_conflict"}
+    },
+    {
+      "id": "timeout-cannot-widen-project-ceiling",
+      "request": {"project_id": "p-a", "models": ["m-a"], "timeout_seconds": 900},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "allowed", "eligible_before_cap": ["paid-cli"], "candidates_after_cap": ["paid-cli"], "timeout_seconds": 600, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "zero-timeout-is-invalid",
+      "request": {"project_id": "p-a", "timeout_seconds": 0},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "invalid", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "invalid_limits"}
+    },
+    {
+      "id": "request-can-require-usage",
+      "request": {"project_id": "p-open", "models": ["m-free"], "require_usage": true},
+      "binding_matches": ["bind-open"],
+      "expected": {"state": "allowed", "eligible_before_cap": ["free"], "candidates_after_cap": ["free"], "timeout_seconds": 300, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "project-eligibility-before-host-cap",
+      "request": {"project_id": "p-a", "surfaces": ["local"], "models": null},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "allowed", "eligible_before_cap": ["local-1", "local-2", "local-3", "local-4", "installed"], "candidates_after_cap": ["local-1", "local-2", "local-3", "installed"], "timeout_seconds": 300, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "unknown-missing-limit-default",
+      "request": {"project_id": "p-limits"},
+      "binding_matches": ["bind-missing-limits"],
+      "expected": {"state": "unknown", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "missing_limits"}
+    },
+    {
+      "id": "project-empty-models-denies-all",
+      "request": {"project_id": "p-no-models"},
+      "binding_matches": ["bind-no-models"],
+      "expected": {"state": "restricted", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "project_restricted", "timeout_seconds": 300, "require_usage": false, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "api-plan-explicitly-permitted",
+      "request": {"project_id": "p-open", "models": ["m-b"], "only_plans": ["API (pay per use)"]},
+      "binding_matches": ["bind-open"],
+      "expected": {"state": "allowed", "eligible_before_cap": ["api"], "candidates_after_cap": ["api"], "timeout_seconds": 300, "require_usage": false, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    },
+    {
+      "id": "installed-does-not-bypass-project-models",
+      "request": {"project_id": "p-a", "models": ["m-denied-installed"]},
+      "binding_matches": ["bind-a"],
+      "expected": {"state": "restricted", "eligible_before_cap": [], "candidates_after_cap": [], "reason_code": "project_restricted", "timeout_seconds": 300, "require_usage": true, "cancel_grace_seconds": 10, "receipt_timeout_seconds": 5}
+    }
+  ]
+}

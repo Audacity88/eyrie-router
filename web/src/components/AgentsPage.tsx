@@ -1,0 +1,190 @@
+import { useState, useEffect, useCallback, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, Crown, User, Bot, RefreshCw } from "lucide-react";
+import type { HierarchyTree } from "../lib/types";
+import { fetchHierarchy } from "../lib/api";
+import { useData } from "../lib/DataContext";
+import BackendStoppedState from "./BackendStoppedState";
+
+// ─── Agent Card ───
+
+function AgentCard({ displayName, role, roleBadgeColor, roleIcon: RoleIcon, status, framework, project, onClick, disabled }: {
+  displayName: string;
+  role: string;
+  roleBadgeColor: string;
+  roleIcon: React.ComponentType<{ className?: string }>;
+  status: string;
+  framework: string;
+  project?: string;
+  onClick: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className="flex w-full items-center gap-4 rounded border border-border p-4 text-left text-xs transition-all hover:border-accent/30 hover:bg-surface-hover/30 disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      <div className={`flex h-9 w-9 items-center justify-center rounded-full shrink-0 ${
+        role === "commander" ? "bg-purple-500/20" : role === "captain" ? "bg-accent/10" : "bg-text-muted/10"
+      }`}>
+        <RoleIcon className={`h-4 w-4 ${
+          role === "commander" ? "text-purple-400" : role === "captain" ? "text-accent" : "text-text-muted"
+        }`} />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2">
+          <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${status === "running" ? "bg-green" : "bg-text-muted"}`} />
+          <span className="font-medium text-text truncate">{displayName}</span>
+          <span className={`rounded px-1.5 py-0.5 text-[9px] font-medium shrink-0 ${roleBadgeColor}`}>{role}</span>
+        </div>
+        <div className="flex items-center gap-2 mt-1 text-text-muted">
+          <span>{framework}</span>
+          {project && <><span className="text-border">|</span><span className="truncate">{project}</span></>}
+          <span className="text-border">|</span>
+          <span>{status}</span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
+// ─── Main Page ───
+
+export default function AgentsPage() {
+  const navigate = useNavigate();
+  const { backendDown, backendStarting } = useData();
+  const backendUnavailable = backendDown || backendStarting;
+  const [hierarchy, setHierarchy] = useState<HierarchyTree | null>(null);
+  const hierarchyRef = useRef<HierarchyTree | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const refresh = useCallback(async () => {
+    if (backendUnavailable) {
+      setLoading(false);
+      return;
+    }
+    try {
+      setLoading(true);
+      const data = await fetchHierarchy();
+      setHierarchy(data);
+      hierarchyRef.current = data;
+    } catch {
+      // silent — keep stale data
+    } finally {
+      setLoading(false);
+    }
+  }, [backendUnavailable]);
+
+  useEffect(() => {
+    if (backendUnavailable) return;
+    refresh();
+    const interval = setInterval(refresh, 15000);
+    return () => clearInterval(interval);
+  }, [refresh, backendUnavailable]);
+
+  if (backendUnavailable && !hierarchy) {
+    return <BackendStoppedState message="Start the backend to load agents." />;
+  }
+
+  if (loading && !hierarchy) {
+    return <div className="py-20 text-center text-xs text-text-muted">loading agents...</div>;
+  }
+
+  if (!hierarchy) {
+    return <div className="py-20 text-center text-xs text-text-muted">no data available</div>;
+  }
+
+  return (
+    <div className="space-y-6">
+      <button onClick={() => navigate("/mission-control")} className="flex items-center gap-1.5 text-xs text-text-muted hover:text-text">
+        <ArrowLeft className="h-3 w-3" /> mission control
+      </button>
+
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-bold"><span className="text-accent">&gt;</span> agents</h1>
+          <p className="mt-1 text-xs text-text-muted">// manage your agent hierarchy</p>
+        </div>
+        <button onClick={() => refresh()} disabled={loading || backendUnavailable}
+          className="flex items-center gap-1.5 text-xs text-text-muted hover:text-text disabled:opacity-50">
+          <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} /> refresh
+        </button>
+      </div>
+
+      {/* Commander — always Eyrie (built-in, not an agent instance) */}
+      <div className="space-y-3">
+        <span className="text-[10px] font-medium uppercase tracking-wider text-text-muted">// commander</span>
+        <div className="flex w-full items-center gap-4 rounded border border-border p-4 text-xs">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full shrink-0 bg-purple-500/20">
+            <Crown className="h-4 w-4 text-purple-400" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${backendUnavailable ? "bg-red" : "bg-green"}`} />
+              <span className="font-medium text-text">Eyrie</span>
+              <span className="rounded px-1.5 py-0.5 text-[9px] font-medium shrink-0 bg-purple-400/10 text-purple-400">commander</span>
+            </div>
+            <div className="mt-1 text-text-muted">{backendUnavailable ? "offline" : "built-in"} · chat via panel &rarr;</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Captains + Talons grouped by project */}
+      {hierarchy.projects.length > 0 && (
+        <div className="space-y-3">
+          <span className="text-[10px] font-medium uppercase tracking-wider text-text-muted">
+            // project agents ({hierarchy.projects.reduce((n, t) => n + (t.captain ? 1 : 0) + t.talons.length, 0)})
+          </span>
+
+          {hierarchy.projects.map((tree) => (
+            <div key={tree.project.id} className="space-y-2">
+              {/* Project label */}
+              <div className="flex items-center gap-2 px-1">
+                <span className={`h-1.5 w-1.5 rounded-full ${tree.project.status === "active" ? "bg-green" : "bg-text-muted"}`} />
+                <button onClick={() => navigate(`/projects/${tree.project.id}`)}
+                  disabled={backendUnavailable}
+                  className="text-xs font-medium text-text hover:text-accent transition-colors disabled:cursor-not-allowed disabled:opacity-50">
+                  {tree.project.name}
+                </button>
+                {tree.project.goal && <span className="text-[10px] text-text-muted truncate">— {tree.project.goal}</span>}
+              </div>
+
+              {tree.captain && (
+                <AgentCard
+
+                  displayName={tree.captain.display_name || tree.captain.name}
+                  role="captain"
+                  roleBadgeColor="bg-accent/10 text-accent"
+                  roleIcon={User}
+                  status={tree.captain.status}
+                  framework={tree.captain.framework}
+                  project={tree.project.name}
+                  onClick={() => navigate(`/agents/${tree.captain!.name}`)}
+                  disabled={backendUnavailable}
+                />
+              )}
+
+              {tree.talons.map((talon) => (
+                <div key={talon.id} className="ml-6">
+                  <AgentCard
+
+                    displayName={talon.display_name || talon.name}
+                    role="talon"
+                    roleBadgeColor="bg-text-muted/10 text-text-muted"
+                    roleIcon={Bot}
+                    status={talon.status}
+                    framework={talon.framework}
+                    project={tree.project.name}
+                    onClick={() => navigate(`/agents/${talon.name}`)}
+                    disabled={backendUnavailable}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

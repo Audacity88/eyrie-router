@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d0d0f;
+  --color-bg-sidebar: #111114;
+  --color-surface: #16161a;
+  --color-surface-hover: #1e1e24;
+  --color-border: #2a2a35;
+  --color-border-strong: #3a3a48;
+  --color-text: #e4e4ef;
+  --color-text-muted: #6b6b80;
+  --color-text-secondary: #9898ab;
+  --color-accent: #00d084;
+  --color-accent-hover: #00e892;
+  --color-green: #00d084;
+  --color-red: #ef4444;
+  --color-yellow: #eab308;
+  --color-blue: #60a5fa;
+  --color-purple: #a78bfa;
+}
+
+html.light {
+  --color-bg: #f4f4f7;
+  --color-bg-sidebar: #eaeaef;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0f0f5;
+  --color-border: #d2d2dc;
+  --color-border-strong: #b8b8c6;
+  --color-text: #1a1a2e;
+  --color-text-muted: #7a7a94;
+  --color-text-secondary: #52526c;
+  --color-accent: #00b06e;
+  --color-accent-hover: #009a5e;
+  --color-green: #00b06e;
+  --color-red: #dc2626;
+  --color-yellow: #ca8a04;
+  --color-blue: #3b82f6;
+  --color-purple: #7c5cbf;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Dark scrollbars to match the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+/*
+ * scrollbar-hide: Use sparingly and only where scroll context is visually
+ * obvious (e.g. horizontal tab bars with overflow indicators). Ensure that
+ * keyboard navigation still works and consider adding fade/arrow indicators
+ * so users are aware the area is scrollable.
+ */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Disable all transitions while zoom is changing */
+.zoom-transitioning,
+.zoom-transitioning * {
+  transition-duration: 0s !important;
+}
+
+/* Zoom slider thumb */
+.zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.zoom-slider::-webkit-slider-thumb:hover {
+  background: var(--color-accent);
+}
+.zoom-slider::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.zoom-slider::-moz-range-thumb:hover {
+  background: var(--color-accent);
+}

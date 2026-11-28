@@ -1,0 +1,20 @@
+{
+  "source_commit": "0b5c9a1b7ee1caf9e7cc1acae4a1de9190a5b198",
+  "openapi_sha256": "664e695207e9f72dd7dd296d60b576e68575f8e71ce18e6263a554850c072570",
+  "fixtures": {
+    "agent-usage.response.json": "e336c6c1bc15aa151d5efd97ad0108c971b8f385c032af06b5a3d68cf35f9037",
+    "cancel-run.response.json": "c9cf149f5f0ec89c87a21970e9cdb4d3bbdfaa5d73aa2b3754099155eb6f0d94",
+    "create-agent.request.json": "d3c1ea276d617214aebe6afe0e3a7c7b7d95c02060e1418d491f9fb9c77f0f2f",
+    "create-agent.response.json": "20529f5dae5090ab0c80d6d905d51d87e049740bb52725c6479ff1a791e2c988",
+    "error.agent-id-conflict.409.json": "2616010c5ae67be532bc52ebf2802e38b46a0109b83446c7b2fdb160a2e18f8e",
+    "error.invalid-model.400.json": "a260072713f4d4146a38e2495949a6c2940fc8b966f63180e9506889e7d331ed",
+    "error.rate-limited.429.json": "ea4787c2c16191c5064ff80040304bef36c83fc5e9330c6678464c3e24579dd6",
+    "error.run-not-cancellable.409.json": "ef51112af1b1b14c98479c4154906f768ac1749c8615357752a0a25e9ed12315",
+    "get-run.cancelled.json": "8418cfc4e36c4caa2f0de52998ed9056e0edf962e552b93d2ebdb39dbd5891ce",
+    "get-run.error.json": "154a6ae4b401d2ad4c49fc15c885a98d985695efeba17da3097cf0664efe1d90",
+    "get-run.expired.json": "980cd271c337e0f54f35483af5e9d21dc4c2a5ec648820b702f4c093c97c28e1",
+    "get-run.finished.json": "e2d9c3eae4ba58de2260253e0e6e1ca18ea0d043037addd6a950813ddc039f81",
+    "get-run.running.json": "fbf1744832de58a2f95bd3482c722b2e19c63304f779cbf7012d611ac911e481",
+    "list-models.response.json": "178fb6fe67207e4bd28f86c1a7ddc203a09be9ae70b9e7361c6f89a4bb9703fc"
+  }
+}

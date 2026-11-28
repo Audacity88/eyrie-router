@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: (cd web && npm ci && npm run build)
+      - run: mkdir -p internal/server/static && cp -r web/dist/* internal/server/static/
+      - run: go build ./... && go vet ./...
+      - run: go test ./...   # the two known failing tests are skipped in source; see docs/KNOWN_ISSUES.md
+      - run: (cd web && node --test test/*.test.mjs)

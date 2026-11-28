@@ -1,0 +1,5725 @@
+{
+  "updated": "2026-10-07",
+  "offerings": [
+    {
+      "id": "anthropic.claude-fable-5-1@anthropic-api",
+      "model": {
+        "id": "claude-fable-5-1",
+        "name": "Claude Fable 5.1",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-fable-5-1",
+          "anthropic/claude-fable-5.1",
+          "claude fable 5.1",
+          "claude-fable-5-1",
+          "claude-fable-5-1[1m]",
+          "claude-group/claude-fable-5-1",
+          "fable 5.1",
+          "fable-5-1"
+        ]
+      },
+      "harness": {
+        "id": "anthropic-api",
+        "name": "Claude API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 10,
+          "output_usd_per_mtok": 50,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "notes": "Batch 50% off. 1M context at standard price (no long-context surcharge). cache read $0.25/Mtok (0.025x input)."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context",
+        "computer_use"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, API id"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-opus-5-5@anthropic-api",
+      "model": {
+        "id": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "maker": "Anthropic",
+        "released": "2026-09-22",
+        "aliases": [
+          "anthropic.claude-opus-5-5",
+          "anthropic/claude-opus-5.5",
+          "aws-bedrock/global.anthropic.claude-opus-5-5",
+          "claude opus 5.5",
+          "claude-group/claude-opus-5-5",
+          "claude-opus-5-5",
+          "global.anthropic.claude-opus-5-5",
+          "opus 5.5",
+          "opus-5-5",
+          "opus5.5"
+        ]
+      },
+      "harness": {
+        "id": "anthropic-api",
+        "name": "Claude API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 4,
+          "output_usd_per_mtok": 20,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "notes": "Batch 50% off. 1M context at standard price (no long-context surcharge). cache read $0.20/Mtok (0.05x input); fast mode 2x price."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context",
+        "computer_use"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, API id"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-sonnet-5-5@anthropic-api",
+      "model": {
+        "id": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-sonnet-5-5",
+          "anthropic/claude-sonnet-5.5",
+          "claude sonnet 5.5",
+          "claude-group/claude-sonnet-5-5",
+          "claude-sonnet-5-5",
+          "sonnet 5.5",
+          "sonnet-5-5"
+        ]
+      },
+      "harness": {
+        "id": "anthropic-api",
+        "name": "Claude API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "notes": "Batch 50% off. 1M context at standard price (no long-context surcharge). cache read $0.20/Mtok."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context",
+        "computer_use"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, API id"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-haiku-4-5@anthropic-api",
+      "model": {
+        "id": "claude-haiku-4-5",
+        "name": "Claude Haiku 4.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-haiku-4-5",
+          "anthropic/claude-haiku-4.5",
+          "claude haiku 4.5",
+          "claude-group/claude-haiku-4-5",
+          "claude-haiku-4-5",
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-4-5@20251001",
+          "haiku 4.5",
+          "haiku-4-5"
+        ]
+      },
+      "harness": {
+        "id": "anthropic-api",
+        "name": "Claude API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 1,
+          "output_usd_per_mtok": 5,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 200000,
+        "max_output_tokens": 64000,
+        "notes": "Batch 50% off. 1M context at standard price (no long-context surcharge). cache read $0.10/Mtok; retirement not sooner than 2026-10-15."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, API id"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-fable-5@anthropic-api",
+      "model": {
+        "id": "claude-fable-5",
+        "name": "Claude Fable 5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic/claude-fable-5",
+          "claude fable 5",
+          "claude-fable-5",
+          "claude-fable-5[1m]",
+          "claude-group/claude-fable-5",
+          "fable 5"
+        ]
+      },
+      "harness": {
+        "id": "anthropic-api",
+        "name": "Claude API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 10,
+          "output_usd_per_mtok": 50,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": null,
+        "notes": "Batch 50% off. 1M context at standard price (no long-context surcharge). legacy; cache read $1/Mtok Context from OpenRouter listing.."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context",
+        "computer_use"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context window (maker page lists only current models)"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-opus-5@anthropic-api",
+      "model": {
+        "id": "claude-opus-5",
+        "name": "Claude Opus 5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic/claude-opus-5",
+          "claude opus 5",
+          "claude-group/claude-opus-5",
+          "claude-opus-5",
+          "opus 5"
+        ]
+      },
+      "harness": {
+        "id": "anthropic-api",
+        "name": "Claude API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 5,
+          "output_usd_per_mtok": 25,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": null,
+        "notes": "Batch 50% off. 1M context at standard price (no long-context surcharge). previous Opus; cache read 0.1x input Context from OpenRouter listing.."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context",
+        "computer_use"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context window (maker page lists only current models)"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-sonnet-5@anthropic-api",
+      "model": {
+        "id": "claude-sonnet-5",
+        "name": "Claude Sonnet 5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic/claude-sonnet-5",
+          "claude sonnet 5",
+          "claude-group/claude-sonnet-5",
+          "claude-sonnet-5",
+          "sonnet 5"
+        ]
+      },
+      "harness": {
+        "id": "anthropic-api",
+        "name": "Claude API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": null,
+        "notes": "Batch 50% off. 1M context at standard price (no long-context surcharge). previous Sonnet; cache read $0.20/Mtok Context from OpenRouter listing.."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context",
+        "computer_use"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context window (maker page lists only current models)"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-opus-5-5@claude-code",
+      "model": {
+        "id": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "maker": "Anthropic",
+        "released": "2026-09-22",
+        "aliases": [
+          "anthropic.claude-opus-5-5",
+          "anthropic/claude-opus-5.5",
+          "aws-bedrock/global.anthropic.claude-opus-5-5",
+          "claude opus 5.5",
+          "claude-group/claude-opus-5-5",
+          "claude-opus-5-5",
+          "global.anthropic.claude-opus-5-5",
+          "opus 5.5",
+          "opus-5-5",
+          "opus5.5"
+        ]
+      },
+      "harness": {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 4,
+          "output_usd_per_mtok": 20,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": null,
+        "notes": "Default model on Pro, Max, Team, Enterprise and the API (Claude Code v2.1.280+). Compacts at about 967K tokens by default on native-1M models; CLAUDE_CODE_AUTO_COMPACT_WINDOW or /autocompact changes it. All Claude surfaces share one 5-hour + weekly usage pool on subscription plans. Per-token price applies when run with an API key."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/model-config",
+          "retrieved": "2026-10-07",
+          "claim": "aliases, defaults, context and compaction"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans that include Claude Code; Fable plan rules"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "per-token price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-fable-5-1@claude-code",
+      "model": {
+        "id": "claude-fable-5-1",
+        "name": "Claude Fable 5.1",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-fable-5-1",
+          "anthropic/claude-fable-5.1",
+          "claude fable 5.1",
+          "claude-fable-5-1",
+          "claude-fable-5-1[1m]",
+          "claude-group/claude-fable-5-1",
+          "fable 5.1",
+          "fable-5-1"
+        ]
+      },
+      "harness": {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 10,
+          "output_usd_per_mtok": 50,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": null,
+        "notes": "Pro: Fable bills to usage credits (not plan limits). Max 5x/20x and Team premium seats: Fable capped at 50% of weekly limits. Not the default on any plan; select with /model fable. Requires v2.1.257+. Compacts at about 967K tokens by default on native-1M models; CLAUDE_CODE_AUTO_COMPACT_WINDOW or /autocompact changes it. All Claude surfaces share one 5-hour + weekly usage pool on subscription plans. Per-token price applies when run with an API key."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/model-config",
+          "retrieved": "2026-10-07",
+          "claim": "aliases, defaults, context and compaction"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans that include Claude Code; Fable plan rules"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "per-token price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-fable-5@claude-code",
+      "model": {
+        "id": "claude-fable-5",
+        "name": "Claude Fable 5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic/claude-fable-5",
+          "claude fable 5",
+          "claude-fable-5",
+          "claude-fable-5[1m]",
+          "claude-group/claude-fable-5",
+          "fable 5"
+        ]
+      },
+      "harness": {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 10,
+          "output_usd_per_mtok": 50,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": null,
+        "notes": "Pro: Fable bills to usage credits (not plan limits). Max 5x/20x and Team premium seats: Fable capped at 50% of weekly limits. Not the default on any plan; select with /model fable. Select by id: /model claude-fable-5. Compacts at about 967K tokens by default on native-1M models; CLAUDE_CODE_AUTO_COMPACT_WINDOW or /autocompact changes it. All Claude surfaces share one 5-hour + weekly usage pool on subscription plans. Per-token price applies when run with an API key."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/model-config",
+          "retrieved": "2026-10-07",
+          "claim": "aliases, defaults, context and compaction"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans that include Claude Code; Fable plan rules"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "per-token price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-sonnet-5-5@claude-code",
+      "model": {
+        "id": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-sonnet-5-5",
+          "anthropic/claude-sonnet-5.5",
+          "claude sonnet 5.5",
+          "claude-group/claude-sonnet-5-5",
+          "claude-sonnet-5-5",
+          "sonnet 5.5",
+          "sonnet-5-5"
+        ]
+      },
+      "harness": {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": null,
+        "notes": "1M window on every plan, no usage credits needed (v2.1.284+). Compacts at about 967K tokens by default on native-1M models; CLAUDE_CODE_AUTO_COMPACT_WINDOW or /autocompact changes it. All Claude surfaces share one 5-hour + weekly usage pool on subscription plans. Per-token price applies when run with an API key."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/model-config",
+          "retrieved": "2026-10-07",
+          "claim": "aliases, defaults, context and compaction"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans that include Claude Code; Fable plan rules"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "per-token price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-haiku-4-5@claude-code",
+      "model": {
+        "id": "claude-haiku-4-5",
+        "name": "Claude Haiku 4.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-haiku-4-5",
+          "anthropic/claude-haiku-4.5",
+          "claude haiku 4.5",
+          "claude-group/claude-haiku-4-5",
+          "claude-haiku-4-5",
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-4-5@20251001",
+          "haiku 4.5",
+          "haiku-4-5"
+        ]
+      },
+      "harness": {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 1,
+          "output_usd_per_mtok": 5,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 200000,
+        "max_output_tokens": null,
+        "notes": "Haiku cannot be disabled by Enterprise admins. Compacts at about 967K tokens by default on native-1M models; CLAUDE_CODE_AUTO_COMPACT_WINDOW or /autocompact changes it. All Claude surfaces share one 5-hour + weekly usage pool on subscription plans. Per-token price applies when run with an API key."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/model-config",
+          "retrieved": "2026-10-07",
+          "claim": "aliases, defaults, context and compaction"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans that include Claude Code; Fable plan rules"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "per-token price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-opus-5-5@claude-web",
+      "model": {
+        "id": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "maker": "Anthropic",
+        "released": "2026-09-22",
+        "aliases": [
+          "anthropic.claude-opus-5-5",
+          "anthropic/claude-opus-5.5",
+          "aws-bedrock/global.anthropic.claude-opus-5-5",
+          "claude opus 5.5",
+          "claude-group/claude-opus-5-5",
+          "claude-opus-5-5",
+          "global.anthropic.claude-opus-5-5",
+          "opus 5.5",
+          "opus-5-5",
+          "opus5.5"
+        ]
+      },
+      "harness": {
+        "id": "claude-web",
+        "name": "claude.ai",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Opus is not on Free. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "anthropic.claude-fable-5-1@claude-web",
+      "model": {
+        "id": "claude-fable-5-1",
+        "name": "Claude Fable 5.1",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-fable-5-1",
+          "anthropic/claude-fable-5.1",
+          "claude fable 5.1",
+          "claude-fable-5-1",
+          "claude-fable-5-1[1m]",
+          "claude-group/claude-fable-5-1",
+          "fable 5.1",
+          "fable-5-1"
+        ]
+      },
+      "harness": {
+        "id": "claude-web",
+        "name": "claude.ai",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Pro: Fable bills to usage credits (not plan limits). Max 5x/20x and Team premium seats: Fable capped at 50% of weekly limits. Not the default on any plan; select with /model fable. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "anthropic.claude-sonnet-5-5@claude-web",
+      "model": {
+        "id": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-sonnet-5-5",
+          "anthropic/claude-sonnet-5.5",
+          "claude sonnet 5.5",
+          "claude-group/claude-sonnet-5-5",
+          "claude-sonnet-5-5",
+          "sonnet 5.5",
+          "sonnet-5-5"
+        ]
+      },
+      "harness": {
+        "id": "claude-web",
+        "name": "claude.ai",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "Claude Free",
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Claude Free": 0,
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Sonnet is on every plan including Free. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "anthropic.claude-haiku-4-5@claude-web",
+      "model": {
+        "id": "claude-haiku-4-5",
+        "name": "Claude Haiku 4.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-haiku-4-5",
+          "anthropic/claude-haiku-4.5",
+          "claude haiku 4.5",
+          "claude-group/claude-haiku-4-5",
+          "claude-haiku-4-5",
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-4-5@20251001",
+          "haiku 4.5",
+          "haiku-4-5"
+        ]
+      },
+      "harness": {
+        "id": "claude-web",
+        "name": "claude.ai",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "Claude Free",
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Claude Free": 0,
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Haiku is on every plan including Free. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "anthropic.claude-opus-5-5@claude-desktop",
+      "model": {
+        "id": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "maker": "Anthropic",
+        "released": "2026-09-22",
+        "aliases": [
+          "anthropic.claude-opus-5-5",
+          "anthropic/claude-opus-5.5",
+          "aws-bedrock/global.anthropic.claude-opus-5-5",
+          "claude opus 5.5",
+          "claude-group/claude-opus-5-5",
+          "claude-opus-5-5",
+          "global.anthropic.claude-opus-5-5",
+          "opus 5.5",
+          "opus-5-5",
+          "opus5.5"
+        ]
+      },
+      "harness": {
+        "id": "claude-desktop",
+        "name": "Claude desktop app",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Opus is not on Free. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-fable-5-1@claude-desktop",
+      "model": {
+        "id": "claude-fable-5-1",
+        "name": "Claude Fable 5.1",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-fable-5-1",
+          "anthropic/claude-fable-5.1",
+          "claude fable 5.1",
+          "claude-fable-5-1",
+          "claude-fable-5-1[1m]",
+          "claude-group/claude-fable-5-1",
+          "fable 5.1",
+          "fable-5-1"
+        ]
+      },
+      "harness": {
+        "id": "claude-desktop",
+        "name": "Claude desktop app",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Pro: Fable bills to usage credits (not plan limits). Max 5x/20x and Team premium seats: Fable capped at 50% of weekly limits. Not the default on any plan; select with /model fable. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-sonnet-5-5@claude-desktop",
+      "model": {
+        "id": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-sonnet-5-5",
+          "anthropic/claude-sonnet-5.5",
+          "claude sonnet 5.5",
+          "claude-group/claude-sonnet-5-5",
+          "claude-sonnet-5-5",
+          "sonnet 5.5",
+          "sonnet-5-5"
+        ]
+      },
+      "harness": {
+        "id": "claude-desktop",
+        "name": "Claude desktop app",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "Claude Free",
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Claude Free": 0,
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Sonnet is on every plan including Free. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-haiku-4-5@claude-desktop",
+      "model": {
+        "id": "claude-haiku-4-5",
+        "name": "Claude Haiku 4.5",
+        "maker": "Anthropic",
+        "released": null,
+        "aliases": [
+          "anthropic.claude-haiku-4-5",
+          "anthropic/claude-haiku-4.5",
+          "claude haiku 4.5",
+          "claude-group/claude-haiku-4-5",
+          "claude-haiku-4-5",
+          "claude-haiku-4-5-20251001",
+          "claude-haiku-4-5@20251001",
+          "haiku 4.5",
+          "haiku-4-5"
+        ]
+      },
+      "harness": {
+        "id": "claude-desktop",
+        "name": "Claude desktop app",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "Claude Free",
+          "Claude Pro",
+          "Claude Max 5x",
+          "Claude Max 20x",
+          "Claude Team Standard",
+          "Claude Team Premium",
+          "Claude Enterprise"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Claude Free": 0,
+          "Claude Pro": 20,
+          "Claude Max 5x": 100,
+          "Claude Max 20x": 200,
+          "Claude Team Standard": 25,
+          "Claude Team Premium": 125,
+          "Claude Enterprise": 20
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Haiku is on every plan including Free. Context: 'Up to 1M, varies by model' (pricing page), so null here. Usage: 5-hour session window plus weekly caps on paid plans, shared with Claude Code. Pro $17/mo billed annually; Team $20/$100 per seat annually."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, model access per plan, plan prices, usage limits, features"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-6-astra@openai-api",
+      "model": {
+        "id": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "astra",
+          "codex-group/gpt-6-astra",
+          "gpt 6 astra",
+          "gpt-6 astra",
+          "gpt-6 pro",
+          "gpt-6-astra",
+          "gpt-6-astra-pro",
+          "gpt6-astra",
+          "openai-primary/gpt-6-astra",
+          "openai/gpt-6-astra"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 10,
+          "output_usd_per_mtok": 50,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Max input 922K. Fast mode 2x price. Cached input $1. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: current flagship"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-6-1-sol@openai-api",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "name": "GPT-6.1 Sol",
+        "maker": "OpenAI",
+        "released": "2026-09-29",
+        "aliases": [
+          "6.1 sol",
+          "codex-group/gpt-6.1-sol",
+          "gpt 6.1 sol",
+          "gpt-6.1 sol",
+          "gpt-6.1-sol",
+          "openai-primary/gpt-6.1-sol",
+          "openai/gpt-6.1-sol"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Max input 922K. Cached input $0.10. Tool calling via Responses API only. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: current"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-6-sol@openai-api",
+      "model": {
+        "id": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "maker": "OpenAI",
+        "released": "2026-09-22",
+        "aliases": [
+          "codex-group/gpt-6-sol",
+          "gpt 6 sol",
+          "gpt-6 sol",
+          "gpt-6-sol",
+          "openai-primary/gpt-6-sol",
+          "openai/gpt-6-sol"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Max input 922K. Cached input $0.20. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: current, listed under 'More models'"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-6-luna@openai-api",
+      "model": {
+        "id": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "maker": "OpenAI",
+        "released": "2026-09-22",
+        "aliases": [
+          "codex-group/gpt-6-luna",
+          "gpt 6 luna",
+          "gpt-6 luna",
+          "gpt-6-luna",
+          "openai-primary/gpt-6-luna",
+          "openai/gpt-6-luna"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.1,
+          "output_usd_per_mtok": 0.5,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Max input 922K. Cached input $0.01. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: current"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-sol@openai-api",
+      "model": {
+        "id": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 sol",
+          "gpt 5.6 sol",
+          "gpt-5.6",
+          "gpt-5.6 sol",
+          "gpt-5.6-sol",
+          "openai-primary/gpt-5.6-sol",
+          "openai/gpt-5.6-sol"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 4,
+          "output_usd_per_mtok": 20,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Promotional price ($4/$20) available at least through 2026-11-21. OpenRouter lists $2/$10, which disagrees with OpenAI; OpenAI's figure used. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: previous generation"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-terra@openai-api",
+      "model": {
+        "id": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 terra",
+          "gpt-5.6 terra",
+          "gpt-5.6-terra",
+          "openai-primary/gpt-5.6-terra",
+          "openai/gpt-5.6-terra",
+          "terra"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 12,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Cached input $0.20. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: previous generation"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-luna@openai-api",
+      "model": {
+        "id": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 luna",
+          "gpt-5.6 luna",
+          "gpt-5.6-luna",
+          "openai-primary/gpt-5.6-luna",
+          "openai/gpt-5.6-luna"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.2,
+          "output_usd_per_mtok": 1.2,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Cached input $0.02. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: previous generation"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-5@openai-api",
+      "model": {
+        "id": "gpt-5.5",
+        "name": "GPT-5.5",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "gpt 5.5",
+          "gpt-5.5",
+          "openai/gpt-5.5"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 5,
+          "output_usd_per_mtok": 30,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "notes": "Retires from ChatGPT and Codex 2026-10-14; stays on the API. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: previous generation"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.5",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-4@openai-api",
+      "model": {
+        "id": "gpt-5.4",
+        "name": "GPT-5.4",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "gpt 5.4",
+          "gpt-5.4",
+          "openai/gpt-5.4"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2.5,
+          "output_usd_per_mtok": 15,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1050000,
+        "max_output_tokens": null,
+        "notes": "Retired from Codex with ChatGPT sign-in 2026-08-31; API unaffected. Context from OpenRouter. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: older"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context window"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-4-mini@openai-api",
+      "model": {
+        "id": "gpt-5.4-mini",
+        "name": "GPT-5.4 Mini",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "gpt 5.4 mini",
+          "gpt-5.4-mini",
+          "openai/gpt-5.4-mini"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.75,
+          "output_usd_per_mtok": 4.5,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 400000,
+        "max_output_tokens": null,
+        "notes": "Retired from Codex with ChatGPT sign-in 2026-08-31. Context from OpenRouter. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: older"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context window"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-3-codex@openai-api",
+      "model": {
+        "id": "gpt-5.3-codex",
+        "name": "GPT-5.3-Codex",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "codex-group/gpt-5.3-codex",
+          "gpt-5.3 codex",
+          "gpt-5.3-codex",
+          "openai/gpt-5.3-codex"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 1.75,
+          "output_usd_per_mtok": 14,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 400000,
+        "max_output_tokens": 128000,
+        "notes": "Deprecated on the API; deprecated in Codex with ChatGPT sign-in.  Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: deprecated"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.3-codex",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-codex@openai-api",
+      "model": {
+        "id": "gpt-5-codex",
+        "name": "GPT-5-Codex",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "gpt 5 codex",
+          "gpt-5 codex",
+          "gpt-5-codex"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 1.25,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 400000,
+        "max_output_tokens": 128000,
+        "notes": "Deprecated.  Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: deprecated"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-5-codex",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, tools"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-1@openai-api",
+      "model": {
+        "id": "gpt-5.1",
+        "name": "GPT-5.1",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "gpt 5.1",
+          "gpt-5.1",
+          "openai/gpt-5.1"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 1.25,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 400000,
+        "max_output_tokens": null,
+        "notes": "Deprecated. Context from OpenRouter. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: deprecated"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context window"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5@openai-api",
+      "model": {
+        "id": "gpt-5",
+        "name": "GPT-5",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "gpt 5",
+          "gpt-5",
+          "openai/gpt-5"
+        ]
+      },
+      "harness": {
+        "id": "openai-api",
+        "name": "OpenAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 1.25,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 400000,
+        "max_output_tokens": null,
+        "notes": "Previous reasoning model. Context from OpenRouter. Prompts over 272K input tokens: 2x input/cache and 1.5x output for the whole request. Batch/Flex 50% off."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price (standard, short context)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/all",
+          "retrieved": "2026-10-07",
+          "claim": "status: older"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context window"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-6-astra@codex-cli",
+      "model": {
+        "id": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "astra",
+          "codex-group/gpt-6-astra",
+          "gpt 6 astra",
+          "gpt-6 astra",
+          "gpt-6 pro",
+          "gpt-6-astra",
+          "gpt-6-astra-pro",
+          "gpt6-astra",
+          "openai-primary/gpt-6-astra",
+          "openai/gpt-6-astra"
+        ]
+      },
+      "harness": {
+        "id": "codex-cli",
+        "name": "Codex CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 10,
+          "output_usd_per_mtok": 50,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Astra Ultrafast only on Pro $500 (8x included usage). Experimental notes-across-context-windows mode in Codex instead of compaction. Plus and Standard Business local messages per 5 hours: 5-45. Pro plans have no 5-hour limit (weekly limits may apply). Fast mode uses included usage at 2.5x. With an API key, billed at API prices instead. Context under ChatGPT sign-in is not documented (null); model_auto_compact_token_limit in config.toml sets compaction."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "models available in Codex; rollout notes"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, plan prices, messages per 5 hours, speed multipliers"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "codex"
+      }
+    },
+    {
+      "id": "openai.gpt-6-1-sol@codex-cli",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "name": "GPT-6.1 Sol",
+        "maker": "OpenAI",
+        "released": "2026-09-29",
+        "aliases": [
+          "6.1 sol",
+          "codex-group/gpt-6.1-sol",
+          "gpt 6.1 sol",
+          "gpt-6.1 sol",
+          "gpt-6.1-sol",
+          "openai-primary/gpt-6.1-sol",
+          "openai/gpt-6.1-sol"
+        ]
+      },
+      "harness": {
+        "id": "codex-cli",
+        "name": "Codex CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Enterprise/Edu: off until an admin enables it. Free/Go not included at launch. Plus and Standard Business local messages per 5 hours: 15-160. Pro plans have no 5-hour limit (weekly limits may apply). Fast mode uses included usage at 2.5x. With an API key, billed at API prices instead. Context under ChatGPT sign-in is not documented (null); model_auto_compact_token_limit in config.toml sets compaction."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "models available in Codex; rollout notes"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, plan prices, messages per 5 hours, speed multipliers"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "codex"
+      }
+    },
+    {
+      "id": "openai.gpt-6-sol@codex-cli",
+      "model": {
+        "id": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "maker": "OpenAI",
+        "released": "2026-09-22",
+        "aliases": [
+          "codex-group/gpt-6-sol",
+          "gpt 6 sol",
+          "gpt-6 sol",
+          "gpt-6-sol",
+          "openai-primary/gpt-6-sol",
+          "openai/gpt-6-sol"
+        ]
+      },
+      "harness": {
+        "id": "codex-cli",
+        "name": "Codex CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 10,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Recommended replacement for gpt-5.4 and gpt-5.5. Plus and Standard Business local messages per 5 hours: 15-150. Pro plans have no 5-hour limit (weekly limits may apply). Fast mode uses included usage at 2.5x. With an API key, billed at API prices instead. Context under ChatGPT sign-in is not documented (null); model_auto_compact_token_limit in config.toml sets compaction."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "models available in Codex; rollout notes"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, plan prices, messages per 5 hours, speed multipliers"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "codex"
+      }
+    },
+    {
+      "id": "openai.gpt-6-luna@codex-cli",
+      "model": {
+        "id": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "maker": "OpenAI",
+        "released": "2026-09-22",
+        "aliases": [
+          "codex-group/gpt-6-luna",
+          "gpt 6 luna",
+          "gpt-6 luna",
+          "gpt-6-luna",
+          "openai-primary/gpt-6-luna",
+          "openai/gpt-6-luna"
+        ]
+      },
+      "harness": {
+        "id": "codex-cli",
+        "name": "Codex CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "ChatGPT Free",
+          "ChatGPT Go",
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.1,
+          "output_usd_per_mtok": 0.5,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "ChatGPT Free": 0,
+          "ChatGPT Go": 8,
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Free and Go: desktop app only, Standard speed, subject to rollout. Plus and Standard Business local messages per 5 hours: 350-3,000. Pro plans have no 5-hour limit (weekly limits may apply). Fast mode uses included usage at 2.5x. With an API key, billed at API prices instead. Context under ChatGPT sign-in is not documented (null); model_auto_compact_token_limit in config.toml sets compaction."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "models available in Codex; rollout notes"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, plan prices, messages per 5 hours, speed multipliers"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "codex"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-sol@codex-cli",
+      "model": {
+        "id": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 sol",
+          "gpt 5.6 sol",
+          "gpt-5.6",
+          "gpt-5.6 sol",
+          "gpt-5.6-sol",
+          "openai-primary/gpt-5.6-sol",
+          "openai/gpt-5.6-sol"
+        ]
+      },
+      "harness": {
+        "id": "codex-cli",
+        "name": "Codex CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 4,
+          "output_usd_per_mtok": 20,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Remains available during the GPT-6 rollout. Plus and Standard Business local messages per 5 hours: not published. Pro plans have no 5-hour limit (weekly limits may apply). Fast mode uses included usage at 2.5x. With an API key, billed at API prices instead. Context under ChatGPT sign-in is not documented (null); model_auto_compact_token_limit in config.toml sets compaction."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "models available in Codex; rollout notes"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, plan prices, messages per 5 hours, speed multipliers"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "codex"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-terra@codex-cli",
+      "model": {
+        "id": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 terra",
+          "gpt-5.6 terra",
+          "gpt-5.6-terra",
+          "openai-primary/gpt-5.6-terra",
+          "openai/gpt-5.6-terra",
+          "terra"
+        ]
+      },
+      "harness": {
+        "id": "codex-cli",
+        "name": "Codex CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 12,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Remains available during the GPT-6 rollout. Plus and Standard Business local messages per 5 hours: not published. Pro plans have no 5-hour limit (weekly limits may apply). Fast mode uses included usage at 2.5x. With an API key, billed at API prices instead. Context under ChatGPT sign-in is not documented (null); model_auto_compact_token_limit in config.toml sets compaction."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "models available in Codex; rollout notes"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, plan prices, messages per 5 hours, speed multipliers"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "codex"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-luna@codex-cli",
+      "model": {
+        "id": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 luna",
+          "gpt-5.6 luna",
+          "gpt-5.6-luna",
+          "openai-primary/gpt-5.6-luna",
+          "openai/gpt-5.6-luna"
+        ]
+      },
+      "harness": {
+        "id": "codex-cli",
+        "name": "Codex CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.2,
+          "output_usd_per_mtok": 1.2,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Remains available during the GPT-6 rollout. Plus and Standard Business local messages per 5 hours: not published. Pro plans have no 5-hour limit (weekly limits may apply). Fast mode uses included usage at 2.5x. With an API key, billed at API prices instead. Context under ChatGPT sign-in is not documented (null); model_auto_compact_token_limit in config.toml sets compaction."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "models available in Codex; rollout notes"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, plan prices, messages per 5 hours, speed multipliers"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price with API key"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "codex"
+      }
+    },
+    {
+      "id": "openai.gpt-6-astra@chatgpt-web",
+      "model": {
+        "id": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "astra",
+          "codex-group/gpt-6-astra",
+          "gpt 6 astra",
+          "gpt-6 astra",
+          "gpt-6 pro",
+          "gpt-6-astra",
+          "gpt-6-astra-pro",
+          "gpt6-astra",
+          "openai-primary/gpt-6-astra",
+          "openai/gpt-6-astra"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-web",
+        "name": "ChatGPT on the web (Chat and Work)",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Included in Plus/Pro/Business/Enterprise allowances (OpenAI announcement). In Chat it is reported on Pro, Business and Enterprise only, with Plus getting it in Work/Codex; that split is from a community thread, not verified on help.openai.com (403). Enterprise: admin must enable. Pro/Business/Enterprise also get GPT-6 Astra Pro. Context per plan not published (null)."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://openai.com/index/gpt-6-astra",
+          "retrieved": "2026-10-07",
+          "claim": "plans that get Astra; Astra Pro on Pro/Business/Enterprise"
+        },
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "available in ChatGPT desktop app and ChatGPT web"
+        },
+        {
+          "url": "https://community.openai.com/t/clarification-needed-gpt-6-astra-was-announced-for-all-chatgpt-plus-users-but-plus-access-is-currently-limited-to-work-codex/1395038",
+          "retrieved": "2026-10-07",
+          "claim": "Chat vs Work split for Plus (unverified, community)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "openai.gpt-6-1-sol@chatgpt-web",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "name": "GPT-6.1 Sol",
+        "maker": "OpenAI",
+        "released": "2026-09-29",
+        "aliases": [
+          "6.1 sol",
+          "codex-group/gpt-6.1-sol",
+          "gpt 6.1 sol",
+          "gpt-6.1 sol",
+          "gpt-6.1-sol",
+          "openai-primary/gpt-6.1-sol",
+          "openai/gpt-6.1-sol"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-web",
+        "name": "ChatGPT on the web (Chat and Work)",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "ChatGPT Work (and Codex in the desktop app) only; not in Chat. Enterprise/Edu off by default. Context not published."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "GPT-6.1 Sol rollout: Work on web, Codex/Work in desktop app; not in Chat"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plan prices"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "openai.gpt-6-luna@chatgpt-web",
+      "model": {
+        "id": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "maker": "OpenAI",
+        "released": "2026-09-22",
+        "aliases": [
+          "codex-group/gpt-6-luna",
+          "gpt 6 luna",
+          "gpt-6 luna",
+          "gpt-6-luna",
+          "openai-primary/gpt-6-luna",
+          "openai/gpt-6-luna"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-web",
+        "name": "ChatGPT on the web (Chat and Work)",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "ChatGPT Work on the web for paid plans; not in Chat. Context not published."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "Luna availability by surface"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "Free/Go: Luna in desktop app"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-sol@chatgpt-web",
+      "model": {
+        "id": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 sol",
+          "gpt 5.6 sol",
+          "gpt-5.6",
+          "gpt-5.6 sol",
+          "gpt-5.6-sol",
+          "openai-primary/gpt-5.6-sol",
+          "openai/gpt-5.6-sol"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-web",
+        "name": "ChatGPT on the web (Chat and Work)",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "The ChatGPT Chat version of GPT-5.6 Sol differs slightly from the API/Codex/Work version (OpenAI footnote). Reported (community) as the top model in standard Chat on Plus. Which plans get it in Chat is not readable from official pages (chatgpt.com/pricing and help.openai.com return 403). Context not published."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://openai.com/index/gpt-6-astra",
+          "retrieved": "2026-10-07",
+          "claim": "footnote 2: GPT-5.6 Sol in ChatGPT Chat is a slightly different version"
+        },
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "GPT-5.6 models remain available during rollout"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "openai.gpt-6-astra@chatgpt-desktop",
+      "model": {
+        "id": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "astra",
+          "codex-group/gpt-6-astra",
+          "gpt 6 astra",
+          "gpt-6 astra",
+          "gpt-6 pro",
+          "gpt-6-astra",
+          "gpt-6-astra-pro",
+          "gpt6-astra",
+          "openai-primary/gpt-6-astra",
+          "openai/gpt-6-astra"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-desktop",
+        "name": "ChatGPT desktop app (Chat, Work, Codex)",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Included in Plus/Pro/Business/Enterprise allowances (OpenAI announcement). In Chat it is reported on Pro, Business and Enterprise only, with Plus getting it in Work/Codex; that split is from a community thread, not verified on help.openai.com (403). Enterprise: admin must enable. Pro/Business/Enterprise also get GPT-6 Astra Pro. Context per plan not published (null)."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://openai.com/index/gpt-6-astra",
+          "retrieved": "2026-10-07",
+          "claim": "plans that get Astra; Astra Pro on Pro/Business/Enterprise"
+        },
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "available in ChatGPT desktop app and ChatGPT web"
+        },
+        {
+          "url": "https://community.openai.com/t/clarification-needed-gpt-6-astra-was-announced-for-all-chatgpt-plus-users-but-plus-access-is-currently-limited-to-work-codex/1395038",
+          "retrieved": "2026-10-07",
+          "claim": "Chat vs Work split for Plus (unverified, community)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-6-1-sol@chatgpt-desktop",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "name": "GPT-6.1 Sol",
+        "maker": "OpenAI",
+        "released": "2026-09-29",
+        "aliases": [
+          "6.1 sol",
+          "codex-group/gpt-6.1-sol",
+          "gpt 6.1 sol",
+          "gpt-6.1 sol",
+          "gpt-6.1-sol",
+          "openai-primary/gpt-6.1-sol",
+          "openai/gpt-6.1-sol"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-desktop",
+        "name": "ChatGPT desktop app (Chat, Work, Codex)",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "ChatGPT Work (and Codex in the desktop app) only; not in Chat. Enterprise/Edu off by default. Context not published."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "GPT-6.1 Sol rollout: Work on web, Codex/Work in desktop app; not in Chat"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plan prices"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-6-luna@chatgpt-desktop",
+      "model": {
+        "id": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "maker": "OpenAI",
+        "released": "2026-09-22",
+        "aliases": [
+          "codex-group/gpt-6-luna",
+          "gpt 6 luna",
+          "gpt-6 luna",
+          "gpt-6-luna",
+          "openai-primary/gpt-6-luna",
+          "openai/gpt-6-luna"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-desktop",
+        "name": "ChatGPT desktop app (Chat, Work, Codex)",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "ChatGPT Free",
+          "ChatGPT Go",
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "ChatGPT Free": 0,
+          "ChatGPT Go": 8,
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Work and Codex only, not Chat. Free and Go: desktop app only. Context not published."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "Luna availability by surface"
+        },
+        {
+          "url": "https://developers.openai.com/codex/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "Free/Go: Luna in desktop app"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "openai.gpt-5-6-sol@chatgpt-desktop",
+      "model": {
+        "id": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "maker": "OpenAI",
+        "released": null,
+        "aliases": [
+          "5.6 sol",
+          "gpt 5.6 sol",
+          "gpt-5.6",
+          "gpt-5.6 sol",
+          "gpt-5.6-sol",
+          "openai-primary/gpt-5.6-sol",
+          "openai/gpt-5.6-sol"
+        ]
+      },
+      "harness": {
+        "id": "chatgpt-desktop",
+        "name": "ChatGPT desktop app (Chat, Work, Codex)",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "ChatGPT Plus",
+          "ChatGPT Pro $100",
+          "ChatGPT Pro $200",
+          "ChatGPT Pro $500",
+          "ChatGPT Business",
+          "ChatGPT Enterprise",
+          "ChatGPT Edu"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 20
+        },
+        "plan_prices": {
+          "ChatGPT Plus": 20,
+          "ChatGPT Pro $100": 100,
+          "ChatGPT Pro $200": 200,
+          "ChatGPT Pro $500": 500,
+          "ChatGPT Business": 25,
+          "ChatGPT Enterprise": null,
+          "ChatGPT Edu": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "The ChatGPT Chat version of GPT-5.6 Sol differs slightly from the API/Codex/Work version (OpenAI footnote). Reported (community) as the top model in standard Chat on Plus. Which plans get it in Chat is not readable from official pages (chatgpt.com/pricing and help.openai.com return 403). Context not published."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "voice"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://openai.com/index/gpt-6-astra",
+          "retrieved": "2026-10-07",
+          "claim": "footnote 2: GPT-5.6 Sol in ChatGPT Chat is a slightly different version"
+        },
+        {
+          "url": "https://developers.openai.com/codex/models",
+          "retrieved": "2026-10-07",
+          "claim": "GPT-5.6 models remain available during rollout"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "xai.grok-4-7@xai-api",
+      "model": {
+        "id": "grok-4.7",
+        "name": "Grok 4.7",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.7",
+          "grok-4.7",
+          "grok4.7",
+          "x-ai/grok-4.7",
+          "xai/grok-4.7"
+        ]
+      },
+      "harness": {
+        "id": "xai-api",
+        "name": "xAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 6,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 500000,
+        "max_output_tokens": null,
+        "notes": "Prompts >= 200K tokens: $4/$12 for the whole request. Cached input $0.50. No text output limit (so max_output_tokens null). US regional endpoint +10%. Context compaction available in the API."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/grok-4-7",
+          "retrieved": "2026-10-07",
+          "claim": "context, output limit, price, tools"
+        },
+        {
+          "url": "https://docs.x.ai/developers/models",
+          "retrieved": "2026-10-07",
+          "claim": "long-context price tier"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees); OpenRouter lists 500K context"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "xai.grok-4-7@grok-build",
+      "model": {
+        "id": "grok-4.7",
+        "name": "Grok 4.7",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.7",
+          "grok-4.7",
+          "grok4.7",
+          "x-ai/grok-4.7",
+          "xai/grok-4.7"
+        ]
+      },
+      "harness": {
+        "id": "grok-build",
+        "name": "Grok Build",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Grok Free",
+          "SuperGrok Lite",
+          "SuperGrok",
+          "SuperGrok Plus",
+          "SuperGrok Heavy"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 6,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Grok Free": 0,
+          "SuperGrok Lite": null,
+          "SuperGrok": 30,
+          "SuperGrok Plus": 100,
+          "SuperGrok Heavy": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 500000,
+        "max_output_tokens": null,
+        "notes": "Default model of Grok Build. Free tier exists for Grok Build (docs); paid SuperGrok plans draw on one weekly pool shared across Chat, Imagine, Voice and Build. Which paid tiers include Build is not readable from x.ai/pricing text; listed as all SuperGrok tiers from the FAQ wording. API key billing also works."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/grok-4-7",
+          "retrieved": "2026-10-07",
+          "claim": "Grok 4.7 is Grok Build's default model"
+        },
+        {
+          "url": "https://docs.x.ai/build/overview",
+          "retrieved": "2026-10-07",
+          "claim": "Grok Build CLI, API-key auth"
+        },
+        {
+          "url": "https://docs.x.ai/grok/faq",
+          "retrieved": "2026-10-07",
+          "claim": "weekly usage pool across products incl. Build"
+        },
+        {
+          "url": "https://x.ai/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plan prices"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "xai.grok-4-7-fast@grok-build",
+      "model": {
+        "id": "grok-4.7-fast",
+        "name": "Grok 4.7 Fast",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.7 (fast)",
+          "grok 4.7 fast",
+          "grok fast",
+          "grok-4.7-fast"
+        ]
+      },
+      "harness": {
+        "id": "grok-build",
+        "name": "Grok Build",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "SuperGrok Lite",
+          "SuperGrok",
+          "SuperGrok Plus",
+          "SuperGrok Heavy"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": 4,
+          "output_usd_per_mtok": 12,
+          "plan_usd_month": 30
+        },
+        "plan_prices": {
+          "SuperGrok Lite": null,
+          "SuperGrok": 30,
+          "SuperGrok Plus": 100,
+          "SuperGrok Heavy": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 500000,
+        "max_output_tokens": null,
+        "notes": "Same model as Grok 4.7 on faster infrastructure; 2x standard token rates ($6/$18 above 200K). Only in Grok Build and Cursor, billed through the plan; not on the public xAI API; not in Grok Build's free tier. Context assumed same as Grok 4.7 per 'same model' wording."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/grok-4-7",
+          "retrieved": "2026-10-07",
+          "claim": "Fast variant: where it runs, 2x price"
+        },
+        {
+          "url": "https://docs.x.ai/developers/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "Grok 4.7 Fast price table"
+        },
+        {
+          "url": "https://x.ai/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plan prices"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "xai.grok-4-7@opencode",
+      "model": {
+        "id": "grok-4.7",
+        "name": "Grok 4.7",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.7",
+          "grok-4.7",
+          "grok4.7",
+          "x-ai/grok-4.7",
+          "xai/grok-4.7"
+        ]
+      },
+      "harness": {
+        "id": "opencode",
+        "name": "OpenCode",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "SuperGrok Lite",
+          "SuperGrok",
+          "SuperGrok Plus",
+          "SuperGrok Heavy"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 6,
+          "plan_usd_month": 30
+        },
+        "plan_prices": {
+          "SuperGrok Lite": null,
+          "SuperGrok": 30,
+          "SuperGrok Plus": 100,
+          "SuperGrok Heavy": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 500000,
+        "max_output_tokens": null,
+        "notes": "OpenCode xAI provider: SuperGrok subscription via device-code OAuth, or a pay-as-you-go xAI API key."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://opencode.ai/docs/providers/",
+          "retrieved": "2026-10-07",
+          "claim": "xAI provider auth options"
+        },
+        {
+          "url": "https://docs.x.ai/developers/grok-4-7",
+          "retrieved": "2026-10-07",
+          "claim": "price, context"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "xai.grok-4-6@grok-web",
+      "model": {
+        "id": "grok-4.6",
+        "name": "Grok 4.6",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.6",
+          "grok-4.6",
+          "x-ai/grok-4.6"
+        ]
+      },
+      "harness": {
+        "id": "grok-web",
+        "name": "Grok (grok.com and mobile apps)",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "Grok Free",
+          "SuperGrok Lite",
+          "SuperGrok",
+          "SuperGrok Plus",
+          "SuperGrok Heavy"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Grok Free": 0,
+          "SuperGrok Lite": null,
+          "SuperGrok": 30,
+          "SuperGrok Plus": 100,
+          "SuperGrok Heavy": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "x.ai/pricing names 'Grok 4.6 model' for SuperGrok; Grok 4.7 is not listed for the consumer app as of 2026-10-07. Free tier has its own Chat/Voice limits; paid plans share one weekly pool. Web and iOS/Android; no desktop app listed. Context not published."
+      },
+      "capabilities": [
+        "web_search",
+        "files",
+        "voice",
+        "image_output"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://x.ai/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "plans, prices, Grok 4.6 in SuperGrok"
+        },
+        {
+          "url": "https://docs.x.ai/grok/overview",
+          "retrieved": "2026-10-07",
+          "claim": "surfaces: web, iOS, Android"
+        },
+        {
+          "url": "https://docs.x.ai/grok/faq",
+          "retrieved": "2026-10-07",
+          "claim": "weekly usage pool"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "xai.grok-4-6@xai-api",
+      "model": {
+        "id": "grok-4.6",
+        "name": "Grok 4.6",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.6",
+          "grok-4.6",
+          "x-ai/grok-4.6"
+        ]
+      },
+      "harness": {
+        "id": "xai-api",
+        "name": "xAI API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 6,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 500000,
+        "max_output_tokens": null,
+        "notes": "Prompts >= 200K tokens: $4/$12. Cached input $0.50."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/models",
+          "retrieved": "2026-10-07",
+          "claim": "price, context"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "google.gemini-3-8-flash@gemini-api",
+      "model": {
+        "id": "gemini-3.8-flash",
+        "name": "Gemini 3.8 Flash",
+        "maker": "Google",
+        "released": null,
+        "aliases": [
+          "gemini 3.8 flash",
+          "gemini-3.8-flash",
+          "gemini-group/gemini-3.8-flash",
+          "google/gemini-3.8-flash"
+        ]
+      },
+      "harness": {
+        "id": "gemini-api",
+        "name": "Gemini Developer API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.75,
+          "output_usd_per_mtok": 3.75,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1048576,
+        "max_output_tokens": 65536,
+        "notes": "Introductory price through 2026-12-31; $1.50/$7.50 from 2027-01-01. Free tier available. Batch 50% off. Search grounding: 5,000 free/month then $14 per 1,000. Computer use is Preview."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "computer_use",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+          "retrieved": "2026-10-07",
+          "claim": "token limits, capabilities"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "google.gemini-3-7-flash@gemini-api",
+      "model": {
+        "id": "gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
+        "maker": "Google",
+        "released": null,
+        "aliases": [
+          "gemini 3.7 flash",
+          "gemini-3.7-flash",
+          "gemini-group/gemini-3.7-flash",
+          "gflash",
+          "google/gemini-3.7-flash"
+        ]
+      },
+      "harness": {
+        "id": "gemini-api",
+        "name": "Gemini Developer API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.75,
+          "output_usd_per_mtok": 3.75,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1048576,
+        "max_output_tokens": null,
+        "notes": "Introductory price through 2026-12-31; $1.50/$7.50 from 2027-01-01. Free tier available. Batch 50% off. Search grounding: 5,000 free/month then $14 per 1,000. Previous-generation Flash. Context from OpenRouter."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models",
+          "retrieved": "2026-10-07",
+          "claim": "status: previous generation"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "google.gemini-3-1-pro-preview@gemini-api",
+      "model": {
+        "id": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro (Preview)",
+        "maker": "Google",
+        "released": null,
+        "aliases": [
+          "3.1 pro",
+          "gemini 3.1 pro",
+          "gemini-3.1-pro",
+          "gemini-3.1-pro-preview",
+          "gemini-3.1-pro-preview-customtools",
+          "gemini-group/gemini-3.1-pro-preview",
+          "google/gemini-3.1-pro-preview"
+        ]
+      },
+      "harness": {
+        "id": "gemini-api",
+        "name": "Gemini Developer API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 12,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1048576,
+        "max_output_tokens": 65536,
+        "notes": "Preview. Prompts > 200K: $4/$18. No free API tier. Batch 50% off. Separate -customtools endpoint for bash+custom tools."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+          "retrieved": "2026-10-07",
+          "claim": "token limits, capabilities"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "google.gemini-3-8-flash@gemini-cli",
+      "model": {
+        "id": "gemini-3.8-flash",
+        "name": "Gemini 3.8 Flash",
+        "maker": "Google",
+        "released": null,
+        "aliases": [
+          "gemini 3.8 flash",
+          "gemini-3.8-flash",
+          "gemini-group/gemini-3.8-flash",
+          "google/gemini-3.8-flash"
+        ]
+      },
+      "harness": {
+        "id": "gemini-cli",
+        "name": "Gemini CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Gemini Code Assist (Individual)",
+          "Google AI Pro",
+          "Google AI Ultra 5x",
+          "Google AI Ultra 20x"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.75,
+          "output_usd_per_mtok": 3.75,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Gemini Code Assist (Individual)": 0,
+          "Google AI Pro": 19.99,
+          "Google AI Ultra 5x": 99.99,
+          "Google AI Ultra 20x": 199.99
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1048576,
+        "max_output_tokens": null,
+        "notes": "LATEST_GEMINI_FLASH_MODEL in Gemini CLI source. Daily requests per user: Code Assist Individual (free Google login) 1,000; Google AI Pro 1,500; Ultra 2,000; unpaid API key 250 (Flash only). API key pay-as-you-go also works."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/config/models.ts",
+          "retrieved": "2026-10-07",
+          "claim": "gemini-3.8-flash is the CLI's latest Flash"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/quota-and-pricing.md",
+          "retrieved": "2026-10-07",
+          "claim": "quotas per plan"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+          "retrieved": "2026-10-07",
+          "claim": "context"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "google.gemini-3-1-pro-preview@gemini-cli",
+      "model": {
+        "id": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro (Preview)",
+        "maker": "Google",
+        "released": null,
+        "aliases": [
+          "3.1 pro",
+          "gemini 3.1 pro",
+          "gemini-3.1-pro",
+          "gemini-3.1-pro-preview",
+          "gemini-3.1-pro-preview-customtools",
+          "gemini-group/gemini-3.1-pro-preview",
+          "google/gemini-3.1-pro-preview"
+        ]
+      },
+      "harness": {
+        "id": "gemini-cli",
+        "name": "Gemini CLI",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [
+          "Gemini Code Assist (Individual)",
+          "Google AI Pro",
+          "Google AI Ultra 5x",
+          "Google AI Ultra 20x"
+        ],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 2,
+          "output_usd_per_mtok": 12,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Gemini Code Assist (Individual)": 0,
+          "Google AI Pro": 19.99,
+          "Google AI Ultra 5x": 99.99,
+          "Google AI Ultra 20x": 199.99
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1048576,
+        "max_output_tokens": null,
+        "notes": "PREVIEW_GEMINI_3_1_MODEL in Gemini CLI source; Auto mode picks between Pro and Flash. Daily requests per user: Code Assist Individual (free Google login) 1,000; Google AI Pro 1,500; Ultra 2,000; unpaid API key 250 (Flash only). API key pay-as-you-go also works."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/config/models.ts",
+          "retrieved": "2026-10-07",
+          "claim": "gemini-3.1-pro-preview in CLI"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/resources/quota-and-pricing.md",
+          "retrieved": "2026-10-07",
+          "claim": "quotas per plan"
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+          "retrieved": "2026-10-07",
+          "claim": "context"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "google.gemini-3-1-pro-preview@gemini-web",
+      "model": {
+        "id": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro (Preview)",
+        "maker": "Google",
+        "released": null,
+        "aliases": [
+          "3.1 pro",
+          "gemini 3.1 pro",
+          "gemini-3.1-pro",
+          "gemini-3.1-pro-preview",
+          "gemini-3.1-pro-preview-customtools",
+          "gemini-group/gemini-3.1-pro-preview",
+          "google/gemini-3.1-pro-preview"
+        ]
+      },
+      "harness": {
+        "id": "gemini-web",
+        "name": "Gemini app (gemini.google.com)",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "Google AI Free",
+          "Google AI Plus",
+          "Google AI Pro",
+          "Google AI Ultra 5x",
+          "Google AI Ultra 20x"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Google AI Free": 0,
+          "Google AI Plus": 4.99,
+          "Google AI Pro": 19.99,
+          "Google AI Ultra 5x": 99.99,
+          "Google AI Ultra 20x": 199.99
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Free: 'varying access to 3.1 Pro'. Plus 2x, Pro 4x, Ultra up to 20x Free's limits. Pro plan copy mentions a 1M token context window, not tied to a model, so context left null."
+      },
+      "capabilities": [
+        "vision",
+        "files",
+        "web_search",
+        "voice",
+        "image_output"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://gemini.google/subscriptions/",
+          "retrieved": "2026-10-07",
+          "claim": "plans, US prices, model access per plan"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "google.gemini-3-6-flash@gemini-web",
+      "model": {
+        "id": "gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
+        "maker": "Google",
+        "released": null,
+        "aliases": [
+          "gemini 3.6 flash",
+          "gemini-3.6-flash",
+          "google/gemini-3.6-flash"
+        ]
+      },
+      "harness": {
+        "id": "gemini-web",
+        "name": "Gemini app (gemini.google.com)",
+        "kind": "web",
+        "version": null
+      },
+      "surface": "web",
+      "access": {
+        "plans": [
+          "Google AI Free",
+          "Google AI Plus",
+          "Google AI Pro",
+          "Google AI Ultra 5x",
+          "Google AI Ultra 20x"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": 0
+        },
+        "plan_prices": {
+          "Google AI Free": 0,
+          "Google AI Plus": 4.99,
+          "Google AI Pro": 19.99,
+          "Google AI Ultra 5x": 99.99,
+          "Google AI Ultra 20x": 199.99
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Subscriptions page lists 'Access to 3.6 Flash' for Free (not 3.8 Flash). Context not published."
+      },
+      "capabilities": [
+        "vision",
+        "files",
+        "web_search",
+        "voice",
+        "image_output"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://gemini.google/subscriptions/",
+          "retrieved": "2026-10-07",
+          "claim": "Free: access to 3.6 Flash; plan prices"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "handoff"
+      }
+    },
+    {
+      "id": "zai.glm-5-3@zai-api",
+      "model": {
+        "id": "glm-5.3",
+        "name": "GLM-5.3",
+        "maker": "Z.ai",
+        "released": null,
+        "aliases": [
+          "fireworks-primary/glm-5p3",
+          "glm 5.3",
+          "glm-5.3",
+          "glm-5p3",
+          "z-ai/glm-5.3",
+          "zai-org/GLM-5.3"
+        ]
+      },
+      "harness": {
+        "id": "zai-api",
+        "name": "Z.ai API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 1.4,
+          "output_usd_per_mtok": 4.4,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1048576,
+        "max_output_tokens": null,
+        "notes": "Z.ai price; the maintainer reaches it through TrueFoundry/Fireworks (fireworks-primary/glm-5p3), whose price may differ. OpenRouter lists $0.07/$7, which disagrees with Z.ai. Context from OpenRouter."
+      },
+      "capabilities": [
+        "tools",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context; OpenRouter price disagrees"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "zai.glm-5-3-flash@zai-api",
+      "model": {
+        "id": "glm-5.3-flash",
+        "name": "GLM-5.3-Flash",
+        "maker": "Z.ai",
+        "released": null,
+        "aliases": [
+          "glm 5.3 flash",
+          "glm-5.3-flash",
+          "glm-5p3-flash",
+          "z-ai/glm-5.3-flash",
+          "zai-org/GLM-5.3-Flash"
+        ]
+      },
+      "harness": {
+        "id": "zai-api",
+        "name": "Z.ai API",
+        "kind": "api",
+        "version": null
+      },
+      "surface": "api",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 0.15,
+          "output_usd_per_mtok": 0.5,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1048576,
+        "max_output_tokens": null,
+        "notes": "the maintainer's ox route (openrouter z-ai/glm-5.3-flash). OpenRouter price agrees. Context from OpenRouter."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "context, modalities, price cross-check"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "qwen.qwen3-5-9b@ollama",
+      "model": {
+        "id": "qwen3.5-9b",
+        "name": "Qwen3.5 9B",
+        "maker": "Alibaba Qwen",
+        "released": null,
+        "aliases": [
+          "qwen 3.5 9b",
+          "qwen/qwen3.5-9b",
+          "Qwen/Qwen3.5-9B",
+          "qwen3.5-9b",
+          "qwen3.5:9b",
+          "qwen35"
+        ]
+      },
+      "harness": {
+        "id": "ollama",
+        "name": "Ollama",
+        "kind": "local-runtime",
+        "version": null
+      },
+      "surface": "local",
+      "access": {
+        "plans": [],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": {
+          "runtime": "ollama",
+          "host": "mini",
+          "installed": null,
+          "fit": null
+        }
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Served by Ollama on the remote machine via model-route (forwarded to laptop :11434). Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+      },
+      "capabilities": [],
+      "privacy": "local",
+      "sources": [
+        {
+          "url": "https://ollama.com/library/qwen3.5",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        },
+        {
+          "url": "file://~/.local/bin/model-route",
+          "retrieved": "2026-10-07",
+          "claim": "runtime and host"
+        },
+        {
+          "url": "file://~/.zeroclaw/config.toml",
+          "retrieved": "2026-10-07",
+          "claim": "model id qwen3.5:9b"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "meta.llama3-2-3b@ollama",
+      "model": {
+        "id": "llama3.2-3b",
+        "name": "Llama 3.2 3B Instruct",
+        "maker": "Meta",
+        "released": null,
+        "aliases": [
+          "llama 3.2",
+          "llama3.2",
+          "llama3.2:3b",
+          "llama3.2:latest",
+          "meta-llama/Llama-3.2-3B-Instruct",
+          "meta-llama/llama-3.2-3b-instruct"
+        ]
+      },
+      "harness": {
+        "id": "ollama",
+        "name": "Ollama",
+        "kind": "local-runtime",
+        "version": null
+      },
+      "surface": "local",
+      "access": {
+        "plans": [],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": {
+          "runtime": "ollama",
+          "host": "mini",
+          "installed": null,
+          "fit": null
+        }
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "Ollama tag llama3.2:latest; the 3B size is inferred from the default tag, not checked on the box. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+      },
+      "capabilities": [],
+      "privacy": "local",
+      "sources": [
+        {
+          "url": "https://ollama.com/library/llama3.2",
+          "retrieved": "2026-10-07",
+          "claim": "model identity, default tag"
+        },
+        {
+          "url": "file://~/.local/bin/model-route",
+          "retrieved": "2026-10-07",
+          "claim": "runtime and host"
+        },
+        {
+          "url": "file://~/.zeroclaw/config.toml",
+          "retrieved": "2026-10-07",
+          "claim": "model id llama3.2:latest"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "conway.underdog-woof-4b-1-1@mlx-lm",
+      "model": {
+        "id": "underdog-woof-4b-1.1",
+        "name": "Underdog Woof 4B 1.1",
+        "maker": "Conway Research",
+        "released": null,
+        "aliases": [
+          "ConwayResearch/Underdog-Woof-4B-1.1",
+          "custom.woof",
+          "default_model",
+          "underdog woof",
+          "Underdog-Woof-4B-1.1",
+          "woof"
+        ]
+      },
+      "harness": {
+        "id": "mlx-lm",
+        "name": "mlx_lm.server",
+        "kind": "local-runtime",
+        "version": null
+      },
+      "surface": "local",
+      "access": {
+        "plans": [],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": {
+          "runtime": "mlx_lm.server",
+          "host": "mini",
+          "installed": null,
+          "fit": null
+        }
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "model-route 'woof' route; exposed on :8081 as model id default_model. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+      },
+      "capabilities": [],
+      "privacy": "local",
+      "sources": [
+        {
+          "url": "https://huggingface.co/ConwayResearch/Underdog-Woof-4B-1.1",
+          "retrieved": "2026-10-07",
+          "claim": "model identity, maker"
+        },
+        {
+          "url": "file://~/.local/bin/model-route",
+          "retrieved": "2026-10-07",
+          "claim": "runtime, host, alias default_model"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "prismml.ternary-bonsai-2-27b@llama-cpp",
+      "model": {
+        "id": "ternary-bonsai-2-27b",
+        "name": "Ternary Bonsai 2 27B",
+        "maker": "PrismML",
+        "released": null,
+        "aliases": [
+          "bonsai",
+          "bonsai 2",
+          "bonsai-mini",
+          "bonsai2-27b",
+          "llamacpp.bonsai",
+          "prism-ml/ternary-bonsai-2-27b",
+          "prism-ml/Ternary-Bonsai-2-27B-gguf",
+          "Ternary-Bonsai-2-27B",
+          "Ternary-Bonsai-2-27B-PTQ1_0"
+        ]
+      },
+      "harness": {
+        "id": "llama-cpp",
+        "name": "llama.cpp (llama-server)",
+        "kind": "local-runtime",
+        "version": null
+      },
+      "surface": "local",
+      "access": {
+        "plans": [],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": {
+          "runtime": "llama.cpp (PrismML fork)",
+          "host": "mini",
+          "installed": null,
+          "fit": null
+        }
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "model-route 'bonsai' route (PTQ1_0 GGUF, served as bonsai-mini). Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+      },
+      "capabilities": [],
+      "privacy": "local",
+      "sources": [
+        {
+          "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+          "retrieved": "2026-10-07",
+          "claim": "model identity, maker"
+        },
+        {
+          "url": "file://~/.local/bin/model-route",
+          "retrieved": "2026-10-07",
+          "claim": "runtime, host, GGUF file"
+        },
+        {
+          "url": "file://~/.zeroclaw/config.toml",
+          "retrieved": "2026-10-07",
+          "claim": "model id bonsai2-27b"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "poolside.laguna-xs-2-1@local-openai",
+      "model": {
+        "id": "laguna-xs-2.1",
+        "name": "Laguna XS 2.1",
+        "maker": "Poolside",
+        "released": null,
+        "aliases": [
+          "laguna",
+          "laguna xs 2.1",
+          "laguna-xs-2.1",
+          "poolside/laguna-xs-2.1",
+          "poolside/Laguna-XS-2.1"
+        ]
+      },
+      "harness": {
+        "id": "local-openai",
+        "name": "local OpenAI-compatible server",
+        "kind": "local-runtime",
+        "version": null
+      },
+      "surface": "local",
+      "access": {
+        "plans": [],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": {
+          "runtime": "openai-compatible server",
+          "host": null,
+          "installed": null,
+          "fit": null
+        }
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "In the maintainer's config on 127.0.0.1:8083; which server and host is not recorded. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+      },
+      "capabilities": [],
+      "privacy": "local",
+      "sources": [
+        {
+          "url": "https://huggingface.co/poolside/Laguna-XS-2.1",
+          "retrieved": "2026-10-07",
+          "claim": "model identity, maker"
+        },
+        {
+          "url": "file://~/.zeroclaw/config.toml",
+          "retrieved": "2026-10-07",
+          "claim": "model id laguna-xs-2.1"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "qwen.qwen3-8-27b@local-openai",
+      "model": {
+        "id": "qwen3.8-27b",
+        "name": "Qwen3.8 27B",
+        "maker": "Alibaba Qwen",
+        "released": null,
+        "aliases": [
+          "qwen 3.8 27b",
+          "qwen/qwen3.8-27b",
+          "Qwen/Qwen3.8-27B",
+          "qwen3.8-27b",
+          "qwen38"
+        ]
+      },
+      "harness": {
+        "id": "local-openai",
+        "name": "local OpenAI-compatible server",
+        "kind": "local-runtime",
+        "version": null
+      },
+      "surface": "local",
+      "access": {
+        "plans": [],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": {
+          "runtime": "openai-compatible server",
+          "host": null,
+          "installed": null,
+          "fit": null
+        }
+      },
+      "limits": {
+        "context_tokens": null,
+        "max_output_tokens": null,
+        "notes": "In the maintainer's config on 127.0.0.1:8083; which server and host is not recorded. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+      },
+      "capabilities": [],
+      "privacy": "local",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+          "retrieved": "2026-10-07",
+          "claim": "model identity"
+        },
+        {
+          "url": "file://~/.zeroclaw/config.toml",
+          "retrieved": "2026-10-07",
+          "claim": "model id qwen3.8-27b"
+        }
+      ],
+      "updated": "2026-10-07",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "xai.grok-4-7@cursor",
+      "model": {
+        "id": "grok-4.7",
+        "name": "Grok 4.7",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.7",
+          "grok-4.7",
+          "grok4.7",
+          "x-ai/grok-4.7",
+          "xai/grok-4.7"
+        ]
+      },
+      "harness": {
+        "id": "cursor",
+        "name": "Cursor",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "Cursor (any plan)"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {
+          "Cursor (any plan)": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 500000,
+        "max_output_tokens": null,
+        "notes": "Grok 4.7 inside the Cursor IDE; xAI lists Cursor as available on all plans. Context per xAI's model page. Cursor's plan names and prices are not in this catalog: cursor.com refused automated fetches on 2026-10-08. Check cursor.com/pricing. No Eyrie adapter for Cursor (H-CUR0/H-CUR1); cloud agents are not catalogued until H-CUR0 verifies them."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/grok-4-7",
+          "retrieved": "2026-10-07",
+          "claim": "Where it runs: Cursor, available on all plans"
+        }
+      ],
+      "updated": "2026-10-08",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "xai.grok-4-7-fast@cursor",
+      "model": {
+        "id": "grok-4.7-fast",
+        "name": "Grok 4.7 Fast",
+        "maker": "xAI (SpaceXAI)",
+        "released": null,
+        "aliases": [
+          "grok 4.7 (fast)",
+          "grok 4.7 fast",
+          "grok fast",
+          "grok-4.7-fast"
+        ]
+      },
+      "harness": {
+        "id": "cursor",
+        "name": "Cursor",
+        "kind": "desktop",
+        "version": null
+      },
+      "surface": "desktop",
+      "access": {
+        "plans": [
+          "Cursor (any plan)"
+        ],
+        "api": false,
+        "price": {
+          "input_usd_per_mtok": null,
+          "output_usd_per_mtok": null,
+          "plan_usd_month": null
+        },
+        "plan_prices": {
+          "Cursor (any plan)": null
+        },
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 500000,
+        "max_output_tokens": null,
+        "notes": "Same model as Grok 4.7 on faster infrastructure; xAI says it is available only in Cursor and Grok Build and that Cursor bills it through the Cursor plan (xAI's own per-token rates do not apply here). Not on the public xAI API. Cursor's plan names and prices are not in this catalog: cursor.com refused automated fetches on 2026-10-08. Check cursor.com/pricing. No Eyrie adapter for Cursor (H-CUR0/H-CUR1); cloud agents are not catalogued until H-CUR0 verifies them."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "web_search",
+        "code_execution",
+        "long_context"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/grok-4-7",
+          "retrieved": "2026-10-07",
+          "claim": "Fast variant: only in Cursor and Grok Build, billed through the plan"
+        },
+        {
+          "url": "https://docs.x.ai/developers/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "Cursor bills its own fast variant through the Cursor plan"
+        }
+      ],
+      "updated": "2026-10-08",
+      "dispatch": {
+        "mode": "manual"
+      }
+    },
+    {
+      "id": "anthropic.claude-opus-5-5@zeroclaw",
+      "model": {
+        "id": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "maker": "Anthropic",
+        "released": "2026-09-22",
+        "aliases": [
+          "anthropic.claude-opus-5-5",
+          "anthropic/claude-opus-5.5",
+          "aws-bedrock/global.anthropic.claude-opus-5-5",
+          "claude opus 5.5",
+          "claude-group/claude-opus-5-5",
+          "claude-opus-5-5",
+          "global.anthropic.claude-opus-5-5",
+          "opus 5.5",
+          "opus-5-5",
+          "opus5.5"
+        ]
+      },
+      "harness": {
+        "id": "zeroclaw",
+        "name": "ZeroClaw",
+        "kind": "cli",
+        "version": null
+      },
+      "surface": "cli",
+      "access": {
+        "plans": [],
+        "api": true,
+        "price": {
+          "input_usd_per_mtok": 4,
+          "output_usd_per_mtok": 20,
+          "plan_usd_month": null
+        },
+        "plan_prices": {},
+        "local": null
+      },
+      "limits": {
+        "context_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "notes": "Opus 5.5 driven by a ZeroClaw agent (agent loop, tools, memory, channels) on your own machine. ZeroClaw is provider-agnostic: this entry is the Anthropic provider with an API key, priced at Anthropic's API rates. Its README also documents Claude Max setup-token auth; plan coverage is not listed here."
+      },
+      "capabilities": [
+        "tools",
+        "vision",
+        "files",
+        "web_search",
+        "code_execution",
+        "long_context",
+        "computer_use"
+      ],
+      "privacy": "cloud",
+      "sources": [
+        {
+          "url": "https://github.com/zeroclaw-labs/zeroclaw",
+          "retrieved": "2026-10-08",
+          "claim": "provider-agnostic agent runtime on your machine with your keys; Anthropic provider; ACP; Claude Max setup-token auth"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "price"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "retrieved": "2026-10-07",
+          "claim": "capabilities: web search, code execution and computer use tools on the Claude API"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "retrieved": "2026-10-07",
+          "claim": "context window, max output, API id"
+        },
+        {
+          "url": "https://openrouter.ai/api/v1/models",
+          "retrieved": "2026-10-07",
+          "claim": "price cross-check (agrees)"
+        }
+      ],
+      "updated": "2026-10-08",
+      "dispatch": {
+        "mode": "eyrie",
+        "adapter": "zeroclaw-acp"
+      }
+    }
+  ],
+  "ambiguous_aliases": {
+    "_note": "Bare family names map to different models over time. Extractors: pick the newest candidate whose 'from' date is on or before the observation date; if the source names a harness that pins a version (e.g. Claude Code's `fable` alias = Fable 5.1), prefer that. 'from' dates are OpenRouter listing dates (proxy for release) unless marked maker.",
+    "opus": [
+      {
+        "model": "claude-opus-5-5",
+        "from": "2026-09-22"
+      },
+      {
+        "model": "claude-opus-5",
+        "from": "2026-07-24"
+      }
+    ],
+    "claude opus": [
+      {
+        "model": "claude-opus-5-5",
+        "from": "2026-09-22"
+      },
+      {
+        "model": "claude-opus-5",
+        "from": "2026-07-24"
+      }
+    ],
+    "fable": [
+      {
+        "model": "claude-fable-5-1",
+        "from": "2026-09-01"
+      },
+      {
+        "model": "claude-fable-5",
+        "from": "2026-06-09"
+      },
+      {
+        "_known_fact": "docs/picker/README.md: a teammate's 'Fable' in his post-mortems is claude-fable-5"
+      }
+    ],
+    "sonnet": [
+      {
+        "model": "claude-sonnet-5-5",
+        "from": "2026-09-28"
+      },
+      {
+        "model": "claude-sonnet-5",
+        "from": "2026-06-30"
+      }
+    ],
+    "haiku": [
+      {
+        "model": "claude-haiku-4-5",
+        "from": "2025-10-15"
+      }
+    ],
+    "sol": [
+      {
+        "model": "gpt-6.1-sol",
+        "from": "2026-09-29"
+      },
+      {
+        "model": "gpt-6-sol",
+        "from": "2026-09-22"
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "from": "2026-07-09"
+      }
+    ],
+    "luna": [
+      {
+        "model": "gpt-6-luna",
+        "from": "2026-09-22"
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "from": "2026-07-09"
+      }
+    ],
+    "grok": [
+      {
+        "model": "grok-4.7",
+        "from": "2026-09-21"
+      },
+      {
+        "model": "grok-4.6",
+        "from": "2026-08-12"
+      }
+    ],
+    "gemini flash": [
+      {
+        "model": "gemini-3.8-flash",
+        "from": "2026-09-02"
+      },
+      {
+        "model": "gemini-3.7-flash",
+        "from": "2026-08-13"
+      },
+      {
+        "model": "gemini-3.6-flash",
+        "from": "2026-07-21"
+      }
+    ],
+    "gemini pro": [
+      {
+        "model": "gemini-3.1-pro-preview",
+        "from": "2026-02-19"
+      }
+    ],
+    "codex": [
+      {
+        "_note": "Usually the harness (Codex CLI/app), not a model. As a model: gpt-5.3-codex or gpt-5-codex (both deprecated)."
+      }
+    ]
+  },
+  "unmapped_config_models": {
+    "_note": "Model strings in the maintainer's config that this catalog does not map, with the reason.",
+    "deepseek-reasoner": "DeepSeek API alias; which DeepSeek model it serves today was not checked.",
+    "ai21/jamba-large-1.7": "Configured as openrouter.default but no longer in OpenRouter's model list.",
+    "devstral-small-2": "Local route on :8083; model card not checked (Mistral Devstral Small 2 is my guess, unverified).",
+    "whisper-large-v3-turbo": "Speech-to-text, not a chat model.",
+    "gpt-5 (openai.broken)": "Points at 127.0.0.1:65534, a deliberately broken test route."
+  }
+}

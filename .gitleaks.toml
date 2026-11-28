@@ -1,0 +1,10 @@
+title = "eyrie"
+[extend]
+useDefault = true
+[allowlist]
+description = "Obviously fake fixtures used by tests"
+paths = [
+  '''internal/embedded/exec_.*_test\.go''',
+  '''internal/harness/harness_test\.go''',
+  '''internal/cursorcloud/testdata/.*''',
+]

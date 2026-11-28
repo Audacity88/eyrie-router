@@ -1,0 +1,536 @@
+{
+  "updated": "2026-10-07",
+  "about": "Curated local model families the picker scores with llmfit (fit, speed, quant only; llmfit is not used for discovery). One entry per official release: instruct/chat builds from the maker's own Hugging Face org; quantized re-uploads are left to llmfit's best_quant. Sizes and context from llmfit's database; release date is the Hugging Face repo creation date. tools: llmfit's tool_use capability, else the maker's card (tools_source). Update by hand when a maker ships a new local size.",
+  "orgs": [
+    "Qwen",
+    "meta-llama",
+    "google",
+    "mistralai",
+    "zai-org",
+    "openai"
+  ],
+  "sources": [
+    {
+      "url": "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=100",
+      "retrieved": "2026-10-07",
+      "claim": "current model list"
+    },
+    {
+      "url": "https://huggingface.co/api/models?author=meta-llama&sort=createdAt&direction=-1&limit=100",
+      "retrieved": "2026-10-07",
+      "claim": "current model list"
+    },
+    {
+      "url": "https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=100",
+      "retrieved": "2026-10-07",
+      "claim": "current model list"
+    },
+    {
+      "url": "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=100",
+      "retrieved": "2026-10-07",
+      "claim": "current model list"
+    },
+    {
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=100",
+      "retrieved": "2026-10-07",
+      "claim": "current model list"
+    },
+    {
+      "url": "https://huggingface.co/api/models?author=openai&sort=createdAt&direction=-1&limit=100",
+      "retrieved": "2026-10-07",
+      "claim": "current model list"
+    },
+    {
+      "url": "https://huggingface.co/api/models?author=mistralai&search=Devstral&sort=createdAt&direction=-1&limit=30",
+      "retrieved": "2026-10-07",
+      "claim": "Devstral releases"
+    },
+    {
+      "url": "https://huggingface.co/api/models/<id>",
+      "retrieved": "2026-10-07",
+      "claim": "per model: created date, license"
+    },
+    {
+      "url": "llmfit 1.1.16 `llmfit --json list`",
+      "retrieved": "2026-10-07",
+      "claim": "llmfit names, parameter counts, context length, capabilities"
+    },
+    {
+      "url": "model cards listed in tools_source",
+      "retrieved": "2026-10-07",
+      "claim": "tool calling for models llmfit lists without tool_use"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "Qwen/Qwen3.8-27B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "27.8B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2026-08-05",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.8-27B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "180.0B",
+      "active_params_b": 6.0,
+      "context_tokens": 262144,
+      "released": "2026-08-24",
+      "license": "other",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.8-Flash-Next"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    },
+    {
+      "id": "Qwen/Qwen3.6-27B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "27.8B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2026-04-21",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.6-27B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.6-27B"
+    },
+    {
+      "id": "Qwen/Qwen3.6-35B-A3B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "36.0B",
+      "active_params_b": 3.0,
+      "context_tokens": 262144,
+      "released": "2026-04-15",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.6-35B-A3B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-Next",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "79.7B",
+      "active_params_b": 3.0,
+      "context_tokens": 262144,
+      "released": "2026-01-30",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3-Coder-Next"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+    },
+    {
+      "id": "Qwen/Qwen3.5-122B-A10B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "125.1B",
+      "active_params_b": 10.0,
+      "context_tokens": 262144,
+      "released": "2026-02-24",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.5-122B-A10B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+    },
+    {
+      "id": "Qwen/Qwen3.5-35B-A3B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "36.0B",
+      "active_params_b": 3.0,
+      "context_tokens": 262144,
+      "released": "2026-02-24",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.5-35B-A3B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
+    },
+    {
+      "id": "Qwen/Qwen3.5-27B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "27.8B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2026-02-24",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.5-27B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.5-27B"
+    },
+    {
+      "id": "Qwen/Qwen3.5-9B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "9.7B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2026-02-27",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.5-9B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.5-9B"
+    },
+    {
+      "id": "Qwen/Qwen3.5-4B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "4.7B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2026-02-27",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.5-4B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.5-4B"
+    },
+    {
+      "id": "Qwen/Qwen3.5-2B",
+      "family": "Qwen",
+      "maker": "Alibaba (Qwen)",
+      "params": "2.3B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2026-02-28",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "Qwen/Qwen3.5-2B"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen3.5-2B"
+    },
+    {
+      "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "family": "Llama",
+      "maker": "Meta",
+      "params": "108.6B",
+      "active_params_b": 17.0,
+      "context_tokens": 10485760,
+      "released": "2025-04-02",
+      "license": "other",
+      "tools": true,
+      "tools_basis": "Meta's Llama 4 prompt format doc: 'Tool calling ... zero shot function calling' (HF card is gated)",
+      "llmfit_names": [
+        "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+      ],
+      "source": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "tools_source": "https://github.com/meta-llama/llama-models/blob/main/models/llama4/prompt_format.md"
+    },
+    {
+      "id": "meta-llama/Llama-3.3-70B-Instruct",
+      "family": "Llama",
+      "maker": "Meta",
+      "params": "70.6B",
+      "active_params_b": null,
+      "context_tokens": 131072,
+      "released": "2024-11-26",
+      "license": "llama3.3",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "meta-llama/Llama-3.3-70B-Instruct"
+      ],
+      "source": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "family": "Llama",
+      "maker": "Meta",
+      "params": "8.0B",
+      "active_params_b": null,
+      "context_tokens": 1048576,
+      "released": "2024-07-18",
+      "license": "llama3.1",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "meta-llama/Llama-3.1-8B-Instruct"
+      ],
+      "source": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+    },
+    {
+      "id": "meta-llama/Llama-3.2-3B-Instruct",
+      "family": "Llama",
+      "maker": "Meta",
+      "params": "3.2B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2024-09-18",
+      "license": "llama3.2",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "meta-llama/Llama-3.2-3B-Instruct"
+      ],
+      "source": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+    },
+    {
+      "id": "meta-llama/Llama-3.2-1B-Instruct",
+      "family": "Llama",
+      "maker": "Meta",
+      "params": "1.2B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2024-09-18",
+      "license": "llama3.2",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "meta-llama/Llama-3.2-1B-Instruct"
+      ],
+      "source": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct"
+    },
+    {
+      "id": "google/gemma-4-31B-it",
+      "family": "Gemma",
+      "maker": "Google",
+      "params": "32.7B",
+      "active_params_b": null,
+      "context_tokens": 262144,
+      "released": "2026-03-11",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "google/gemma-4-31B-it"
+      ],
+      "source": "https://huggingface.co/google/gemma-4-31B-it"
+    },
+    {
+      "id": "google/gemma-4-26B-A4B-it",
+      "family": "Gemma",
+      "maker": "Google",
+      "params": "26.5B",
+      "active_params_b": 4.0,
+      "context_tokens": 262144,
+      "released": "2026-03-11",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "google/gemma-4-26B-A4B-it"
+      ],
+      "source": "https://huggingface.co/google/gemma-4-26B-A4B-it"
+    },
+    {
+      "id": "google/gemma-3-27b-it",
+      "family": "Gemma",
+      "maker": "Google",
+      "params": "27.4B",
+      "active_params_b": null,
+      "context_tokens": 1048576,
+      "released": "2025-03-01",
+      "license": "gemma",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "google/gemma-3-27b-it"
+      ],
+      "source": "https://huggingface.co/google/gemma-3-27b-it"
+    },
+    {
+      "id": "google/gemma-3-12b-it",
+      "family": "Gemma",
+      "maker": "Google",
+      "params": "12.2B",
+      "active_params_b": null,
+      "context_tokens": 1048576,
+      "released": "2025-03-01",
+      "license": "gemma",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "google/gemma-3-12b-it"
+      ],
+      "source": "https://huggingface.co/google/gemma-3-12b-it"
+    },
+    {
+      "id": "google/gemma-3-4b-it",
+      "family": "Gemma",
+      "maker": "Google",
+      "params": "4.3B",
+      "active_params_b": null,
+      "context_tokens": 1048576,
+      "released": "2025-02-20",
+      "license": "gemma",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "google/gemma-3-4b-it"
+      ],
+      "source": "https://huggingface.co/google/gemma-3-4b-it"
+    },
+    {
+      "id": "google/gemma-3n-E4B-it",
+      "family": "Gemma",
+      "maker": "Google",
+      "params": "8.4B",
+      "active_params_b": null,
+      "context_tokens": 32768,
+      "released": "2025-06-03",
+      "license": "gemma",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "google/gemma-3n-E4B-it"
+      ],
+      "source": "https://huggingface.co/google/gemma-3n-E4B-it"
+    },
+    {
+      "id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+      "family": "Devstral",
+      "maker": "Mistral AI",
+      "params": "24.0B",
+      "active_params_b": null,
+      "context_tokens": 393216,
+      "released": "2025-11-28",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "llmfit capability tool_use",
+      "llmfit_names": [
+        "mistralai/Devstral-Small-2-24B-Instruct-2512"
+      ],
+      "source": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512"
+    },
+    {
+      "id": "mistralai/Devstral-2-123B-Instruct-2512",
+      "family": "Devstral",
+      "maker": "Mistral AI",
+      "params": null,
+      "active_params_b": null,
+      "context_tokens": null,
+      "released": "2025-11-28",
+      "license": "other",
+      "tools": true,
+      "tools_basis": "model card: 'excels at using tools to explore codebases'",
+      "llmfit_names": [],
+      "source": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512",
+      "note": "not in llmfit 1.1.16's database (llmfit list); cannot be scored",
+      "tools_source": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512"
+    },
+    {
+      "id": "zai-org/GLM-4.7-Flash",
+      "family": "GLM",
+      "maker": "Z.ai",
+      "params": "31.2B",
+      "active_params_b": 3.4,
+      "context_tokens": 202752,
+      "released": "2026-01-19",
+      "license": "mit",
+      "tools": true,
+      "tools_basis": "model card: vLLM serve example with --tool-call-parser glm47 --enable-auto-tool-choice",
+      "llmfit_names": [
+        "zai-org/GLM-4.7-Flash"
+      ],
+      "source": "https://huggingface.co/zai-org/GLM-4.7-Flash",
+      "tools_source": "https://huggingface.co/zai-org/GLM-4.7-Flash"
+    },
+    {
+      "id": "zai-org/GLM-4.5-Air",
+      "family": "GLM",
+      "maker": "Z.ai",
+      "params": "110.5B",
+      "active_params_b": 12.1,
+      "context_tokens": 131072,
+      "released": "2025-07-20",
+      "license": "mit",
+      "tools": true,
+      "tools_basis": "model card: thinking mode 'for complex reasoning and tool usage'; tool parser shipped for transformers/vLLM",
+      "llmfit_names": [
+        "zai-org/GLM-4.5-Air"
+      ],
+      "source": "https://huggingface.co/zai-org/GLM-4.5-Air",
+      "tools_source": "https://huggingface.co/zai-org/GLM-4.5-Air"
+    },
+    {
+      "id": "zai-org/GLM-5.3-Flash",
+      "family": "GLM",
+      "maker": "Z.ai",
+      "params": "321.3B",
+      "active_params_b": 18.0,
+      "context_tokens": 1048576,
+      "released": "2026-08-25",
+      "license": "mit",
+      "tools": null,
+      "tools_basis": "model card reports tool benchmarks (HLE w/ tools, Toolathlon) but names no tool-call format; left unknown",
+      "llmfit_names": [
+        "zai-org/GLM-5.3-Flash"
+      ],
+      "source": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "tools_source": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "family": "gpt-oss",
+      "maker": "OpenAI",
+      "params": "21.5B",
+      "active_params_b": 3.5,
+      "context_tokens": 131072,
+      "released": "2025-08-04",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "model card: 'Function calling with defined schemas' (Tool use section)",
+      "llmfit_names": [
+        "openai/gpt-oss-20b"
+      ],
+      "source": "https://huggingface.co/openai/gpt-oss-20b",
+      "tools_source": "https://huggingface.co/openai/gpt-oss-20b"
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "family": "gpt-oss",
+      "maker": "OpenAI",
+      "params": "120.4B",
+      "active_params_b": 5.1,
+      "context_tokens": 131072,
+      "released": "2025-08-04",
+      "license": "apache-2.0",
+      "tools": true,
+      "tools_basis": "model card: 'Function calling with defined schemas' (Tool use section)",
+      "llmfit_names": [
+        "openai/gpt-oss-120b"
+      ],
+      "source": "https://huggingface.co/openai/gpt-oss-120b",
+      "tools_source": "https://huggingface.co/openai/gpt-oss-120b"
+    }
+  ]
+}

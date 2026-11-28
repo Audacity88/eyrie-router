@@ -1,0 +1,25 @@
+{
+  "instructions": {
+    "question": "What kind of work does the user want an AI model to do for them? Pick the closest task type.",
+    "focus": "Judge the work itself, not the topic. `request` is what the user typed; `full_prompt`, when present, is the whole prompt they would give the model."
+  },
+  "criteria": {
+    "coding.spec": {"what": "Write code from a written, tightly scoped spec: epics, stories, tickets, acceptance criteria. The design decisions are already made.", "not_for": "Open-ended features where the design is still to decide; many small tickets in parallel"},
+    "coding.open": {"what": "Build an open-ended feature or prototype where the design is decided while coding.", "not_for": "Work from a tight written spec"},
+    "coding.review": {"what": "Review existing code or a pull request for bugs, risks or style.", "not_for": "Fixing a known failure"},
+    "coding.debug": {"what": "Find and fix a bug, a failing test or a crash.", "not_for": "Reviewing a change before merge"},
+    "coding.subagent": {"what": "Run several coding agents on small, well-defined tickets in parallel.", "not_for": "One feature built by one agent"},
+    "design.ui": {"what": "Design visuals: UI, UX, layouts, landing pages, mockups.", "not_for": "Writing the backend code"},
+    "agent.computer-use": {"what": "An agent operates apps, browsers or the desktop on a computer: clicking, typing, filling in forms.", "not_for": "Writing code that automates a server"},
+    "research.long": {"what": "A long conversation or research session over hours where earlier context must be kept.", "not_for": "A quick lookup answered in one or two prompts"},
+    "research.short": {"what": "A short lookup or understanding task: explain how something works, summarise a codebase or subsystem, answer a factual question.", "not_for": "Multi-hour research sessions"},
+    "reasoning.programmatic": {"what": "Work through an algorithm, maths or logic problem in one or two prompts.", "not_for": "Writing a whole program"},
+    "writing.long": {"what": "Write a long document from notes or sources: a report, an essay, a BrainLift, a lesson.", "not_for": "Editing or rewriting an existing text"},
+    "writing.edit": {"what": "Edit, rewrite or give feedback on an existing piece of writing.", "not_for": "Drafting a long new document"},
+    "data.bulk-generation": {"what": "Generate many similar items in bulk: hundreds of questions, descriptions, variants.", "not_for": "Pulling facts out of existing documents"},
+    "data.extraction": {"what": "Pull structured facts out of documents, or summarise many documents.", "not_for": "Generating new items"},
+    "support.triage": {"what": "Answer or route support questions, or advise a non-technical person which tool to use.", "not_for": "Engineering work"},
+    "ops.automation": {"what": "Automate operations: scripts, scheduled jobs, deployments, infrastructure.", "not_for": "Driving desktop apps by clicking"},
+    "other": {"what": "General use, a daily driver, or anything that fits none of the above.", "not_for": null}
+  }
+}

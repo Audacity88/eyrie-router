@@ -1,0 +1,1 @@
+{"id":"lesson:review-scope","kind":"workflow_lesson","lesson":"Give reviewers a concrete change scope and the checks already run.","evidence":"In a sample review, a scoped handoff avoided a second pass over unrelated files.","date":"2026-10-10","source_ref":"manual:sample-review","applies_to":["coding.spec","coding.review"],"visibility":"team"}

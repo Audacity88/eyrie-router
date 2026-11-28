@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eyrie/picker/observation.schema.json",
+  "title": "Picker observation (draft 1)",
+  "type": "object",
+  "required": ["id", "kind", "model", "model_raw", "task", "outcome", "outcome_basis", "source", "visibility", "extracted"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "minLength": 3},
+    "kind": {"enum": ["session", "opinion", "post_mortem", "benchmark"]},
+    "model": {"type": ["string", "null"]},
+    "model_raw": {"type": "string"},
+    "harness": {"type": ["string", "null"]},
+    "surface": {"enum": ["web", "desktop", "cli", "api", "local", null]},
+    "task": {
+      "type": "object",
+      "required": ["summary", "types"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {"type": "string"},
+        "types": {
+          "type": "array", "minItems": 1, "maxItems": 3,
+          "items": {"enum": ["coding.spec", "coding.open", "coding.review", "coding.debug", "coding.subagent", "design.ui", "agent.computer-use", "research.long", "research.short", "reasoning.programmatic", "writing.long", "writing.edit", "data.bulk-generation", "data.extraction", "support.triage", "ops.automation", "other"]}
+        },
+        "focus_tags": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "setup": {
+      "type": ["object", "null"],
+      "required": ["role"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {"enum": ["solo", "planner", "worker", "judge", "reviewer"]},
+        "with": {"type": "array", "items": {"type": "string"}},
+        "pattern": {"type": "string"}
+      }
+    },
+    "outcome": {"enum": ["success", "partial", "failure", "abandoned", "unknown"]},
+    "outcome_basis": {"enum": ["explicit", "inferred", "none"]},
+    "note": {"type": "string"},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cost_usd": {"type": ["number", "null"]},
+        "cost_kind": {"enum": ["reported", "estimated", "unknown"]},
+        "tokens": {"type": ["integer", "null"]},
+        "duration_s": {"type": ["number", "null"]},
+        "turns": {"type": ["integer", "null"]}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["system", "ref", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "system": {"enum": ["external", "zeroclaw-ledger", "zeroclaw-acp", "codex-sessions", "claude-code", "web", "manual"]},
+        "ref": {"type": "string"},
+        "author": {"type": ["string", "null"]},
+        "date": {"type": ["string", "null"]}
+      }
+    },
+    "visibility": {"enum": ["private", "team", "public"]},
+    "extracted": {
+      "type": "object",
+      "required": ["by", "at", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "by": {"type": "string"},
+        "at": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

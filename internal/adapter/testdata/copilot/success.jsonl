@@ -1,0 +1,19 @@
+{"type":"session.info","data":{"sessionId":"fixture-session"}}
+{"type":"session.tools_updated","data":{"model":"claude-haiku-4.5","tools":[]}}
+{"type":"session.mcp_servers_loaded","data":{"servers":[]}}
+{"type":"user.message","data":{"content":"fixture prompt"}}
+{"type":"assistant.turn_start","data":{}}
+{"type":"model.call_start","data":{"model":"claude-haiku-4.5"}}
+{"type":"assistant.message_start","data":{}}
+{"type":"assistant.message_delta","ephemeral":true,"data":{"delta":"private text"}}
+{"type":"assistant.tool_call_delta","ephemeral":true,"data":{}}
+{"type":"tool.execution_start","ephemeral":true,"data":{}}
+{"type":"tool.execution_complete","ephemeral":true,"data":{}}
+{"type":"assistant.message","data":{"content":"pong"}}
+{"type":"model.call_finished","data":{"outcome":"success"}}
+{"type":"model.call_final_result","data":{}}
+{"type":"assistant.turn_end","data":{}}
+{"type":"session.usage_checkpoint","data":{"modelCacheState":[{"modelId":"claude-haiku-4.5"}]}}
+{"type":"session.background_tasks_changed","data":{}}
+{"type":"assistant.idle","data":{}}
+{"type":"result","sessionId":"fixture-session","exitCode":0,"usage":{"premiumRequests":1,"totalApiDurationMs":4,"sessionDurationMs":5,"codeChanges":{"linesAdded":1,"linesRemoved":0,"filesModified":["fake"]}}}

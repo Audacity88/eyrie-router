@@ -1,0 +1,10 @@
+[
+  {"name":"Cursor token-only","input":{"Kind":"reported","InputTokens":120,"OutputTokens":30,"CostUSD":null,"Provider":"cursor","Model":"fixture-model"},"want":{"Kind":"quota","InputTokens":120,"OutputTokens":30,"CostUSD":null,"Provider":"cursor","Model":"fixture-model"}},
+  {"name":"reported free call","input":{"Kind":"reported","CostUSD":0},"want":{"Kind":"reported","CostUSD":0}},
+  {"name":"reported cost","input":{"Kind":"reported","CostUSD":0.12},"want":{"Kind":"reported","CostUSD":0.12}},
+  {"name":"estimated cost","input":{"Kind":"estimated","CostUSD":0.03},"want":{"Kind":"estimated","CostUSD":0.03}},
+  {"name":"missing usage","input":null,"want":{"Kind":"unknown","CostUSD":null}},
+  {"name":"empty usage","input":{},"want":{"Kind":"unknown","CostUSD":null}},
+  {"name":"all-zero token snapshot","input":{"Kind":"reported","InputTokens":0,"OutputTokens":0},"want":{"Kind":"unknown","CostUSD":null}},
+  {"name":"explicit quota","input":{"Kind":"quota","Provider":"cursor"},"want":{"Kind":"quota","CostUSD":null,"Provider":"cursor"}}
+]

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eyrie/picker/benchmarks.schema.json",
+  "title": "Picker published benchmark scores (draft 1)",
+  "description": "Published task-level scores per model. Converted later into kind=benchmark observations; not observations themselves.",
+  "type": "object",
+  "required": ["updated", "sources", "scores"],
+  "additionalProperties": false,
+  "properties": {
+    "updated": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "url", "retrieved", "kind", "reuse", "terms_note"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "url": {"type": "string"},
+          "retrieved": {"type": "string"},
+          "kind": {"enum": ["independent", "vendor", "aggregator"]},
+          "reuse": {"enum": ["allowed", "attribution", "unclear", "forbidden"]},
+          "terms_url": {"type": ["string", "null"]},
+          "terms_note": {"type": "string"}
+        }
+      }
+    },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["model", "model_raw", "metric", "value", "unit", "higher_is_better", "task_types", "source", "url", "date"],
+        "additionalProperties": false,
+        "properties": {
+          "model": {"type": ["string", "null"]},
+          "model_raw": {"type": "string"},
+          "metric": {"type": "string"},
+          "value": {"type": "number"},
+          "unit": {"enum": ["percent", "elo", "index", "usd"]},
+          "higher_is_better": {"type": "boolean"},
+          "task_types": {"type": "array", "items": {"type": "string"}},
+          "harness": {"type": ["string", "null"]},
+          "effort": {"type": ["string", "null"]},
+          "cost_usd": {"type": ["number", "null"]},
+          "date": {"type": ["string", "null"]},
+          "source": {"type": "string"},
+          "url": {"type": "string"},
+          "notes": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

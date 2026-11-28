@@ -1,0 +1,1001 @@
+{
+ "updated": "2026-10-07",
+ "offerings": [
+  {
+   "id": "anthropic.claude-opus-5-5@claude-ai",
+   "model": {
+    "id": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "maker": "Anthropic",
+    "released": null,
+    "aliases": [
+     "opus 5.5",
+     "opus",
+     "claude-group/claude-opus-5-5",
+     "anthropic/claude-opus-5.5"
+    ]
+   },
+   "harness": {
+    "id": "claude-ai",
+    "name": "claude.ai",
+    "kind": "web"
+   },
+   "surface": "web",
+   "access": {
+    "plans": [
+     "Claude Pro",
+     "Claude Max",
+     "Claude Team"
+    ],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "web_search",
+    "long_context"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "anthropic.claude-opus-5-5@claude-app",
+   "model": {
+    "id": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "maker": "Anthropic",
+    "released": null,
+    "aliases": [
+     "opus 5.5",
+     "opus",
+     "claude-group/claude-opus-5-5",
+     "anthropic/claude-opus-5.5"
+    ]
+   },
+   "harness": {
+    "id": "claude-app",
+    "name": "the Claude app",
+    "kind": "desktop"
+   },
+   "surface": "desktop",
+   "access": {
+    "plans": [
+     "Claude Pro",
+     "Claude Max",
+     "Claude Team"
+    ],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "web_search",
+    "long_context",
+    "computer_use"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "anthropic.claude-opus-5-5@claude-code",
+   "model": {
+    "id": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "maker": "Anthropic",
+    "released": null,
+    "aliases": [
+     "opus 5.5",
+     "opus",
+     "claude-group/claude-opus-5-5",
+     "anthropic/claude-opus-5.5"
+    ]
+   },
+   "harness": {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "kind": "cli"
+   },
+   "surface": "cli",
+   "access": {
+    "plans": [
+     "Claude Pro",
+     "Claude Max",
+     "Claude Team"
+    ],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "long_context",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "openai.gpt-6-1-sol@chatgpt",
+   "model": {
+    "id": "gpt-6.1-sol",
+    "name": "GPT-6.1 Sol",
+    "maker": "OpenAI",
+    "released": null,
+    "aliases": [
+     "sol",
+     "6.1 sol",
+     "gpt-6.1-sol",
+     "openai/gpt-6.1-sol"
+    ]
+   },
+   "harness": {
+    "id": "chatgpt",
+    "name": "ChatGPT (chatgpt.com)",
+    "kind": "web"
+   },
+   "surface": "web",
+   "access": {
+    "plans": [
+     "ChatGPT Plus",
+     "ChatGPT Pro",
+     "ChatGPT Team"
+    ],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "web_search",
+    "image_output",
+    "voice"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "openai.gpt-6-1-sol@codex-app",
+   "model": {
+    "id": "gpt-6.1-sol",
+    "name": "GPT-6.1 Sol",
+    "maker": "OpenAI",
+    "released": null,
+    "aliases": [
+     "sol",
+     "6.1 sol",
+     "gpt-6.1-sol",
+     "openai/gpt-6.1-sol"
+    ]
+   },
+   "harness": {
+    "id": "codex-app",
+    "name": "the Codex app",
+    "kind": "desktop"
+   },
+   "surface": "desktop",
+   "access": {
+    "plans": [
+     "ChatGPT Plus",
+     "ChatGPT Pro",
+     "ChatGPT Team"
+    ],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "computer_use",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "openai.gpt-6-1-sol@codex-cli",
+   "model": {
+    "id": "gpt-6.1-sol",
+    "name": "GPT-6.1 Sol",
+    "maker": "OpenAI",
+    "released": null,
+    "aliases": [
+     "sol",
+     "6.1 sol",
+     "gpt-6.1-sol",
+     "openai/gpt-6.1-sol"
+    ]
+   },
+   "harness": {
+    "id": "codex-cli",
+    "name": "Codex CLI",
+    "kind": "cli"
+   },
+   "surface": "cli",
+   "access": {
+    "plans": [
+     "ChatGPT Plus",
+     "ChatGPT Pro",
+     "ChatGPT Team"
+    ],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "files",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "openai.gpt-6-astra@chatgpt",
+   "model": {
+    "id": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "maker": "OpenAI",
+    "released": null,
+    "aliases": [
+     "astra",
+     "codex-group/gpt-6-astra",
+     "openai/gpt-6-astra"
+    ]
+   },
+   "harness": {
+    "id": "chatgpt",
+    "name": "ChatGPT (chatgpt.com)",
+    "kind": "web"
+   },
+   "surface": "web",
+   "access": {
+    "plans": [
+     "ChatGPT Plus",
+     "ChatGPT Pro",
+     "ChatGPT Team"
+    ],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "web_search"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "openai.gpt-6-astra@codex-app",
+   "model": {
+    "id": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "maker": "OpenAI",
+    "released": null,
+    "aliases": [
+     "astra",
+     "codex-group/gpt-6-astra",
+     "openai/gpt-6-astra"
+    ]
+   },
+   "harness": {
+    "id": "codex-app",
+    "name": "the Codex app",
+    "kind": "desktop"
+   },
+   "surface": "desktop",
+   "access": {
+    "plans": [
+     "ChatGPT Plus",
+     "ChatGPT Pro",
+     "ChatGPT Team"
+    ],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "computer_use",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "openai.gpt-6-astra@codex-cli",
+   "model": {
+    "id": "gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "maker": "OpenAI",
+    "released": null,
+    "aliases": [
+     "astra",
+     "codex-group/gpt-6-astra",
+     "openai/gpt-6-astra"
+    ]
+   },
+   "harness": {
+    "id": "codex-cli",
+    "name": "Codex CLI",
+    "kind": "cli"
+   },
+   "surface": "cli",
+   "access": {
+    "plans": [
+     "ChatGPT Plus",
+     "ChatGPT Pro",
+     "ChatGPT Team"
+    ],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "files",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "xai.grok-4-7@grok-com",
+   "model": {
+    "id": "grok-4.7",
+    "name": "Grok 4.7",
+    "maker": "xAI",
+    "released": null,
+    "aliases": [
+     "grok 4.7",
+     "x-ai/grok-4.7"
+    ]
+   },
+   "harness": {
+    "id": "grok-com",
+    "name": "grok.com",
+    "kind": "web"
+   },
+   "surface": "web",
+   "access": {
+    "plans": [
+     "SuperGrok"
+    ],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "web_search"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "xai.grok-4-7@opencode",
+   "model": {
+    "id": "grok-4.7",
+    "name": "Grok 4.7",
+    "maker": "xAI",
+    "released": null,
+    "aliases": [
+     "grok 4.7",
+     "x-ai/grok-4.7"
+    ]
+   },
+   "harness": {
+    "id": "opencode",
+    "name": "opencode (xAI API)",
+    "kind": "cli"
+   },
+   "surface": "cli",
+   "access": {
+    "plans": [],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "files",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "xai.grok-4-7-fast@grok-com",
+   "model": {
+    "id": "grok-4.7-fast",
+    "name": "Grok 4.7 Fast",
+    "maker": "xAI",
+    "released": null,
+    "aliases": [
+     "grok 4.7 fast",
+     "grok fast"
+    ]
+   },
+   "harness": {
+    "id": "grok-com",
+    "name": "grok.com",
+    "kind": "web"
+   },
+   "surface": "web",
+   "access": {
+    "plans": [
+     "SuperGrok"
+    ],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "web_search"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "xai.grok-4-7-fast@opencode",
+   "model": {
+    "id": "grok-4.7-fast",
+    "name": "Grok 4.7 Fast",
+    "maker": "xAI",
+    "released": null,
+    "aliases": [
+     "grok 4.7 fast",
+     "grok fast"
+    ]
+   },
+   "harness": {
+    "id": "opencode",
+    "name": "opencode (xAI API)",
+    "kind": "cli"
+   },
+   "surface": "cli",
+   "access": {
+    "plans": [],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "files",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "google.gemini-flash@gemini-web",
+   "model": {
+    "id": "gemini-flash",
+    "name": "Gemini Flash",
+    "maker": "Google",
+    "released": null,
+    "aliases": [
+     "gemini flash",
+     "google/gemini-3.8-flash",
+     "~google/gemini-flash-latest"
+    ]
+   },
+   "harness": {
+    "id": "gemini-web",
+    "name": "gemini.google.com",
+    "kind": "web"
+   },
+   "surface": "web",
+   "access": {
+    "plans": [
+     "Google AI Pro"
+    ],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "vision",
+    "files",
+    "web_search",
+    "long_context"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "google.gemini-flash@gemini-cli",
+   "model": {
+    "id": "gemini-flash",
+    "name": "Gemini Flash",
+    "maker": "Google",
+    "released": null,
+    "aliases": [
+     "gemini flash",
+     "google/gemini-3.8-flash",
+     "~google/gemini-flash-latest"
+    ]
+   },
+   "harness": {
+    "id": "gemini-cli",
+    "name": "Gemini CLI",
+    "kind": "cli"
+   },
+   "surface": "cli",
+   "access": {
+    "plans": [],
+    "api": true,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": null
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools",
+    "files",
+    "long_context",
+    "code_execution"
+   ],
+   "privacy": "cloud",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "local.qwen3.5-9b@ollama",
+   "model": {
+    "id": "qwen3.5-9b",
+    "name": "Qwen 3.5 9B",
+    "maker": "Alibaba (open weights)",
+    "released": null,
+    "aliases": [
+     "qwen3.5:9b",
+     "qwen 3.5"
+    ]
+   },
+   "harness": {
+    "id": "ollama",
+    "name": "Ollama",
+    "kind": "local-runtime"
+   },
+   "surface": "local",
+   "access": {
+    "plans": [],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": {
+     "runtime": "ollama",
+     "host": "laptop",
+     "installed": true,
+     "fit": null
+    }
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools"
+   ],
+   "privacy": "local",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "local.llama3.2@ollama",
+   "model": {
+    "id": "llama3.2",
+    "name": "Llama 3.2",
+    "maker": "Meta (open weights)",
+    "released": null,
+    "aliases": [
+     "llama3.2",
+     "llama 3.2"
+    ]
+   },
+   "harness": {
+    "id": "ollama",
+    "name": "Ollama",
+    "kind": "local-runtime"
+   },
+   "surface": "local",
+   "access": {
+    "plans": [],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": {
+     "runtime": "ollama",
+     "host": "laptop",
+     "installed": true,
+     "fit": null
+    }
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [
+    "tools"
+   ],
+   "privacy": "local",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "local.underdog-woof-4b@model-route",
+   "model": {
+    "id": "underdog-woof-4b",
+    "name": "Woof (Underdog-Woof-4B)",
+    "maker": "open weights",
+    "released": null,
+    "aliases": [
+     "woof",
+     "Underdog-Woof-4B"
+    ]
+   },
+   "harness": {
+    "id": "model-route",
+    "name": "model-route helper",
+    "kind": "local-runtime"
+   },
+   "surface": "local",
+   "access": {
+    "plans": [],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": {
+     "runtime": "model-route",
+     "host": "mini",
+     "installed": true,
+     "fit": null
+    }
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [],
+   "privacy": "local",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "local.ternary-bonsai-2-27b@model-route",
+   "model": {
+    "id": "ternary-bonsai-2-27b",
+    "name": "Bonsai (Ternary-Bonsai-2-27B)",
+    "maker": "open weights",
+    "released": null,
+    "aliases": [
+     "bonsai",
+     "Ternary-Bonsai-2-27B"
+    ]
+   },
+   "harness": {
+    "id": "model-route",
+    "name": "model-route helper",
+    "kind": "local-runtime"
+   },
+   "surface": "local",
+   "access": {
+    "plans": [],
+    "api": false,
+    "price": {
+     "input_usd_per_mtok": null,
+     "output_usd_per_mtok": null,
+     "plan_usd_month": null
+    },
+    "local": {
+     "runtime": "model-route",
+     "host": "mini",
+     "installed": true,
+     "fit": null
+    }
+   },
+   "limits": {
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "notes": null
+   },
+   "capabilities": [],
+   "privacy": "local",
+   "sources": [
+    {
+     "url": "stub:picker-lane3",
+     "retrieved": "2026-10-07",
+     "claim": "stub"
+    }
+   ],
+   "updated": "2026-10-07"
+  }
+ ]
+}

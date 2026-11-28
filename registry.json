@@ -1,0 +1,491 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-03-29T00:00:00Z",
+  "frameworks": [
+    {
+      "id": "zeroclaw",
+      "name": "ZeroClaw",
+      "description": "Rust-based agent runtime (lean, fast, embedded-friendly)",
+      "language": "rust",
+      "repository": "https://github.com/zeroclaw-labs/zeroclaw",
+      "website": "https://zeroclawlabs.ai",
+      "install_method": "cargo",
+      "install_cmd": "cargo install --git https://github.com/zeroclaw-labs/zeroclaw zeroclawlabs",
+      "requirements": ["rust>=1.70"],
+      "min_version": "0.7.0",
+      "latest_version": "0.7.3",
+      "config_format": "toml",
+      "config_path": "~/.zeroclaw/config.toml",
+      "config_dir": "~/.zeroclaw",
+      "binary_path": "~/.cargo/bin/zeroclaw",
+      "adapter_type": "http",
+      "default_port": 42617,
+      "start_cmd": "zeroclaw daemon",
+      "stop_cmd": "zeroclaw service stop",
+      "status_cmd": "zeroclaw service status",
+      "restart_cmd": "zeroclaw daemon",
+      "health_url": "http://localhost:42617/health",
+      "log_dir": "~/.zeroclaw/logs",
+      "log_format": "text",
+      "config_schema": {
+        "common_fields": [
+          {
+            "key": "gateway.port",
+            "label": "gateway port",
+            "type": "number",
+            "default": 42617,
+            "required": true,
+            "description": "port for gateway HTTP API",
+            "min": 1024,
+            "max": 65535,
+            "advanced": true
+          },
+          {
+            "key": "gateway.host",
+            "label": "gateway host",
+            "type": "text",
+            "default": "127.0.0.1",
+            "required": true,
+            "description": "host address for gateway to bind to",
+            "advanced": true
+          },
+          {
+            "key": "providers.fallback",
+            "label": "LLM provider",
+            "type": "select",
+            "options": ["openrouter", "anthropic", "openai"],
+            "default": "openrouter",
+            "required": true,
+            "description": "which LLM provider to use",
+            "group": "llm"
+          },
+          {
+            "key": "providers.models.openrouter.model",
+            "label": "model",
+            "type": "text",
+            "default": "anthropic/claude-sonnet-4.6",
+            "required": true,
+            "description": "model identifier (provider-specific)",
+            "group": "llm",
+            "suggestions_key": "providers.fallback",
+            "suggestions": {
+              "openrouter": ["anthropic/claude-sonnet-4.6", "anthropic/claude-opus-4.6", "moonshotai/kimi-k2.5", "google/gemini-2.5-pro", "openai/gpt-4.1"],
+              "anthropic": ["claude-sonnet-4.6", "claude-opus-4.6"],
+              "openai": ["gpt-4.1", "gpt-4.1-mini", "o3", "o4-mini"]
+            }
+          },
+          {
+            "key": "workspace.path",
+            "label": "workspace path",
+            "type": "text",
+            "default": "~/.zeroclaw/workspace",
+            "required": false,
+            "description": "directory for agent workspace files",
+            "advanced": true
+          },
+          {
+            "key": "memory.backend",
+            "label": "memory backend",
+            "type": "select",
+            "options": ["sqlite", "memory"],
+            "default": "sqlite",
+            "required": true,
+            "description": "storage backend for conversation memory",
+            "advanced": true
+          }
+        ],
+        "api_key_hint": "set OPENROUTER_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY environment variable before starting zeroclaw"
+      }
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "description": "TypeScript-based agent system (feature-rich, Node.js)",
+      "language": "typescript",
+      "repository": "https://github.com/openclaw/openclaw",
+      "website": "https://docs.openclaw.ai",
+      "install_method": "npm",
+      "install_cmd": "npm install -g openclaw",
+      "requirements": ["node>=22"],
+      "config_format": "json",
+      "config_path": "~/.openclaw/openclaw.json",
+      "config_dir": "~/.openclaw",
+      "binary_path": "/usr/local/bin/openclaw",
+      "adapter_type": "websocket",
+      "default_port": 18789,
+      "start_cmd": "openclaw gateway start",
+      "stop_cmd": "openclaw gateway stop",
+      "status_cmd": "openclaw gateway status",
+      "restart_cmd": "openclaw gateway restart",
+      "health_url": "ws://localhost:18789",
+      "log_dir": "~/.openclaw/logs",
+      "log_format": "text",
+      "config_schema": {
+        "common_fields": [
+          {
+            "key": "gateway.port",
+            "label": "gateway port",
+            "type": "number",
+            "default": 18789,
+            "required": true,
+            "description": "port for gateway WebSocket RPC",
+            "min": 1024,
+            "max": 65535,
+            "advanced": true
+          },
+          {
+            "key": "gateway.bind",
+            "label": "gateway bind address",
+            "type": "text",
+            "default": "127.0.0.1",
+            "required": true,
+            "description": "address for gateway to bind to",
+            "advanced": true
+          },
+          {
+            "key": "provider",
+            "label": "primary LLM provider",
+            "type": "select",
+            "options": ["vercel-ai-gateway", "openrouter", "anthropic", "openai"],
+            "default": "vercel-ai-gateway",
+            "required": true,
+            "description": "primary LLM provider for agent",
+            "group": "llm"
+          },
+          {
+            "key": "model",
+            "label": "model",
+            "type": "text",
+            "default": "vercel-ai-gateway/perplexity/sonar-pro",
+            "required": true,
+            "description": "model identifier (provider-specific format)",
+            "group": "llm",
+            "suggestions_key": "provider",
+            "suggestions": {
+              "vercel-ai-gateway": ["vercel-ai-gateway/perplexity/sonar-pro", "vercel-ai-gateway/anthropic/claude-sonnet-4"],
+              "openrouter": ["anthropic/claude-sonnet-4-20250514", "anthropic/claude-opus-4-20250514", "openai/gpt-4.1"],
+              "anthropic": ["claude-sonnet-4-20250514", "claude-opus-4-20250514"],
+              "openai": ["gpt-4.1", "gpt-4.1-mini", "o3"]
+            }
+          },
+          {
+            "key": "tools.profile",
+            "label": "tools profile",
+            "type": "select",
+            "options": ["coding", "research", "assistant", "custom"],
+            "default": "coding",
+            "required": false,
+            "description": "pre-configured toolset profile",
+            "advanced": true
+          },
+          {
+            "key": "channels",
+            "label": "enabled channels",
+            "type": "multiselect",
+            "options": ["telegram", "discord", "slack", "whatsapp", "signal", "imessage"],
+            "default": ["telegram"],
+            "required": false,
+            "description": "messaging platforms to enable"
+          }
+        ],
+        "api_key_hint": "set provider-specific API keys (ANTHROPIC_API_KEY, OPENROUTER_API_KEY, etc.) as environment variables or in ~/.openclaw/.env"
+      }
+    },
+    {
+      "id": "hermes",
+      "name": "Hermes Agent",
+      "description": "Python-based AI agent with multi-platform messaging support",
+      "language": "python",
+      "repository": "https://github.com/NousResearch/hermes-agent",
+      "website": "https://hermes-agent.nousresearch.com/",
+      "install_method": "script",
+      "install_cmd": "curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash -s -- --skip-setup",
+      "requirements": ["python>=3.11", "node>=22", "git"],
+      "config_format": "yaml",
+      "config_path": "~/.hermes/config.yaml",
+      "config_dir": "~/.hermes",
+      "binary_path": "~/.local/bin/hermes",
+      "adapter_type": "cli",
+      "default_port": 0,
+      "start_cmd": "hermes gateway start",
+      "stop_cmd": "",
+      "status_cmd": "",
+      "restart_cmd": "",
+      "pid_file": "~/.hermes/gateway.pid",
+      "state_file": "~/.hermes/gateway_state.json",
+      "health_url": "",
+      "log_dir": "~/.hermes/logs",
+      "log_format": "text",
+      "config_schema": {
+        "common_fields": [
+          {
+            "key": "provider",
+            "label": "LLM provider",
+            "type": "select",
+            "options": ["anthropic", "openrouter", "openai", "nous-portal", "z.ai"],
+            "default": "anthropic",
+            "required": true,
+            "description": "LLM provider to use for agent",
+            "group": "llm"
+          },
+          {
+            "key": "model",
+            "label": "model",
+            "type": "text",
+            "default": "claude-opus-4",
+            "required": true,
+            "description": "model identifier for the selected provider",
+            "group": "llm",
+            "suggestions_key": "provider",
+            "suggestions": {
+              "anthropic": ["claude-opus-4", "claude-sonnet-4"],
+              "openrouter": ["anthropic/claude-opus-4-20250514", "anthropic/claude-sonnet-4-20250514", "openai/gpt-4.1"],
+              "openai": ["gpt-4.1", "gpt-4.1-mini", "o3"],
+              "nous-portal": ["claude-opus-4", "deepseek-r1"],
+              "z.ai": ["claude-opus-4"]
+            }
+          },
+          {
+            "key": "terminal.backend",
+            "label": "terminal backend",
+            "type": "select",
+            "options": ["local", "ssh", "docker", "modal"],
+            "default": "local",
+            "required": true,
+            "description": "execution environment for agent commands",
+            "advanced": true
+          },
+          {
+            "key": "agent.max_turns",
+            "label": "max turns",
+            "type": "number",
+            "default": 50,
+            "required": false,
+            "description": "maximum conversation turns before reset",
+            "min": 1,
+            "max": 1000,
+            "advanced": true
+          },
+          {
+            "key": "agent.reasoning_effort",
+            "label": "reasoning effort",
+            "type": "select",
+            "options": ["low", "medium", "high"],
+            "default": "medium",
+            "required": false,
+            "description": "how much reasoning the agent should apply",
+            "advanced": true
+          },
+          {
+            "key": "platforms",
+            "label": "enabled platforms",
+            "type": "multiselect",
+            "options": ["telegram", "discord", "slack", "whatsapp", "signal", "matrix"],
+            "default": ["telegram"],
+            "required": false,
+            "description": "messaging platforms to enable"
+          }
+        ],
+        "api_key_hint": "set API keys in ~/.hermes/.env file: ANTHROPIC_API_KEY, OPENROUTER_API_KEY, or OPENAI_API_KEY"
+      }
+    },
+    {
+      "id": "picoclaw",
+      "name": "PicoClaw",
+      "description": "Go-based lightweight agent (tiny, fast, deployable anywhere)",
+      "language": "go",
+      "repository": "https://github.com/sipeed/picoclaw",
+      "website": "https://picoclaw.io",
+      "install_method": "script",
+      "install_cmd": "curl -fsSL https://github.com/sipeed/picoclaw/releases/latest/download/picoclaw_$(uname -s)_$(uname -m).tar.gz | tar xz -C ${HOME}/go/bin picoclaw && echo 'Installed picoclaw to ~/go/bin/picoclaw'",
+      "requirements": ["go>=1.21"],
+      "config_format": "json",
+      "config_path": "~/.picoclaw/config.json",
+      "config_dir": "~/.picoclaw",
+      "binary_path": "~/go/bin/picoclaw",
+      "adapter_type": "hybrid",
+      "default_port": 18790,
+      "start_cmd": "picoclaw gateway",
+      "stop_cmd": "",
+      "status_cmd": "",
+      "restart_cmd": "",
+      "health_url": "http://localhost:18790/health",
+      "log_dir": "~/.picoclaw/logs",
+      "log_format": "json",
+      "config_schema": {
+        "common_fields": [
+          {
+            "key": "gateway.port",
+            "label": "gateway port",
+            "type": "number",
+            "default": 18790,
+            "required": true,
+            "description": "port for the gateway health and channel servers",
+            "min": 1024,
+            "max": 65535,
+            "advanced": true
+          },
+          {
+            "key": "gateway.host",
+            "label": "gateway host",
+            "type": "text",
+            "default": "127.0.0.1",
+            "required": true,
+            "description": "host address for gateway to bind to",
+            "advanced": true
+          },
+          {
+            "key": "agents.defaults.provider",
+            "label": "LLM provider",
+            "type": "select",
+            "options": ["anthropic", "openai", "openrouter", "ollama"],
+            "default": "openrouter",
+            "required": true,
+            "description": "which LLM provider to use",
+            "group": "llm"
+          },
+          {
+            "key": "agents.defaults.model_name",
+            "label": "model",
+            "type": "text",
+            "default": "anthropic/claude-sonnet-4-20250514",
+            "required": true,
+            "description": "model identifier (provider/model format)",
+            "group": "llm",
+            "suggestions_key": "agents.defaults.provider",
+            "suggestions": {
+              "openrouter": ["openrouter-auto", "openrouter-gpt-5.4"],
+              "anthropic": ["claude-sonnet-4.6"],
+              "openai": ["gpt-5.4"],
+              "ollama": ["llama3", "llama-3.3-70b"]
+            }
+          },
+          {
+            "key": "agents.defaults.restrict_to_workspace",
+            "label": "restrict to workspace",
+            "type": "checkbox",
+            "default": true,
+            "required": false,
+            "description": "restrict file and shell access to the workspace directory",
+            "advanced": true
+          }
+        ],
+        "api_key_hint": "store API keys in ~/.picoclaw/.security.yml (chmod 600) or set PICOCLAW_CHANNELS_* environment variables"
+      }
+    },
+    {
+      "id": "codex",
+      "name": "Codex App Server",
+      "description": "OpenAI Codex harness runtime hosted under Eyrie agent identity",
+      "language": "rust",
+      "repository": "https://github.com/openai/codex",
+      "website": "https://developers.openai.com/codex/app-server",
+      "install_method": "manual",
+      "install_cmd": "Install the OpenAI Codex CLI, then ensure `codex` is available on PATH",
+      "requirements": ["codex-cli"],
+      "config_format": "json",
+      "config_path": "~/.codex-eyrie/config.json",
+      "config_dir": "~/.codex-eyrie",
+      "binary_path": "codex",
+      "adapter_type": "app-server",
+      "default_port": 0,
+      "start_cmd": "codex app-server",
+      "stop_cmd": "",
+      "status_cmd": "codex --version",
+      "restart_cmd": "",
+      "health_url": "",
+      "log_dir": "~/.codex-eyrie/logs",
+      "log_format": "jsonl",
+      "config_schema": {
+        "common_fields": [
+          {
+            "key": "binary_path",
+            "label": "codex binary",
+            "type": "text",
+            "default": "codex",
+            "required": true,
+            "description": "Codex CLI binary used to launch app-server",
+            "advanced": true
+          },
+          {
+            "key": "cwd",
+            "label": "workspace",
+            "type": "text",
+            "default": "~/.codex-eyrie/workspace",
+            "required": true,
+            "description": "working directory Codex should operate inside",
+            "advanced": true
+          },
+          {
+            "key": "codex_home",
+            "label": "Codex home",
+            "type": "text",
+            "default": "~/.codex-eyrie/codex-home",
+            "required": false,
+            "description": "Eyrie-managed CODEX_HOME for this agent runtime",
+            "advanced": true
+          },
+          {
+            "key": "instructions_path",
+            "label": "instructions path",
+            "type": "text",
+            "default": "~/.codex-eyrie/workspace/AGENTS.md",
+            "required": false,
+            "description": "Codex-readable AGENTS.md instruction bundle for this Eyrie agent",
+            "advanced": true
+          },
+          {
+            "key": "model",
+            "label": "model",
+            "type": "text",
+            "default": "gpt-5.4",
+            "required": true,
+            "description": "Codex model for turns",
+            "group": "llm",
+            "suggestions": ["gpt-5.5", "gpt-5.4", "gpt-5.4-mini"]
+          },
+          {
+            "key": "effort",
+            "label": "reasoning effort",
+            "type": "select",
+            "options": ["low", "medium", "high", "xhigh"],
+            "default": "medium",
+            "required": true,
+            "description": "reasoning effort for Codex turns",
+            "group": "llm"
+          },
+          {
+            "key": "approval_policy",
+            "label": "approval policy",
+            "type": "select",
+            "options": ["untrusted", "on-request", "on-failure", "never"],
+            "default": "untrusted",
+            "required": true,
+            "description": "Codex approval policy; Eyrie still declines runtime approval requests in the first slice",
+            "advanced": true
+          },
+          {
+            "key": "sandbox",
+            "label": "sandbox",
+            "type": "select",
+            "options": ["readOnly", "workspaceWrite"],
+            "default": "workspaceWrite",
+            "required": true,
+            "description": "sandbox policy passed to Codex turns",
+            "advanced": true
+          },
+          {
+            "key": "network_access",
+            "label": "network access",
+            "type": "checkbox",
+            "default": false,
+            "required": false,
+            "description": "allow network access for workspace-write Codex turns",
+            "advanced": true
+          }
+        ],
+        "api_key_hint": "Codex uses your existing Codex CLI authentication; run `codex login` outside Eyrie if needed"
+      }
+    }
+  ]
+}

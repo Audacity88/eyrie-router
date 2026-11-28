@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eyrie/picker/catalog.schema.json",
+  "title": "Picker catalog (draft 1)",
+  "type": "object",
+  "required": ["updated", "offerings"],
+  "properties": {
+    "updated": {"type": "string"},
+    "offerings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "model", "harness", "surface", "access", "limits", "capabilities", "privacy", "sources", "updated"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "model": {
+            "type": "object",
+            "required": ["id", "name", "maker"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "maker": {"type": "string"},
+              "released": {"type": ["string", "null"]},
+              "aliases": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "harness": {
+            "type": "object",
+            "required": ["id", "name", "kind"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "kind": {"enum": ["web", "desktop", "cli", "api", "local-runtime"]},
+              "version": {"type": ["string", "null"]}
+            }
+          },
+          "surface": {"enum": ["web", "desktop", "cli", "api", "local"]},
+          "access": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "plans": {"type": "array", "items": {"type": "string"}},
+              "api": {"type": "boolean"},
+              "price": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "input_usd_per_mtok": {"type": ["number", "null"]},
+                  "output_usd_per_mtok": {"type": ["number", "null"]},
+                  "plan_usd_month": {"type": ["number", "null"]}
+                }
+              },
+              "plan_prices": {"type": "object", "additionalProperties": {"type": ["number", "null"]}},
+              "local": {"type": ["object", "null"]}
+            }
+          },
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "context_tokens": {"type": ["integer", "null"]},
+              "max_output_tokens": {"type": ["integer", "null"]},
+              "notes": {"type": ["string", "null"]}
+            }
+          },
+          "capabilities": {"type": "array", "items": {"enum": ["tools", "vision", "files", "computer_use", "web_search", "long_context", "image_output", "voice", "code_execution"]}},
+          "privacy": {"enum": ["cloud", "local"]},
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url", "retrieved"],
+              "additionalProperties": false,
+              "properties": {"url": {"type": "string"}, "retrieved": {"type": "string"}, "claim": {"type": "string"}}
+            }
+          },
+          "updated": {"type": "string"},
+          "dispatch": {
+            "description": "How a pick gets run (PK-D3). eyrie: Eyrie has an adapter that starts this harness (adapter required; codex-cli -> codex, zeroclaw -> zeroclaw-acp). handoff: a hosted web app the person takes the task to. manual: everything else. Optional; the loader defaults to manual and downgrades an eyrie claim without a matching adapter.",
+            "type": "object",
+            "required": ["mode"],
+            "additionalProperties": false,
+            "properties": {
+              "mode": {"enum": ["eyrie", "handoff", "manual"]},
+              "adapter": {"enum": ["codex", "zeroclaw-acp"]},
+              "note": {"type": "string"}
+            },
+            "if": {"properties": {"mode": {"const": "eyrie"}}},
+            "then": {"required": ["adapter"]},
+            "else": {"not": {"required": ["adapter"]}}
+          }
+        }
+      }
+    }
+  }
+}

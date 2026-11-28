@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","session_id":"fixture-session","model":"claude-sonnet-4-20250514","tools":[],"mcp_servers":[]}
+{"type":"assistant","session_id":"fixture-session","message":{"model":"claude-sonnet-4-20250514","content":[{"type":"text","text":"fixture response"}]}}

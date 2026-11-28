@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eyrie/picker/workflow-lesson.schema.json",
+  "title": "Picker workflow lesson",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "lesson", "evidence", "date", "source_ref", "applies_to", "visibility"],
+  "properties": {
+    "id": {"type": "string", "minLength": 3, "pattern": "\\S"},
+    "kind": {"const": "workflow_lesson"},
+    "lesson": {"type": "string", "pattern": "\\S"},
+    "evidence": {"type": "string", "pattern": "\\S"},
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "source_ref": {"type": "string", "pattern": "\\S"},
+    "applies_to": {
+      "type": "array", "minItems": 1, "maxItems": 17, "uniqueItems": true,
+      "items": {"enum": ["coding.spec", "coding.open", "coding.review", "coding.debug", "coding.subagent", "design.ui", "agent.computer-use", "research.long", "research.short", "reasoning.programmatic", "writing.long", "writing.edit", "data.bulk-generation", "data.extraction", "support.triage", "ops.automation", "other"]}
+    },
+    "visibility": {"enum": ["private", "team", "public"]}
+  }
+}
