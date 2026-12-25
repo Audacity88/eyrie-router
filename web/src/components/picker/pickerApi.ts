@@ -21,7 +21,7 @@ export interface PickerRequest {
   ranker?: string;
   models: string[] | null;
   priority: Priority;
-  audience: "team" | "operator";
+  audience: "team" | "dan";
 }
 
 export interface Basis {
@@ -106,7 +106,7 @@ export interface Offering {
     api: boolean;
     local?: Record<string, unknown> | null;
   };
-  /** How a pick gets run (PK-D3); absent means manual. */
+  /** How a pick gets run (picker); absent means manual. */
   dispatch?: DispatchInfo;
 }
 
@@ -128,7 +128,7 @@ export interface RankerOption {
 
 // BACKEND_DOWN is shown when an /api/picker answer isn't JSON: with the Go
 // backend down, the Vite dev server answers 200 with its HTML page, and a
-// proxy error page is HTML too (review #581 a).
+// proxy error page is HTML too (chief #581 a).
 export const BACKEND_DOWN =
   "The Eyrie backend isn't answering (got a non-JSON reply). Start it with `make dev` and reload.";
 
@@ -194,8 +194,8 @@ export function hasFreePlan(o: Offering | undefined): boolean {
   return (o?.access.plans ?? []).some((p) => pp[p] === 0);
 }
 
-/** Pseudo-plan for the team's TrueFoundry gateway (picker.PlanTFY). */
-export const TFY_PLAN = "TrueFoundry gateway (team)";
+/** Pseudo-plan for the team's API Gateway gateway (picker.PlanTFY). */
+export const GATEWAY_PLAN = "API gateway (shared)";
 
 export interface Conflict {
   text: string;
@@ -203,7 +203,7 @@ export interface Conflict {
   models?: string[];
 }
 
-/** Jev's quick estimate (no reasons); resolves in a few seconds. */
+/** fast quick estimate (no reasons); resolves in a few seconds. */
 export async function preview(req: PickerRequest, signal?: AbortSignal): Promise<PickerResponse> {
   const r = await fetch("/api/picker/preview", {
     method: "POST",

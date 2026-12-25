@@ -18,7 +18,7 @@ import (
 type SessionStore struct {
 	mu         sync.RWMutex
 	sessions   map[string][]Message
-	sessionDir string    // e.g. {workspace}/sessions
+	sessionDir string // e.g. {workspace}/sessions
 	dirCreated sync.Once // ensures os.MkdirAll runs only once
 }
 

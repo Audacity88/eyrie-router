@@ -119,7 +119,7 @@ function ensureBackendBinary() {
     const result = spawnSync("go", [
       "build",
       "-ldflags",
-      "-X github.com/Audacity88/eyrie-router/internal/config.Version=dev",
+      "-X github.com/Audacity88/eyrie/internal/config.Version=dev",
       "-o",
       backendBinaryPath,
       "./cmd/eyrie",

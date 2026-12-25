@@ -14,7 +14,7 @@ import (
 // BenchResult is one measured run of `llmfit bench` against a served model.
 type BenchResult struct {
 	Host        string  `json:"host"`  // machine that served it ("mini", "laptop")
-	Route       string  `json:"route"` // model-route route
+	Route       string  `json:"route"` // local-route route
 	Model       string  `json:"model"` // served id
 	ServedQuant string  `json:"served_quant,omitempty"`
 	Provider    string  `json:"provider"` // llmfit bench --provider
@@ -150,7 +150,7 @@ func (s *Source) benchOne(ctx context.Context, rt Route, m servedModel, runs int
 		}
 	}
 	if port == 0 {
-		r.Error = "no port for the serving runtime (model-route check gave none)"
+		r.Error = "no port for the serving runtime (local-route check gave none)"
 		return r
 	}
 	r.URL = fmt.Sprintf("http://127.0.0.1:%d", port)

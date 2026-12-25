@@ -123,14 +123,14 @@ func TestWorkflowLessonsContextPreservesRanking(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "manual.jsonl"), []byte(string(p)+"\n"+string(u)+"\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	for _, aud := range []string{"", "team", "operator"} {
+	for _, aud := range []string{"", "team", "dan"} {
 		t.Run("audience_"+aud, func(t *testing.T) {
 			resp, err := e.RecommendWithLessons(context.Background(), Request{Task: "implement a spec", Audience: aud})
 			if err != nil {
 				t.Fatal(err)
 			}
 			want := 1
-			if aud == "operator" {
+			if aud == "dan" {
 				want++
 			}
 			for key, picks := range resp.Rankings {
@@ -155,7 +155,7 @@ func TestWorkflowLessonsContextPreservesRanking(t *testing.T) {
 			if resp.Meta.ObservationsUsed != baseline.Meta.ObservationsUsed {
 				t.Fatal("lessons changed observation counts")
 			}
-			if aud != "operator" {
+			if aud != "dan" {
 				out, _ := json.Marshal(resp)
 				if strings.Contains(string(out), private.Lesson) || strings.Contains(string(out), private.SourceRef) {
 					t.Fatal("private lesson reached team response")
@@ -191,24 +191,24 @@ func writeWorkflowLessons(t *testing.T, e *Engine, lessons ...WorkflowLesson) {
 func TestWorkflowLessonsContextGatesReconstructedReferences(t *testing.T) {
 	node := "aaaaaaaa-1111-4111-8111-111111111111"
 	answer := reply(`{"offering":"g@cli","why":"fits","basis":[{"kind":"judgement","text":"fits","refs":[]}],"watch_out":null,`+scores+`}`, ``)
-	sharedObs := obs("external:"+node+"#2", "g", "coding.spec", "success", "team", "Shared sample")
+	sharedObs := obs("nessie:"+node+"#2", "g", "coding.spec", "success", "team", "Shared sample")
 	e, _ := testEngine(t, []Offering{off("g@cli", "g", "cli", nil, true)}, []Observation{sharedObs}, answer)
 	shared, err := parseWorkflowLesson(lessonFixture(t))
 	if err != nil {
 		t.Fatal(err)
 	}
-	shared.SourceRef = "external:" + node + "#2"
+	shared.SourceRef = "nessie:" + node + "#2"
 	private := shared
-	private.ID, private.SourceRef, private.Visibility = "lesson:restricted", "external:"+node+"#1", "private"
+	private.ID, private.SourceRef, private.Visibility = "lesson:restricted", "nessie:"+node+"#1", "private"
 	private.Lesson, private.Evidence = "Restricted tip.", "Restricted sample."
 	writeWorkflowLessons(t, e, shared, private)
-	for _, audience := range []string{"", "team", "operator"} {
+	for _, audience := range []string{"", "team", "dan"} {
 		resp, err := e.RecommendWithLessons(context.Background(), Request{Task: "implement a spec", Audience: audience})
 		if err != nil {
 			t.Fatal(err)
 		}
 		want := 1
-		if audience == "operator" {
+		if audience == "dan" {
 			want = 3
 		}
 		picks := resp.Rankings["quality"]

@@ -26,7 +26,7 @@
 //     marker directory (~/.eyrie/exec-marks, gitsafe.ExecMarkDir; never
 //     under TMPDIR), which exec refuses as, or inside, any workspace, so no
 //     grant covers a marker; and the profile also denies the negative marker
-//     and any write to the marker directory last (review finding).
+//     and any write to the marker directory last (Round 15, Astra on 39a2f04).
 //     The only reads outside the workspace are installed program files
 //     (Round 14, exec_hostpaths.go): system roots that root owns and nobody
 //     else can write (/bin, /usr/bin, /usr/lib, /System/Library, the Xcode
@@ -110,7 +110,7 @@
 //     path files, and any interpreter or wrapper as a program. A program
 //     is classified by its name, by that name without a trailing version
 //     (tclsh8.5, python3.12, guile-3.0), and by the file it resolves to
-//     (review finding); programs that run commands read from
+//     (Round 15, Astra on d250df1); programs that run commands read from
 //     their input (m4, dc, sqlite3, psql, gdb, mail, at, crontab, ...)
 //     count as interpreters. Editors (vim, ed, ex, nano, emacs and
 //     similar) read piped data as keystrokes or commands, so they are
@@ -118,11 +118,11 @@
 //     user's terminal: core.editor, sequence.editor and the diff/merge
 //     tool settings; as a pager, filter, helper or any other program
 //     setting (or a link resolving to one) they refuse. Round 15 fix
-//     cycle 2 (review finding: /usr/bin/erb as filter.<x>.clean ran
+//     cycle 2 (Astra on 81f7d95: /usr/bin/erb as filter.<x>.clean ran
 //     Ruby from a file the command wrote): no list of programs that read
 //     their input as code can be complete, so every program a setting
 //     names, and the file it resolves to, must be on an allowlist.
-//     Fix cycle 3 (review finding: git-apply --unsafe-paths as a clean
+//     Fix cycle 3 (Astra on 39a2f04: git-apply --unsafe-paths as a clean
 //     filter wrote outside the workspace; ssh-keygen -D as textconv loads
 //     git's file argument as a native library): what a program does with
 //     what git gives it depends on the program, what git runs it for and
@@ -374,9 +374,9 @@ type LLMProvider interface {
 // openai-go SDK (which adds significant dependency weight) in favor of a
 // lean implementation following PicoClaw's proven pattern.
 type OpenAICompatProvider struct {
-	apiKey  string
+	apiKey string
 	apiBase string // e.g. "https://openrouter.ai/api/v1"
-	client  *http.Client
+	client *http.Client
 }
 
 // NewOpenAICompatProvider creates a provider for the given base URL and key.

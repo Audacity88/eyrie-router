@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// PK-D6 fixtures. All synthetic: the "private" notes, the "student" text and
+// picker fixtures. All synthetic: the "private" notes, the "student" text and
 // the machine details below are invented for the test.
 
 const (
@@ -25,8 +25,8 @@ func audienceEngine(t *testing.T, reply string) *Engine {
 	t.Helper()
 	priv := obs("codex-sessions:abc#1", "opus", "coding.spec", "success", "private", privNote)
 	stud := obs("claude-code:def#1", "opus", "coding.spec", "failure", "private", studentNote)
-	team := obs("external:team1#1", "opus", "coding.spec", "success", "team", teamNote)
-	rel := obs("external:rel1#1", "opus", "coding.spec", "success", "team", relayNote)
+	team := obs("nessie:team1#1", "opus", "coding.spec", "success", "team", teamNote)
+	rel := obs("nessie:rel1#1", "opus", "coding.spec", "success", "team", relayNote)
 	rel.Task.FocusTags = []string{"origin:relayed_news"}
 	local := off("local.coder:30b@mlx.mini", "coder", "local", nil, false)
 	local.Access.Local = map[string]any{
@@ -50,10 +50,10 @@ func leakyReply() string {
 			`"watch_out":"Note: `+studentNote+`.",`+
 			`"basis":[`+
 			`{"kind":"own_data","text":"`+privNote+`","refs":["codex-sessions:abc#1","agg:private:opus:coding.spec"]},`+
-			`{"kind":"team_note","text":"`+teamNote+`","refs":["external:team1#1"]},`+
-			`{"kind":"relayed","text":"Second-hand: tops a leaderboard","refs":["external:rel1#1"]}]},`+
+			`{"kind":"team_note","text":"`+teamNote+`","refs":["nessie:team1#1"]},`+
+			`{"kind":"relayed","text":"Second-hand: tops a leaderboard","refs":["nessie:rel1#1"]}]},`+
 			`{"offering":"local.coder:30b@mlx.mini","scores":{"quality":3,"price":5,"speed":3,"privacy":5},"why":"local","basis":[{"kind":"judgement","refs":[]}]}`,
-		`{"text":"`+studentNote+`","refs":["agg:private:opus:coding.spec","external:team1#1"]}`)
+		`{"text":"`+studentNote+`","refs":["agg:private:opus:coding.spec","nessie:team1#1"]}`)
 }
 
 func allText(t *testing.T, resp *Response) string {
@@ -100,15 +100,15 @@ func TestTeamAudienceResponseHasNoPrivateMaterial(t *testing.T) {
 	}
 }
 
-func TestOperatorAudienceIsUnchanged(t *testing.T) {
+func TestDanAudienceIsUnchanged(t *testing.T) {
 	e := audienceEngine(t, leakyReply())
-	resp, err := e.Recommend(context.Background(), Request{Task: "Implement the feature from the spec", Priority: "quality", Audience: "operator"})
+	resp, err := e.Recommend(context.Background(), Request{Task: "Implement the feature from the spec", Priority: "quality", Audience: "dan"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	out := allText(t, resp)
 	if !strings.Contains(out, "10.0.0.7") {
-		t.Error("operator view lost local machine details; the gate should only apply to team")
+		t.Error("dan view lost local machine details; the gate should only apply to team")
 	}
 }
 
@@ -182,11 +182,11 @@ func TestPreviewTeamAudienceStripsLocalMachineDetails(t *testing.T) {
 		for k := range body.Questions {
 			ans[k] = map[string]any{"type": "score", "score": 4.0}
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"model": jevModel, "answers": ans})
+		_ = json.NewEncoder(w).Encode(map[string]any{"model": defaultFastScorerModel, "answers": ans})
 	}))
 	defer srv.Close()
 	e := audienceEngine(t, leakyReply())
-	e.Jev = &JevClient{URL: srv.URL, Key: "k", client: srv.Client()}
+	e.FastScorer = &FastScorerClient{URL: srv.URL, Key: "k", client: srv.Client()}
 	resp, err := e.Preview(context.Background(), Request{Task: "write a spec", Surfaces: []string{"web", "local"}})
 	if err != nil {
 		t.Fatal(err)
@@ -205,12 +205,12 @@ func TestPreviewTeamAudienceStripsLocalMachineDetails(t *testing.T) {
 // private observation whose id has no private scheme.
 func TestTeamAudienceGatesSummaryAndFreeTextIDs(t *testing.T) {
 	e := audienceEngine(t, "")
-	odd := obs("external:privsess42#3", "opus", "coding.spec", "success", "private", "short private note")
-	odd.Source.Ref = "https://external.example/s/privsess42"
+	odd := obs("nessie:privsess42#3", "opus", "coding.spec", "success", "private", "short private note")
+	odd.Source.Ref = "https://nessie.example/s/privsess42"
 	appendObs(t, e, odd)
 	r := `{"read_as_summary":"Coding: ` + privNote + `.","candidates":[` +
 		`{"offering":"o@web","scores":{"quality":5,"price":2,"speed":3,"privacy":2},"why":"Worked in codex-sessions:abc#1 last week.","basis":[{"kind":"judgement","refs":[]}]},` +
-		`{"offering":"local.coder:30b@mlx.mini","scores":{"quality":3,"price":5,"speed":3,"privacy":5},"why":"See external:privsess42#3 and https://external.example/s/privsess42 for details.","basis":[{"kind":"judgement","refs":[]}]}` +
+		`{"offering":"local.coder:30b@mlx.mini","scores":{"quality":3,"price":5,"speed":3,"privacy":5},"why":"See nessie:privsess42#3 and https://nessie.example/s/privsess42 for details.","basis":[{"kind":"judgement","refs":[]}]}` +
 		`],"conflicts":[]}`
 	e.Ranker = &fakeLLM{replies: []string{r}}
 	resp, err := e.Recommend(context.Background(), Request{Task: "Implement the feature from the spec", Priority: "quality", Audience: "team"})
@@ -226,14 +226,14 @@ func TestTeamAudienceGatesSummaryAndFreeTextIDs(t *testing.T) {
 	if !strings.Contains(out, "summary withheld") {
 		t.Error("summary was not withheld; check the fixture still quotes the private note")
 	}
-	// Operator's own view keeps it all.
+	// Dan's own view keeps it all.
 	e.Ranker = &fakeLLM{replies: []string{r}}
-	operator, err := e.Recommend(context.Background(), Request{Task: "Implement the feature from the spec", Priority: "quality", Audience: "operator"})
+	dan, err := e.Recommend(context.Background(), Request{Task: "Implement the feature from the spec", Priority: "quality", Audience: "dan"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(allText(t, operator), "privsess42") {
-		t.Error("operator view lost text; the fixture no longer reaches the response")
+	if !strings.Contains(allText(t, dan), "privsess42") {
+		t.Error("dan view lost text; the fixture no longer reaches the response")
 	}
 }
 
@@ -243,7 +243,7 @@ func TestPrivateGateNoFalsePositives(t *testing.T) {
 	for _, ok := range []string{
 		"Strong on its own: follows specs well.",
 		"Runs in Claude Code: the CLI.",
-		"Team note external:team1#1 agrees.",
+		"Team note nessie:team1#1 agrees.",
 		"anthropic.claude-opus-5-5@claude-code is the pick.",
 	} {
 		if g.leaks(ok) {
@@ -297,15 +297,15 @@ func appendObs(t *testing.T, e *Engine, o Observation) {
 // ref is removed. A team benchmark is still sent and cited.
 func TestTeamAudiencePrivateBenchmark(t *testing.T) {
 	const benchNote = "Internal harness run on the confidential grading corpus scored 71"
-	pb := obs("external:privbench77#1", "opus", "coding.spec", "unknown", "private", benchNote)
+	pb := obs("nessie:privbench77#1", "opus", "coding.spec", "unknown", "private", benchNote)
 	pb.Kind = "benchmark"
 	pb.Task.Summary = "private-metric"
-	tb := obs("external:teambench#1", "opus", "coding.spec", "unknown", "team", "Public leaderboard score 64")
+	tb := obs("nessie:teambench#1", "opus", "coding.spec", "unknown", "team", "Public leaderboard score 64")
 	tb.Kind = "benchmark"
 	tb.Task.Summary = "team-metric"
 	cite := func(aud string) string {
 		return reply(`{"offering":"o@web","scores":{"quality":5,"price":2,"speed":3,"privacy":2},"why":"Strong on benchmarks.",`+
-			`"basis":[{"kind":"benchmark","text":"Scores well.","refs":["external:privbench77#1"]},{"kind":"benchmark","text":"Public score.","refs":["external:teambench#1"]}]}`, "")
+			`"basis":[{"kind":"benchmark","text":"Scores well.","refs":["nessie:privbench77#1"]},{"kind":"benchmark","text":"Public score.","refs":["nessie:teambench#1"]}]}`, "")
 	}
 	e, f := testEngine(t, []Offering{off("o@web", "opus", "web", nil, true)}, []Observation{pb, tb}, cite("team"), cite("team"))
 	resp, err := e.Recommend(context.Background(), Request{Task: "Implement the feature from the spec", Priority: "quality", Audience: "team"})
@@ -328,13 +328,13 @@ func TestTeamAudiencePrivateBenchmark(t *testing.T) {
 	if strings.Contains(out, "privbench77") {
 		t.Error("private benchmark id survived in a team response")
 	}
-	if !strings.Contains(out, "external:teambench#1") {
+	if !strings.Contains(out, "nessie:teambench#1") {
 		t.Error("team benchmark ref lost from the team response")
 	}
 	// Exact ref filtering, independent of the prompt: a known private id
 	// in refs is removed even when the ranker invents the citation.
 	g := newPrivateGate([]Observation{pb})
-	if got := g.publicRefs([]string{"external:privbench77#1", "external:teambench#1", "agg:private:opus:coding.spec"}); strings.Join(got, ",") != "external:teambench#1,agg:private:opus:coding.spec" {
+	if got := g.publicRefs([]string{"nessie:privbench77#1", "nessie:teambench#1", "agg:private:opus:coding.spec"}); strings.Join(got, ",") != "nessie:teambench#1,agg:private:opus:coding.spec" {
 		t.Errorf("publicRefs kept/dropped wrong refs: %v", got)
 	}
 }
@@ -348,7 +348,7 @@ func TestPrivateGateShortIDs(t *testing.T) {
 			t.Errorf("missed short private id in %q", bad)
 		}
 	}
-	for _, ok := range []string{"see pv421", "xpv42", "pv42x", "external:pv42#1 is different", "pv42.v2 run"} {
+	for _, ok := range []string{"see pv421", "xpv42", "pv42x", "nessie:pv42#1 is different", "pv42.v2 run"} {
 		if g.leaks(ok) {
 			t.Errorf("false positive on %q", ok)
 		}

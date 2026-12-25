@@ -609,7 +609,7 @@ func (c *Commander) processToolCalls(
 			return true
 		}
 
-		// RiskAuto, or a Confirm tool Operator set to always-approve: execute now.
+		// RiskAuto, or a Confirm tool Dan set to always-approve: execute now.
 		if alwaysOK {
 			_ = emit.WriteEvent(autoApprovedEvent{Type: EventAutoApproved, ID: tc.ID, Tool: tc.Function.Name, Summary: summarizeTool(tool, args)})
 		}
@@ -755,7 +755,7 @@ func (c *Commander) emitError(emit Emitter, msg string) {
 }
 
 // auditAlwaysExecution logs a Confirm-tier call that ran without a prompt
-// because Operator chose "always approve" for its tool.
+// because Dan chose "always approve" for its tool.
 func (c *Commander) auditAlwaysExecution(toolName string, args map[string]any, execErr error) {
 	if c.audit == nil {
 		return

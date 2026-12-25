@@ -1,4 +1,4 @@
-// Package approvals is Eyrie's durable record of Operator's decisions on actions
+// Package approvals is Eyrie's durable record of Dan's decisions on actions
 // that need his approval before they run.
 //
 // An approval is bound to the exact action it covers: who asked (actor), the
@@ -9,7 +9,7 @@
 // denial all mean "do not dispatch".
 //
 // Decisions can only come in through the local Eyrie UI (ViaLocalUI). Chat
-// messages, agent replies and remote traffic are not approval channels, and
+// messages, chief replies and bridge traffic are not approval channels, and
 // Decide rejects them by type rather than by convention.
 package approvals
 
@@ -55,9 +55,9 @@ func (s State) valid() bool {
 // Via is the channel a decision arrived through.
 type Via string
 
-// ViaLocalUI is the only channel Decide accepts: Operator acting in the Eyrie UI
-// on his own machine. There is deliberately no constant for chat, agent replies or
-// remote traffic; any other value is rejected.
+// ViaLocalUI is the only channel Decide accepts: Dan acting in the Eyrie UI
+// on his own machine. There is deliberately no constant for chat, chief or
+// bridge; any other value is rejected.
 const ViaLocalUI Via = "local-ui"
 
 var (
@@ -114,7 +114,7 @@ func validHash(h string) bool {
 type Request struct {
 	ID string
 	Binding
-	Summary        string // what Operator sees; no secrets
+	Summary        string // what Dan sees; no secrets
 	State          State
 	CreatedAt      time.Time
 	ExpiresAt      time.Time
@@ -272,7 +272,7 @@ CREATE TABLE IF NOT EXISTS approvals (
 );
 `
 
-// Create records a new request awaiting Operator's decision. It grants nothing.
+// Create records a new request awaiting Dan's decision. It grants nothing.
 func (s *Store) Create(ctx context.Context, b Binding, summary string, ttl time.Duration) (Request, error) {
 	return s.create(ctx, b, summary, ttl, nil, time.Time{}, false)
 }
@@ -324,7 +324,7 @@ func (s *Store) create(ctx context.Context, b Binding, summary string, ttl time.
 	return s.getLocked(ctx, id)
 }
 
-// Decide records Operator's approve/deny on a pending, unexpired request. via must
+// Decide records Dan's approve/deny on a pending, unexpired request. via must
 // be ViaLocalUI; by names the person (for the audit trail).
 func (s *Store) Decide(ctx context.Context, id string, approve bool, by string, via Via) (Request, error) {
 	if via != ViaLocalUI {

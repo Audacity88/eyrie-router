@@ -130,7 +130,7 @@ const codexTaskPreviewMax = 80
 
 // codexTaskPreview is the first line of a prompt, trimmed to
 // codexTaskPreviewMax runes. Status is served on the loopback management API
-// only; it never leaves the machine.
+// only; it never goes to the bridge.
 func codexTaskPreview(message string) string {
 	line, _, _ := strings.Cut(strings.TrimSpace(message), "\n")
 	line = strings.TrimSpace(line)
@@ -350,8 +350,8 @@ func (a *CodexAdapter) Status(_ context.Context) (*AgentStatus, error) {
 }
 
 // SSHWrapperHost returns the ssh destination when path is a small shell
-// script that execs ssh (Coordinator's codex-mini wrapper forwards the
-// app-server's stdio to the remote machine), else "". Reads at most 16 KB of a
+// script that execs ssh (Magnus's codex-mini wrapper forwards the
+// app-server's stdio to the Mac mini), else "". Reads at most 16 KB of a
 // local file; no network. An empty host does not prove a local route;
 // callers deciding locality must check SSHWrapperRoute's error.
 func SSHWrapperHost(path string) string {

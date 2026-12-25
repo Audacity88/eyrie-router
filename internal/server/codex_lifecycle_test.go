@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/Audacity88/eyrie-router/internal/adapter"
+	"github.com/Audacity88/eyrie-router/internal/bridge"
 	"github.com/Audacity88/eyrie-router/internal/discovery"
 	"github.com/Audacity88/eyrie-router/internal/instance"
 	"github.com/Audacity88/eyrie-router/internal/mailbox"
@@ -531,7 +532,7 @@ func TestCodexStopWithBinaryUnavailableDisables(t *testing.T) {
 				t.Fatal(err)
 			}
 			seen := make(chan struct{}, 2)
-			worker := mailbox.NewMailboxIngress(queue, func(ctx context.Context, name string) (mailbox.Agent, error) {
+			worker := bridge.NewMailboxIngress(queue, func(ctx context.Context, name string) (bridge.MailboxAgent, error) {
 				a, err := s.MailboxTarget(ctx, name)
 				seen <- struct{}{}
 				return a, err

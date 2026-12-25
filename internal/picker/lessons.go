@@ -10,7 +10,6 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -128,7 +127,7 @@ func (e *Engine) RecommendWithLessons(ctx context.Context, req Request) (*Respon
 	return resp, nil
 }
 
-// workflowLessons is used by recommendations.
+// workflowLessons is shared by recommendations and Workbench's output gate.
 func (e *Engine) workflowLessons() []WorkflowLesson {
 	var dirs []string
 	for _, dir := range e.ObsDirs {
@@ -141,8 +140,8 @@ func (e *Engine) workflowLessons() []WorkflowLesson {
 	return lessons
 }
 
-// addPrivateWorkflowLessons applies the current lesson restrictions so a
-// private lesson's text and references are never quoted to a team audience.
+// addPrivateWorkflowLessons applies the same current lesson restrictions to
+// feedback and Workbench, including Nessie URL and fragment variants.
 func (g *privateGate) addPrivateWorkflowLessons(lessons []WorkflowLesson) {
 	var private []Observation
 	for _, l := range lessons {
@@ -152,7 +151,7 @@ func (g *privateGate) addPrivateWorkflowLessons(lessons []WorkflowLesson) {
 		private = append(private, Observation{Visibility: "private", Task: ObsTask{Summary: l.Lesson}, Note: l.Evidence})
 		for _, ref := range []string{l.ID, l.SourceRef} {
 			g.addID(ref)
-			g.addID(externalNode(ref))
+			g.addID(nessieNode(ref))
 		}
 		// Full short quotes also need protection below the six-word rule.
 		g.addID(l.Lesson)
@@ -178,11 +177,11 @@ func addWorkflowContext(resp *Response, lessons []WorkflowLesson, audience strin
 	g.addPrivateWorkflowLessons(lessons)
 	var context []Basis
 	for _, l := range lessons {
-		if l.Visibility == "private" && audience != "operator" {
+		if l.Visibility == "private" && audience != "dan" {
 			continue
 		}
 		b := workflowBasis(l)
-		if audience != "operator" && g.leaksAny(append([]string{b.Text}, b.Refs...)...) {
+		if audience != "dan" && g.leaksAny(append([]string{b.Text}, b.Refs...)...) {
 			continue
 		}
 		for _, typ := range l.AppliesTo {
@@ -205,20 +204,9 @@ func workflowBasis(l WorkflowLesson) Basis {
 		Refs: []string{l.SourceRef, l.ID}, Date: &l.Date}
 	if l.Visibility == "private" {
 		// Preserve the existing private-data classification so even the
-		// legacy builder withholds a private lesson from an operator pick.
+		// legacy ask builder withholds a private lesson from a Dan pick.
 		b.Kind = "own_data"
 		b.Refs = append(b.Refs, "own:workflow:"+l.ID)
 	}
 	return b
-}
-
-var externalRef = regexp.MustCompile(`^external:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(#[0-9]+)?$`)
-
-// externalNode returns the node id inside an external source ref, so that a
-// private lesson also restricts every other fragment of the same source.
-func externalNode(ref string) string {
-	if m := externalRef.FindStringSubmatch(strings.ToLower(strings.TrimSpace(ref))); m != nil {
-		return m[1]
-	}
-	return ""
 }

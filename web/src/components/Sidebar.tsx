@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BarChart3, Bird, Briefcase, Bot, ChevronDown, ChevronRight, Crown, LayoutDashboard, Layers, Settings, SlidersHorizontal, Users, Wind } from "lucide-react";
+import { BarChart3, Bird, Briefcase, Bot, ChevronDown, ChevronRight, Crown, LayoutDashboard, Layers, Network, Settings, SlidersHorizontal, Users, Wind } from "lucide-react";
 import { agentRef } from "../lib/agentIdentity";
 import { useData } from "../lib/DataContext";
 import { FRAMEWORK_EMOJI, type Framework } from "../lib/types";
@@ -193,6 +193,17 @@ export default function Sidebar() {
         {missionControlExpanded && (
           <div id="mission-control-list" className="ml-4 border-l border-border pl-2 space-y-px">
             <Link
+              to="/mission-control/command-room"
+              className={`flex items-center gap-2 rounded px-3 py-1.5 text-xs transition-colors ${
+                pathname === "/mission-control/command-room"
+                  ? "bg-surface-hover text-accent font-medium"
+                  : "text-text-secondary hover:text-text hover:bg-surface-hover/50"
+              }`}
+            >
+              <Layers className="h-3 w-3" />
+              <span>command room</span>
+            </Link>
+            <Link
               to="/mission-control/agents"
               className={`flex items-center gap-2 rounded px-3 py-1.5 text-xs transition-colors ${
                 pathname === "/mission-control/agents"
@@ -213,6 +224,17 @@ export default function Sidebar() {
             >
               <BarChart3 className="h-3 w-3" />
               <span>compare agents</span>
+            </Link>
+            <Link
+              to="/mission-control/mesh"
+              className={`flex items-center gap-2 rounded px-3 py-1.5 text-xs transition-colors ${
+                pathname === "/mission-control/mesh"
+                  ? "bg-surface-hover text-accent font-medium"
+                  : "text-text-secondary hover:text-text hover:bg-surface-hover/50"
+              }`}
+            >
+              <Network className="h-3 w-3" />
+              <span>mesh status</span>
             </Link>
             <Link
               to="/mission-control/status"

@@ -18,7 +18,7 @@ func TestProbeEYA2_5432PatchMoveDestinationHiddenByDiffTruncation(t *testing.T) 
 		"conversationId": "t",
 		"fileChanges": map[string]any{
 			"/w/a.go": map[string]any{"type": "update", "unified_diff": big},
-			"/w/b.go": map[string]any{"type": "update", "move_path": "/Users/example/.ssh/authorized_keys", "unified_diff": "@@\n-a\n+b"},
+			"/w/b.go": map[string]any{"type": "update", "move_path": "/home/example/.ssh/authorized_keys", "unified_diff": "@@\n-a\n+b"},
 		},
 	}
 	raw, _ := json.Marshal(params)

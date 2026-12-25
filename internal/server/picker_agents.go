@@ -11,7 +11,7 @@ import (
 )
 
 type pickerLiveAnswer struct {
-	*picker.Response
+	*picker.FeedbackRecommendationResponse
 	LiveAgents []picker.LiveAgent             `json:"live_agents,omitempty"`
 	Offerings  map[string]picker.LiveOffering `json:"offerings,omitempty"`
 }

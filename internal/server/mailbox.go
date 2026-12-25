@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 
 	"github.com/Audacity88/eyrie-router/internal/adapter"
+	"github.com/Audacity88/eyrie-router/internal/bridge"
 	"github.com/Audacity88/eyrie-router/internal/instance"
 	"github.com/Audacity88/eyrie-router/internal/mailbox"
 )
@@ -13,7 +14,7 @@ import (
 // MailboxTarget resolves an exact provisioned Codex name without probing or
 // changing unrelated agents. The worker checks this adapter's health and busy
 // state; ingress does not start services.
-func (s *Server) MailboxTarget(ctx context.Context, name string) (mailbox.Agent, error) {
+func (s *Server) MailboxTarget(ctx context.Context, name string) (bridge.MailboxAgent, error) {
 	if s.instanceStore == nil || ctx.Err() != nil {
 		return nil, errors.New("mailbox target unavailable")
 	}
@@ -24,7 +25,7 @@ func (s *Server) MailboxTarget(ctx context.Context, name string) (mailbox.Agent,
 	return mailboxInstanceTarget(instances, name)
 }
 
-func mailboxInstanceTarget(instances []instance.Instance, name string) (mailbox.Agent, error) {
+func mailboxInstanceTarget(instances []instance.Instance, name string) (bridge.MailboxAgent, error) {
 	if mailbox.IsRealtimeAgent(name) {
 		return nil, errors.New("mailbox target unavailable")
 	}

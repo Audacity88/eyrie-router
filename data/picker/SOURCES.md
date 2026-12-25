@@ -1,6 +1,6 @@
-# Picker catalog sources (lane 6)
+# Picker catalog sources
 
-All retrieved 2026-10-07. One line per source: what was taken, terms note. Scratch copies and build scripts live outside the repo in fable's workspace (`picker-catalog/`).
+All retrieved 2026-10-07. One line per source: what was taken, terms note.
 
 Conventions: prices are short-context list prices per million tokens; `plan_prices` are monthly-billing USD; `long_context` capability means a context window of 500K tokens or more; unknown is `null`.
 
@@ -45,19 +45,17 @@ Conventions: prices are short-context list prices per million tokens; `plan_pric
 - https://ollama.com/library/qwen3.5 — qwen3.5 tag exists (200, not read). Terms: Ollama library.
 - https://openai.com/index/gpt-6-astra — Astra availability by plan; footnote on GPT-5.6 Sol in Chat; eval tables (benchmarks.json). Terms: Vendor claims; quoted with citation.
 - https://opencode.ai/docs/providers/ — OpenCode xAI auth (SuperGrok OAuth or API key). Terms: OpenCode docs.
-- https://openrouter.ai/api/v1/models — ids (aliases), context where makers are silent, price cross-checks, OR listing dates for ambiguous_aliases. Terms: public keyless API; kept on the maintainer's call 2026-10-07. Maker pages stay the primary source for prices.
+- https://openrouter.ai/api/v1/models — ids (aliases), context where makers are silent, price cross-checks, OR listing dates for ambiguous_aliases. Terms: public keyless API. Maker pages stay the primary source for prices.
 - https://platform.claude.com/docs/en/about-claude/models/overview — current Claude lineup, API ids, context, max output, prices. Terms: Anthropic docs; facts cited.
 - https://platform.claude.com/docs/en/about-claude/pricing — API prices incl. legacy models, cache rates, web search/code exec/computer use tools. Terms: Anthropic docs.
 - https://x.ai/pricing — Grok plans and prices; SuperGrok lists Grok 4.6. Terms: xAI marketing page; Lite and Heavy prices not readable.
-- file://~/.local/bin/model-route — local routes: runtime, host, served model ids. Terms: Local, private.
-- file://~/.zeroclaw/config.toml — model id strings only (no keys read). Terms: Local, private.
 
 ## benchmarks.json
 
 - https://www.tbench.ai/leaderboard — Terminal-Bench 4.0 leaderboard (tbench.ai). Reuse: attribution. No site terms page found (tbench.ai/terms 404). Harness repo is Apache-2.0. Public leaderboard; my read is store and display with attribution and a link. Not legal advice.
 - https://openai.com/index/gpt-6-astra — OpenAI, 'GPT-6 Astra: A new generation of intelligence' (eval tables). Reuse: attribution. Vendor-published claims, quoted as numbers with a citation. Terms of use page not read. OpenAI ran or quoted the non-OpenAI columns; see per-row notes. Treat as vendor claims.
 - https://www.anthropic.com/news/claude-opus-5-5 — Anthropic, 'Claude Opus 5.5' announcement (benchmark table). Reuse: attribution. Vendor-published claims, quoted with citation. Terms not read. Some non-Anthropic columns are 'as reported by OpenAI' or run by Zapier/Artificial Analysis; see per-row notes.
-- https://openrouter.ai/api/v1/models — OpenRouter models API `benchmarks` block (Design Arena Elo, Artificial Analysis indices). Reuse: attribution. Public, keyless API meant for programmatic use. Kept on the maintainer's call 2026-10-07. The numbers belong to Design Arena and Artificial Analysis; credit them when displayed (AA asks for attribution).
+- https://openrouter.ai/api/v1/models — OpenRouter models API `benchmarks` block (Design Arena Elo, Artificial Analysis indices). Reuse: attribution. Public, keyless API meant for programmatic use. The numbers belong to Design Arena and Artificial Analysis; credit them when displayed (AA asks for attribution).
 
 ## Checked and skipped
 

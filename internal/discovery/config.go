@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/BurntSushi/toml"
 	"github.com/Audacity88/eyrie-router/internal/adapter"
 	"github.com/Audacity88/eyrie-router/internal/config"
-	"github.com/BurntSushi/toml"
 )
 
 // readIdentityName reads the "Name:" field from the workspace's IDENTITY.md file.
@@ -21,7 +21,7 @@ func readIdentityName(configPath string) string {
 	for _, line := range strings.Split(string(data), "\n") {
 		if idx := strings.Index(line, "Name:"); idx >= 0 {
 			val := strings.TrimSpace(line[idx+len("Name:"):])
-			// Strip markdown bold markers (e.g., "** Nova" from "- **Name:** Nova")
+			// Strip markdown bold markers (e.g., "** Danya" from "- **Name:** Danya")
 			val = strings.Trim(val, "*")
 			return strings.TrimSpace(val)
 		}

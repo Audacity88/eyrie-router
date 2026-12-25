@@ -10,7 +10,7 @@ import (
 )
 
 // RankerOption is a model the page may choose to write the full answer.
-// All go through OpenRouter (Operator, 2026-10-07: Gemini stays the default,
+// All go through OpenRouter (Dan, 2026-10-07: Gemini stays the default,
 // people may switch).
 type RankerOption struct {
 	ID        string `json:"id"`

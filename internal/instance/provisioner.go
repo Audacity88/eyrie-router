@@ -332,7 +332,7 @@ func parentProviderDefaults(framework string) (model, provider string) {
 	var parentConfigPath string
 	switch framework {
 	case "zeroclaw":
-		parentConfigPath = config.ExpandHome("~/.zeroclaw/config.toml")
+		parentConfigPath = config.ExpandHome("~/.config/zeroclaw/config.toml")
 	case "codex":
 		return "gpt-5.4", "openai"
 	default:

@@ -66,7 +66,7 @@ func TestUserOwnedSystemRootDropped(t *testing.T) {
 	}
 }
 
-// review finding at runtime: Homebrew's configuration, data and global
+// Astra 5cffb53 #1 at runtime: Homebrew's configuration, data and global
 // packages are unreadable from an approved command, while go still runs.
 func TestExecSandboxHomebrewPrivateDirsDenied(t *testing.T) {
 	requireExecSandbox(t)

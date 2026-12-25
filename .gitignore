@@ -11,6 +11,8 @@ internal/server/static/
 backup/
 .nvmrc
 .cursor/
+COMMANDS.sh
 *.tsbuildinfo
+docs/Terminal Saved Output*.txt
 
 /eyrie

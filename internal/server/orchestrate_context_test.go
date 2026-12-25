@@ -19,10 +19,10 @@ func TestUnseenContextLines(t *testing.T) {
 	log := []project.ChatMessage{
 		msg("1", "eyrie", "system", "project created"),
 		msg("2", "user", "user", "@zeroclaw propose an API"),
-		msg("3", "zeroclaw", "captain", "here is a draft @coordinator"),
-		msg("4", "coordinator", "talon", "two objections @zeroclaw"),
+		msg("3", "zeroclaw", "captain", "here is a draft @magnus"),
+		msg("4", "magnus", "talon", "two objections @zeroclaw"),
 		msg("5", "zeroclaw", "captain", "revised"),
-		msg("6", "user", "user", "@coordinator ok?"),
+		msg("6", "user", "user", "@magnus ok?"),
 	}
 
 	cases := []struct {
@@ -32,11 +32,11 @@ func TestUnseenContextLines(t *testing.T) {
 		{
 			name:  "agent gets only messages after its own last reply",
 			agent: "zeroclaw",
-			want:  []string{"[user]: @coordinator ok?"},
+			want:  []string{"[user]: @magnus ok?"},
 		},
 		{
 			name:  "excluded trigger is dropped",
-			agent: "coordinator", exclude: "6",
+			agent: "magnus", exclude: "6",
 			want: []string{"[zeroclaw (captain)]: revised"},
 		},
 		{
@@ -45,10 +45,10 @@ func TestUnseenContextLines(t *testing.T) {
 			want: []string{
 				"[system]: project created",
 				"[user]: @zeroclaw propose an API",
-				"[zeroclaw (captain)]: here is a draft @coordinator",
-				"[coordinator (talon)]: two objections @zeroclaw",
+				"[zeroclaw (captain)]: here is a draft @magnus",
+				"[magnus (talon)]: two objections @zeroclaw",
 				"[zeroclaw (captain)]: revised",
-				"[user]: @coordinator ok?",
+				"[user]: @magnus ok?",
 			},
 		},
 		{
@@ -57,10 +57,10 @@ func TestUnseenContextLines(t *testing.T) {
 			want: []string{
 				"[system]: project created",
 				"[user]: @zeroclaw propose an API",
-				"[zeroclaw (captain)]: here is a draft @coordinator",
-				"[coordinator (talon)]: two objections @zeroclaw",
+				"[zeroclaw (captain)]: here is a draft @magnus",
+				"[magnus (talon)]: two objections @zeroclaw",
 				"[zeroclaw (captain)]: revised",
-				"[user]: @coordinator ok?",
+				"[user]: @magnus ok?",
 			},
 		},
 	}
@@ -79,7 +79,7 @@ func TestUnseenContextLinesCap(t *testing.T) {
 	for i := 0; i < 50; i++ {
 		log = append(log, msg(fmt.Sprint(i), "user", "user", fmt.Sprint("m", i)))
 	}
-	got := unseenContextLines(log, "coordinator", "")
+	got := unseenContextLines(log, "magnus", "")
 	if len(got) != maxContextLines {
 		t.Fatalf("got %d lines, want %d", len(got), maxContextLines)
 	}
@@ -89,15 +89,15 @@ func TestUnseenContextLinesCap(t *testing.T) {
 }
 
 func TestValidateExternalSender(t *testing.T) {
-	proj := &project.Project{OrchestratorID: "zeroclaw", RoleAgentIDs: []string{"coordinator"}}
+	proj := &project.Project{OrchestratorID: "zeroclaw", RoleAgentIDs: []string{"magnus"}}
 	disc := discovery.Result{Agents: []discovery.AgentResult{
 		{Agent: adapter.DiscoveredAgent{Name: "zeroclaw"}, Alive: true},
-		// coordinator is down: its name must still be refused.
-		{Agent: adapter.DiscoveredAgent{Name: "coordinator"}, Alive: false},
+		// magnus is down: its name must still be refused.
+		{Agent: adapter.DiscoveredAgent{Name: "magnus"}, Alive: false},
 		{Agent: adapter.DiscoveredAgent{Name: "hermes"}, Alive: true},
 	}}
-	ok := []string{"coordinator-desktop", "fable-zerocode", "m2"}
-	bad := []string{"", "user", "eyrie", "system", "zeroclaw", "Coordinator", "coordinator", "hermes", "captain", "talon", "Has Space", "-lead", "x/y"}
+	ok := []string{"magnus-desktop", "fable-zerocode", "m2"}
+	bad := []string{"", "user", "eyrie", "system", "zeroclaw", "Magnus", "magnus", "hermes", "captain", "talon", "Has Space", "-lead", "x/y"}
 	for _, s := range ok {
 		if err := validateExternalSender(s, proj, disc, nil); err != nil {
 			t.Errorf("%q rejected: %v", s, err)
@@ -111,17 +111,17 @@ func TestValidateExternalSender(t *testing.T) {
 }
 
 func TestExternalMessageLabelAndCursor(t *testing.T) {
-	ext := msg("9", "coordinator-desktop", externalRole, "@coordinator see PR 12")
-	if got := labelChatMessage(ext); got != "[coordinator-desktop (external)]: @coordinator see PR 12" {
+	ext := msg("9", "magnus-desktop", externalRole, "@magnus see PR 12")
+	if got := labelChatMessage(ext); got != "[magnus-desktop (external)]: @magnus see PR 12" {
 		t.Fatalf("label %q", got)
 	}
 	// An external post does not move the Eyrie participant's cursor.
 	log := []project.ChatMessage{
-		msg("1", "coordinator", "talon", "earlier reply"),
+		msg("1", "magnus", "talon", "earlier reply"),
 		msg("2", "user", "user", "between"),
 		ext,
 	}
-	got := unseenContextLines(log, "coordinator", "9")
+	got := unseenContextLines(log, "magnus", "9")
 	if !reflect.DeepEqual(got, []string{"[user]: between"}) {
 		t.Fatalf("got %q", got)
 	}

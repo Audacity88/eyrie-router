@@ -26,9 +26,11 @@ func VersionString() string {
 }
 
 type Config struct {
-	Dashboard DashboardConfig `toml:"dashboard"`
-	Discovery DiscoveryConfig `toml:"discovery"`
-	Agents    []ManualAgent   `toml:"agents"`
+	Dashboard   DashboardConfig   `toml:"dashboard"`
+	Discovery   DiscoveryConfig   `toml:"discovery"`
+	Mesh        MeshConfig        `toml:"mesh"`
+	CommandRoom CommandRoomConfig `toml:"command_room"`
+	Agents      []ManualAgent     `toml:"agents"`
 }
 
 type DashboardConfig struct {
@@ -42,6 +44,14 @@ type DiscoveryConfig struct {
 	ConfigPaths     []string `toml:"config_paths"`
 }
 
+type MeshConfig struct {
+	AgentMeshDir string `toml:"agent_mesh_dir"`
+}
+
+type CommandRoomConfig struct {
+	MeshDir string `toml:"mesh_dir"`
+}
+
 type ManualAgent struct {
 	Name      string `toml:"name"`
 	Framework string `toml:"framework"`
@@ -51,6 +61,7 @@ type ManualAgent struct {
 
 func DefaultConfig() Config {
 	return Config{
+		CommandRoom: CommandRoomConfig{MeshDir: "~/.eyrie/agent-mesh"},
 		Dashboard: DashboardConfig{
 			Port:        7200,
 			Host:        "127.0.0.1",
@@ -59,7 +70,7 @@ func DefaultConfig() Config {
 		Discovery: DiscoveryConfig{
 			IntervalSeconds: 30,
 			ConfigPaths: []string{
-				"~/.zeroclaw/config.toml",
+				"~/.config/zeroclaw/config.toml",
 				"~/.openclaw/openclaw.json",
 				"~/.picoclaw/config.json",
 			},
@@ -108,7 +119,7 @@ func Load() (Config, error) {
 
 // ClawPath returns the root directory for framework installations.
 // When CLAW_PATH is set, all framework config/binary paths (e.g.,
-// ~/.zeroclaw/config.toml) resolve under CLAW_PATH instead of ~.
+// ~/.config/zeroclaw/config.toml) resolve under CLAW_PATH instead of ~.
 // This enables isolated testing without disturbing real installations.
 func ClawPath() string {
 	return os.Getenv("CLAW_PATH")
@@ -116,8 +127,8 @@ func ClawPath() string {
 
 // ExpandHome replaces a leading ~ with the user's home directory,
 // or with CLAW_PATH if set. This means all framework paths like
-// ~/.zeroclaw/config.toml automatically resolve to
-// $CLAW_PATH/.zeroclaw/config.toml when the env var is present.
+// ~/.config/zeroclaw/config.toml automatically resolve to
+// $CLAW_PATH/.config/zeroclaw/config.toml when the env var is present.
 func ExpandHome(path string) string {
 	if len(path) < 2 || path[:2] != "~/" {
 		return path

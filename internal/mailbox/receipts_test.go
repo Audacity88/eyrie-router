@@ -89,7 +89,7 @@ func TestDeliveryRestartNeverReclaimsUnresolvedOrHandledAttempt(t *testing.T) {
 	if got, err := s.ClaimDelivery(ctx, "codex", "restart", time.Minute); err != nil || got.ID != "later" {
 		t.Fatalf("next work: %+v %v", got, err)
 	}
-	if msg, dup, err := s.Enqueue(ctx, "request", "codex", "lead", "prompt"); err != nil || !dup || msg.State != Handled {
+	if msg, dup, err := s.Enqueue(ctx, "request", "codex", "chief", "prompt"); err != nil || !dup || msg.State != Handled {
 		t.Fatalf("repeated request: %+v %v %v", msg, dup, err)
 	}
 }

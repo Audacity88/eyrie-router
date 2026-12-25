@@ -22,7 +22,7 @@ import (
 const captainMessageAction = "project.captain.message"
 
 // Only fixture tests attach this service in S2-07. New deliberately leaves
-// it nil until Operator selects a live captain and authorizes that integration.
+// it nil until Dan selects a live captain and authorizes that integration.
 type captainActions struct {
 	store           *approvals.Store
 	resolve         func(context.Context, string) (adapter.Agent, error)
@@ -37,7 +37,7 @@ type captainDecisionSession struct {
 	expiresAt time.Time
 }
 
-// Provision only through a trusted channel after authenticating Operator. There is
+// Provision only through a trusted channel after authenticating Dan. There is
 // deliberately no HTTP route to create or retrieve this credential. S2-07's
 // fixture supplies it in memory; live wiring awaits authenticated UI sessions.
 func newCaptainDecisionSession() (*captainDecisionSession, *http.Cookie, error) {
@@ -209,7 +209,7 @@ func (s *Server) handleCaptainActions(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "decision must be approve or deny"})
 			return
 		}
-		if _, err := a.store.Decide(ctx, id, body.Decision == "approve", "Operator", approvals.ViaLocalUI); err != nil {
+		if _, err := a.store.Decide(ctx, id, body.Decision == "approve", "Dan", approvals.ViaLocalUI); err != nil {
 			captainActionError(w, err)
 			return
 		}

@@ -448,7 +448,7 @@ func workerDelegates(path string) bool {
 }
 
 // InspectCodexExec validates the configured worker without starting a process.
-// Picker approval requests use it before Operator authorizes binary probes or work.
+// Picker approval requests use it before Dan authorizes binary probes or work.
 func InspectCodexExec(configPath, allowedWorkspace string) (*CodexExec, error) {
 	cfg, provider, fingerprint, err := readWorkerConfig(configPath, allowedWorkspace)
 	if err != nil {

@@ -53,9 +53,9 @@ func TestWorkSchemaV2ToV4Migration(t *testing.T) {
 	}
 }
 
-// populatedV3Store builds a valid FAC-WAKES v3 store exactly as the v2 -> v3
+// populatedV3Store builds a valid picker v3 store exactly as the v2 -> v3
 // migration leaves it (notification objects, unattributed backlog excluded and
-// finalized, user_version 3), with no FAC-QUEUE objects.
+// finalized, user_version 3), with no picker objects.
 func populatedV3Store(t *testing.T) string {
 	t.Helper()
 	path := populatedV2Store(t)
@@ -291,7 +291,7 @@ func TestWorkSchemaMigrationFailureRollsBack(t *testing.T) {
 	}
 }
 
-func TestWorkOwnerTargetsRequireOperator(t *testing.T) {
+func TestWorkOwnerTargetsRequireDan(t *testing.T) {
 	g, _ := guardStore(t)
 	setOwners(t, g, "state", "alice")
 	if _, err := g.Work(ctx, "alice", "project", "", "create", "", WorkRequest{RequestID: "state-is-not-work", ID: "not-authorized", Kind: "code", Title: "No queue rights", TargetBranch: "main"}); err != ErrForbidden {
@@ -304,9 +304,9 @@ func TestWorkOwnerTargetsRequireOperator(t *testing.T) {
 			t.Fatal(err)
 		}
 		if _, err := g.ApplyOwnerChange(ctx, r.ID, "alice", "project", target, []string{"bob"}); err == nil {
-			t.Fatalf("%s granted before Operator's decision", target)
+			t.Fatalf("%s granted before Dan's decision", target)
 		}
-		if _, err := g.appr.Decide(ctx, r.ID, true, "Operator", approvals.ViaLocalUI); err != nil {
+		if _, err := g.appr.Decide(ctx, r.ID, true, "Dan", approvals.ViaLocalUI); err != nil {
 			t.Fatal(err)
 		}
 		if _, err := g.ApplyOwnerChange(ctx, r.ID, "alice", "project", target, []string{"bob"}); err != ErrForbidden {

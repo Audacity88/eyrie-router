@@ -34,5 +34,5 @@ func Execute() error {
 
 func init() {
 	rootCmd.SetVersionTemplate("eyrie {{.Version}}\n")
-	rootCmd.AddCommand(versionCmd, newStateCommand())
+	rootCmd.AddCommand(versionCmd, newStateCommand(), newWorkCommand())
 }

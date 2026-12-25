@@ -43,6 +43,7 @@ const bundle = await build({
     contents: `export { PickCard } from "./src/components/picker/Results";
       export { LiveAgents } from "./src/components/picker/LiveAgents";
       export { RunCodexWorker } from "./src/components/picker/RunCodexWorker";
+      export { SendToWorkbench } from "./src/components/picker/SendToWorkbench";
       export { ManualHandoff } from "./src/components/picker/ManualHandoff";`,
     resolveDir: new URL("..", import.meta.url).pathname,
   },
@@ -70,7 +71,7 @@ test("real pick card shows the existing target without worker, send or manual ac
     conflicts: [], phase: "full", send: { text, priority: "balanced", answerId: "fixture-answer" }, handoffText: text });
   const all = nodes(tree);
   assert.ok(all.some((n) => n.type === ui.LiveAgents && n.props.agents[0].agent_id === agent.agent_id));
-  for (const action of [ui.RunCodexWorker, ui.ManualHandoff]) {
+  for (const action of [ui.RunCodexWorker, ui.SendToWorkbench, ui.ManualHandoff]) {
     assert.ok(!all.some((n) => n.type === action));
   }
   const labels = nodes(ui.LiveAgents({ agents: [agent] })).filter((n) => n.type === "li");

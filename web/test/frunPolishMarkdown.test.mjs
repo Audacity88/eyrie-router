@@ -19,7 +19,7 @@ const { SafeMarkdown, renderInline } = await import(`data:text/javascript;base64
 const render = text => renderToStaticMarkup(createElement(SafeMarkdown, { text }));
 const table = '| Priority | Pick | Why |\n|---|---|---|\n| Speed | **Fast** | Low latency |\n| Quality | **Careful** | More reasoning |';
 
-test('frunPolish: Reviewer table has three columns and preserves inline cell data', () => {
+test('frunPolish: Cyclops table has three columns and preserves inline cell data', () => {
   assert.deepEqual(parseMarkdownBlocks(table), [{
     kind: 'table', align: [null, null, null], header: ['Priority', 'Pick', 'Why'],
     rows: [['Speed', '**Fast**', 'Low latency'], ['Quality', '**Careful**', 'More reasoning']],
@@ -202,6 +202,16 @@ test('frunPolish: commander render path never uses raw HTML rendering', () => {
   const violations = ['lib/safeMarkdown.tsx', 'lib/markdownBlocks.ts', 'components/CommanderChat.tsx'].filter(name =>
     /dangerouslySetInnerHTML|\.innerHTML\b/.test(readFileSync(new URL(name, root), 'utf8')));
   assert.deepEqual(violations, [], 'Raw HTML rendering is forbidden in the commander render path');
+});
+
+test('frunPolish: card diff adds no raw HTML rendering anywhere in web/src', () => {
+  // Include uncommitted repairs and committed card work, while allowing the
+  // pre-existing RichOutput renderer outside this card's scope.
+  const diff = execFileSync('git', ['diff', '--no-ext-diff', '--unified=0',
+    '0b9bb2f9c2c864f227b926fb5834d36b54de7c04', '--', 'web/src'], {
+    cwd: new URL('../../', import.meta.url), encoding: 'utf8',
+  });
+  assert.doesNotMatch(diff, /^\+(?!\+\+).*?(?:dangerouslySetInnerHTML|\.innerHTML\b)/m);
 });
 
 test('frunPolish: safe renderer adds no dependency and retains bounded inline parsing', () => {

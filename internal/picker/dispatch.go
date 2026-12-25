@@ -2,12 +2,12 @@ package picker
 
 import "fmt"
 
-// Dispatch rules (PK-D3).
+// Dispatch rules (picker).
 //
 //   - eyrie: Eyrie has an adapter in internal/adapter that can start a
 //     session in this harness. Only harnesses in EyrieAdapters qualify, and
 //     the catalog's adapter name must match. Starting a run from a pick is
-//     PK-I1 (approval-gated); until then the badge names the adapter and
+//     picker (approval-gated); until then the badge names the adapter and
 //     the UI offers no Run action.
 //   - handoff: a hosted web app; the person takes the task there. Eyrie
 //     does not run it or see the result.

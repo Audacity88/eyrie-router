@@ -19,12 +19,12 @@ import (
 	"github.com/Audacity88/eyrie-router/internal/config"
 )
 
-// PlanTFY is the pseudo-plan for the team's TrueFoundry gateway: models
+// PlanGateway is the pseudo-plan for an optional shared API gateway: models
 // the gateway serves are usable through any API-capable harness (Claude
 // Code, Codex CLI, opencode, ...) at no cost to the person.
-const PlanTFY = "TrueFoundry gateway (team)"
+const PlanGateway = "API gateway (shared)"
 
-// ModelUsage is one catalog model's traffic through the team's TrueFoundry
+// ModelUsage is one catalog model's traffic through an optional shared API
 // gateway over UsageWindow, summed over the gateway's routes for it
 // (anthropic-primary/..., aws-bedrock/..., claude-max-traffic/...). Counts
 // only; no user or prompt data is stored.
@@ -43,7 +43,7 @@ type ModelUsage struct {
 }
 
 // UsageRef is the evidence id the ranker cites for a model's gateway usage.
-func UsageRef(model string) string { return "usage:tfy:" + model }
+func UsageRef(model string) string { return "usage:gateway:" + model }
 
 var (
 	UsageWindow = 30 * 24 * time.Hour
@@ -84,31 +84,15 @@ type UsageSource struct {
 }
 
 func NewUsageSource(vault *config.KeyVault) *UsageSource {
-	if vault == nil {
-		vault = config.GetKeyVault()
-	}
-	key := vault.Get("tfy")
-	if key == "" || os.Getenv("EYRIE_PICKER_TFY_USAGE") == "off" {
-		return nil
-	}
-	host := os.Getenv("EYRIE_TFY_HOST")
-	if host == "" {
-		home, _ := os.UserHomeDir()
-		var c struct {
-			Host string `json:"host"`
-		}
-		if b, err := os.ReadFile(filepath.Join(home, ".truefoundry", "credentials.json")); err == nil {
-			_ = json.Unmarshal(b, &c)
-		}
-		host = c.Host
-	}
-	if host == "" {
+	host := strings.TrimSpace(os.Getenv("EYRIE_PICKER_USAGE_HOST"))
+	key := strings.TrimSpace(os.Getenv("EYRIE_PICKER_USAGE_KEY"))
+	if host == "" || key == "" || os.Getenv("EYRIE_PICKER_USAGE") == "off" {
 		return nil
 	}
 	home, _ := os.UserHomeDir()
 	return &UsageSource{
 		Host: strings.TrimRight(host, "/"), Key: key,
-		CachePath: filepath.Join(home, ".eyrie", "picker", "usage", "tfy-models.json"),
+		CachePath: filepath.Join(home, ".eyrie", "picker", "usage", "gateway-models.json"),
 		client:    &http.Client{Timeout: 90 * time.Second},
 	}
 }
@@ -137,7 +121,7 @@ func (u *UsageSource) Rows() *usageCache {
 			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 			defer cancel()
 			if err := u.Refresh(ctx); err != nil {
-				slog.Warn("picker: TrueFoundry usage refresh failed", "error", err)
+				slog.Warn("picker: Gateway usage refresh failed", "error", err)
 			}
 		}()
 	}
@@ -186,7 +170,7 @@ func (u *UsageSource) Refresh(ctx context.Context) error {
 	u.mu.Lock()
 	u.cache = c
 	u.mu.Unlock()
-	slog.Info("picker: TrueFoundry usage refreshed", "routes", len(rows))
+	slog.Info("picker: Gateway usage refreshed", "routes", len(rows))
 	return nil
 }
 

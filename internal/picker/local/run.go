@@ -1,5 +1,5 @@
-// Package local reports what runs on Operator's machines: local models served
-// through model-route, how well they fit the machine that serves them
+// Package local reports what runs on Dan's machines: local models served
+// through local-route, how well they fit the machine that serves them
 // (llmfit), what llmfit would recommend installing, and which model and
 // harness each Eyrie agent uses. Everything here is computed at request
 // time and read-only: it never switches routes, starts runtimes or
@@ -43,7 +43,7 @@ type ExecRunner struct {
 }
 
 // sshArgs are fixed: non-interactive on both ends, no tty, no password
-// prompt, short connect timeout (Operator 2026-10-06: no interactive shells).
+// prompt, short connect timeout (Dan 2026-10-06: no interactive shells).
 var sshArgs = []string{"-n", "-T", "-o", "RequestTTY=no", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8"}
 
 func (r ExecRunner) Run(ctx context.Context, host string, argv []string) ([]byte, error) {

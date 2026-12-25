@@ -22,7 +22,7 @@ import (
 // harness, on which machine, and which sessions carry its history.
 type AgentInfo struct {
 	Model      string       `json:"model,omitempty"`
-	Provider   string       `json:"provider,omitempty"` // provider profile / route ("anthropic.tokenfix", "tfy-v1")
+	Provider   string       `json:"provider,omitempty"` // provider profile / route ("anthropic.tokenfix", "gateway-v1")
 	Gateway    string       `json:"gateway,omitempty"`  // host the provider route points at, when configured
 	Harness    string       `json:"harness"`            // "zeroclaw-acp", "zeroclaw-gateway", "codex-app-server", ...
 	Host       string       `json:"host"`               // "laptop", "mini", or a hostname
@@ -282,7 +282,7 @@ func daemonSocket(cfgPath string, cfg map[string]any) string {
 		return expandHome(v)
 	}
 	if cfgPath == "" {
-		cfgPath = expandHome("~/.zeroclaw/config.toml")
+		cfgPath = expandHome("~/.config/zeroclaw/config.toml")
 	}
 	dir := filepath.Dir(cfgPath)
 	if d, _ := cfg["data_dir"].(string); strings.TrimSpace(d) != "" {

@@ -15,7 +15,7 @@
       "min_version": "0.7.0",
       "latest_version": "0.7.3",
       "config_format": "toml",
-      "config_path": "~/.zeroclaw/config.toml",
+      "config_path": "~/.config/zeroclaw/config.toml",
       "config_dir": "~/.zeroclaw",
       "binary_path": "~/.cargo/bin/zeroclaw",
       "adapter_type": "http",

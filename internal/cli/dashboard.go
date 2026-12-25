@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"runtime"
 	"strconv"
+	"sync"
 	"syscall"
 	"time"
 
@@ -92,6 +93,13 @@ func runDashboard(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("initializing server: %w", err)
 	}
 
+	// The bridge is a separate loopback listener with its own mux; it is
+	// off unless ~/.eyrie/bridge.toml exists (see docs/bridge.md).
+	stopBridge := startBridge(srv, cfg)
+	var bridgeOnce sync.Once
+	closeBridge := func() { bridgeOnce.Do(stopBridge) }
+	defer closeBridge()
+
 	if cfg.Dashboard.OpenBrowser && !dashboardNoOpen {
 		go openBrowser(url)
 	}
@@ -104,6 +112,7 @@ func runDashboard(cmd *cobra.Command, args []string) error {
 		if !dashboardNoOpen {
 			slog.Info("Shutting down dashboard...")
 		}
+		closeBridge() // stop its delivery worker before closing the shared mailbox
 		if err := srv.Shutdown(context.Background()); err != nil {
 			slog.Error("shutdown error", "error", err)
 		}

@@ -256,7 +256,7 @@ func TestWorkA10_RequestFingerprint(t *testing.T) {
 }
 func TestWorkA12_AgentImpersonation(t *testing.T) {
 	f := newWorkAttack(t)
-	for _, id := range []string{"Operator", "chief", "reviewer\n", "reviewer\u202e", "reviewer\x00", "Reviewer"} {
+	for _, id := range []string{"Dan", "chief", "reviewer\n", "reviewer\u202e", "reviewer\x00", "Reviewer"} {
 		if _, e := f.g.store.RegisterAgent(ctx, id); e == nil {
 			t.Fatalf("lookalike/control identity %q accepted", id)
 		}

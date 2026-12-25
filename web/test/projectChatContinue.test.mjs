@@ -168,10 +168,10 @@ test("a later participant reply or user task invalidates the old cutoff", async 
   // These cases mirror TestContinuationSenderLatestConversationTurn.
   for (const later of [
     {...cut, id: "reply", sender: "other", content: "finished"},
-    {...cut, id: "user", sender: "operator", role: "user", content: "new task"},
+    {...cut, id: "user", sender: "dan", role: "user", content: "new task"},
     {...cut, id: "external", role: "external", content: "new task"},
     {...cut, id: "other-trigger", role: "user", continue_message_id: "other", content: "resume"},
-    {...cut, id: "user-cutoff", sender: "operator", role: "user"},
+    {...cut, id: "user-cutoff", sender: "dan", role: "user"},
     {...cut, id: "missing-sender", sender: ""},
   ]) {
     const f = fixture([cut, later, {...cut, id: "system", role: "system"}]); await f.load();

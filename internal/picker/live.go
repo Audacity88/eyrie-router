@@ -189,7 +189,7 @@ func ProjectLiveResponse(resp *Response, cat *LiveCatalog, req Request) (*LiveRe
 // runs before candidate selection. Keep the frozen entry points unchanged.
 func (e *Engine) previewObserved(ctx context.Context, req Request, snap *obsSnapshot, source LiveSource) (response *Response, live *LiveCatalog, err error) {
 	t0 := time.Now()
-	if e.Jev == nil {
+	if e.FastScorer == nil {
 		return nil, live, &PreviewUnavailableError{}
 	}
 	if err := ValidateRequest(&req); err != nil {
@@ -224,7 +224,7 @@ func (e *Engine) previewObserved(ctx context.Context, req Request, snap *obsSnap
 		resp.Rankings[p] = []Pick{}
 	}
 	resp.Meta.CatalogUpdated = cat.Updated
-	resp.Meta.Model = "jev:" + jevModel + " (quick estimate)"
+	resp.Meta.Model = "fast-scorer:" + defaultFastScorerModel + " (quick estimate)"
 	resp.Meta.Classifier = clsName
 	resp.Meta.Calls = append(resp.Meta.Calls, calls...)
 	resp.Meta.Preview = true
@@ -266,11 +266,11 @@ func (e *Engine) previewObserved(ctx context.Context, req Request, snap *obsSnap
 
 	resp.Meta.Candidates = len(survivors)
 	resp.Meta.CandidateModels = len(reps)
-	quality, st, err := e.jevQuality(ctx, req, types, reps, sel)
+	quality, st, err := e.fastScorerQuality(ctx, req, types, reps, sel)
 	resp.Meta.Calls = append(resp.Meta.Calls, st)
 	if err != nil {
 		e.finish(resp, t0, sel.used)
-		return nil, live, fmt.Errorf("jev scoring: %w", err)
+		return nil, live, fmt.Errorf("fast-scorer scoring: %w", err)
 	}
 	var cands []Pick
 	for _, o := range reps {
@@ -419,7 +419,7 @@ func (e *Engine) recommendObserved(ctx context.Context, req Request, snap *obsSn
 	sort.Slice(usageViews, func(i, j int) bool { return usageViews[i].ID < usageViews[j].ID })
 	data["Usage"] = usageViews
 	if len(usageViews) > 0 {
-		data["UsageWindow"] = usage[strings.TrimPrefix(usageViews[0].ID, "usage:tfy:")].WindowStart + " to " + usage[strings.TrimPrefix(usageViews[0].ID, "usage:tfy:")].WindowEnd
+		data["UsageWindow"] = usage[strings.TrimPrefix(usageViews[0].ID, "usage:gateway:")].WindowStart + " to " + usage[strings.TrimPrefix(usageViews[0].ID, "usage:gateway:")].WindowEnd
 	}
 	prompt, err := render("rank.tmpl", data)
 	if err != nil {

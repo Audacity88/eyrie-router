@@ -272,7 +272,7 @@ type gitScan struct {
 	// aliased are workspace entries (outside git directories, which
 	// refuseHardLinks checks) that are not directories and either have
 	// more than one hard link or are special files: device nodes,
-	// sockets and FIFOs. Round 13 (review finding) refuses exec when
+	// sockets and FIFOs. Round 13 (Astra e9109a9 #1) refuses exec when
 	// there is any (protectGit, guarantee (a)): the sandbox protects
 	// paths, so a second name for a file anywhere in the writable
 	// workspace could alias one outside it, or one Eyrie protects, and a

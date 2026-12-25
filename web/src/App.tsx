@@ -18,8 +18,10 @@ import SettingsPage from "./components/SettingsPage";
 import FrameworkDetail from "./components/FrameworkDetail";
 import AgentCompare from "./components/AgentCompare";
 import FrameworkCompare from "./components/FrameworkCompare";
+import MeshStatusPage from "./components/MeshStatusPage";
 import AgentStatusPage from "./components/AgentStatusPage";
 import CommanderChat from "./components/CommanderChat";
+import CommandRoomPage from "./components/CommandRoomPage";
 import PickerPage from "./pages/PickerPage";
 import { WorkerApprovalPage } from "./components/picker/WorkerApprovalPage";
 import { useFont } from "./lib/useFont";
@@ -257,6 +259,7 @@ function AppContent() {
           <Routes>
             {/* Full-width routes (no padding/max-width) */}
             <Route path="/projects/:id" element={<ProjectDetail />} />
+            <Route path="/mission-control/command-room" element={<CommandRoomPage />} />
             <Route path="/picker" element={<PickerPage />} />
 
             {/* Constrained routes */}
@@ -272,6 +275,7 @@ function AppContent() {
                   <Route path="/hierarchy" element={<Navigate to="/mission-control" replace />} />
                   <Route path="/mission-control" element={<HierarchyPage />} />
                   <Route path="/mission-control/agents" element={<AgentsPage />} />
+                  <Route path="/mission-control/mesh" element={<MeshStatusPage />} />
                   <Route path="/mission-control/status" element={<AgentStatusPage />} />
                   <Route path="/projects" element={<ProjectListPage />} />
                   <Route

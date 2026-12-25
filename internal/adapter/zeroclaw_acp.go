@@ -5,7 +5,7 @@ package adapter
 // ZeroCode talks to the ZeroClaw daemon over newline-delimited JSON-RPC 2.0
 // on <data_dir>/daemon.sock. Sessions created there with chat_mode=acp are
 // ordinary ZeroCode (Code pane) sessions, so a project conversation Eyrie
-// runs through this transport is one Operator can open in ZeroCode. The gateway
+// runs through this transport is one Dan can open in ZeroCode. The gateway
 // websocket (/ws/chat) stays for remote daemons, which are only reachable
 // through the gateway.
 //
@@ -310,7 +310,7 @@ func (z *ZeroClawAdapter) daemonSocketPath() string {
 	}
 	cfgPath := expandHome(z.configPath)
 	if cfgPath == "" {
-		cfgPath = expandHome("~/.zeroclaw/config.toml")
+		cfgPath = expandHome("~/.config/zeroclaw/config.toml")
 	}
 	cfgDir := filepath.Dir(cfgPath)
 	var cfg struct {

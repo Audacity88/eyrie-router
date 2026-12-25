@@ -418,7 +418,7 @@ func TestExecRejectsUnrepresentableCommand(t *testing.T) {
 
 // A failing command keeps its stdout and stderr in the tool result, with the
 // exit status appended, instead of an error that the agent loop would replace
-// with "error: ...". Regression for reviewer's review of 883d71b.
+// with "error: ...". Regression for Astra's review of 883d71b.
 func TestExecNonzeroExitKeepsOutput(t *testing.T) {
 	requireExecSandbox(t)
 	out, err := builtinExec(t.TempDir(), allowExec).Execute(context.Background(),
@@ -631,7 +631,7 @@ func TestExecSandboxGitDirsReadOnly(t *testing.T) {
 // command made (macOS refuses creating one inside the sandbox, but a
 // profile rule is not proof), so on every platform the call fails and the
 // metadata is moved aside, contents intact, where host git no longer finds
-// it (review finding).
+// it (Astra 520d38d #2).
 func TestExecGitNewRepositoryFlaggedNotDeleted(t *testing.T) {
 	requireExecSandbox(t)
 	workspace := t.TempDir()

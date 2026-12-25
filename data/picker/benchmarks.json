@@ -29,7 +29,7 @@
       "kind": "aggregator",
       "reuse": "attribution",
       "terms_url": "https://openrouter.ai/terms",
-      "terms_note": "Public, keyless API meant for programmatic use. Kept on the maintainer's call 2026-10-07. The numbers belong to Design Arena and Artificial Analysis; credit them when displayed (AA asks for attribution)."
+      "terms_note": "Public, keyless API meant for programmatic use. Kept on Dan's call 2026-10-07. The numbers belong to Design Arena and Artificial Analysis; credit them when displayed (AA asks for attribution)."
     },
     {
       "id": "anthropic-opus55-post",

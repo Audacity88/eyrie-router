@@ -140,9 +140,6 @@ func TestClaudeExecMidLineOutcomeSafeguards(t *testing.T) {
 		{"partial excessive nesting", `{"type":"assistant","session_id":"fixture-session","extra":` + strings.Repeat("[", 70) + `"half`, killed, harness.StateUnknown},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if tc.name == "partial missing delimiters" {
-				t.Skip("known issue: see docs/KNOWN_ISSUES.md")
-			}
 			h := &claudeExecHandle{codexExecHandle: codexExecHandle{
 				run:    &ownedWorker{done: make(chan workerTermination, 1)},
 				events: make(chan harness.Event, 8), done: make(chan struct{}), requestedModel: "claude-sonnet-4-20250514",

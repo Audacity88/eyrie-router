@@ -74,7 +74,7 @@ func TestCrashHeaderWALStaleSHM(t *testing.T) {
 			based = sec.Version
 		}
 	}
-	if _, _, err := s.PutSection(ctx, PutRequest{ProjectID: "p", Section: "state", Body: "after crash recovery", Summary: "recovered", Actor: "operator", BasedOn: based}); err != nil {
+	if _, _, err := s.PutSection(ctx, PutRequest{ProjectID: "p", Section: "state", Body: "after crash recovery", Summary: "recovered", Actor: "dan", BasedOn: based}); err != nil {
 		t.Fatal(err)
 	}
 }

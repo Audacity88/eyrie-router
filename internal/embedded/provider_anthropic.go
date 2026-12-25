@@ -406,14 +406,14 @@ func parseAnthropicResponse(data []byte) (*Response, error) {
 // addressed by a numeric index. Anthropic emits a small state machine
 // of typed events:
 //
-//	message_start         — usage/metadata; we capture input_tokens here
-//	content_block_start   — "block N is going to be text" or "tool_use id=...
-//	                        name=..." — tool_use IDs arrive here, not on delta
-//	content_block_delta   — the actual chunk: text_delta.text or
-//	                        input_json_delta.partial_json
-//	content_block_stop    — block N is finished
-//	message_delta         — stop_reason + final output_tokens
-//	message_stop          — terminator
+//   message_start         — usage/metadata; we capture input_tokens here
+//   content_block_start   — "block N is going to be text" or "tool_use id=...
+//                           name=..." — tool_use IDs arrive here, not on delta
+//   content_block_delta   — the actual chunk: text_delta.text or
+//                           input_json_delta.partial_json
+//   content_block_stop    — block N is finished
+//   message_delta         — stop_reason + final output_tokens
+//   message_stop          — terminator
 //
 // We accumulate per-block state in a map keyed by block index, then
 // assemble the final Response when message_stop arrives.

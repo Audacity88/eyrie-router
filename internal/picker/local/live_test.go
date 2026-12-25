@@ -14,7 +14,7 @@ import (
 )
 
 // liveDir holds raw outputs of the live runs (outside the repo: they
-// describe Operator's machines).
+// describe Dan's machines).
 func liveDir(t *testing.T) string {
 	if v := os.Getenv("EYRIE_PICKER_LIVE_DIR"); v != "" {
 		return v
@@ -68,7 +68,7 @@ func liveSource(t *testing.T, sub string) (*Source, *recorder, string) {
 	}
 	s := NewSource()
 	// fable's tool policy forbids ~/.config, so the live run does not read
-	// model-route's config; runtimes come from endpoint replies. Operator's run
+	// local-route's config; runtimes come from endpoint replies. Dan's run
 	// can set EYRIE_PICKER_LIVE_ROUTE_CONFIG=1 to read it.
 	if os.Getenv("EYRIE_PICKER_LIVE_ROUTE_CONFIG") != "1" {
 		s.RouteConfig = "off"
@@ -90,7 +90,7 @@ func save(t *testing.T, dir, name string, v any) {
 	}
 }
 
-// TestLiveOfferings runs the real model-route and llmfit (on the mini over
+// TestLiveOfferings runs the real local-route and llmfit (on the mini over
 // ssh). EYRIE_PICKER_LIVE=1 to run.
 func TestLiveOfferings(t *testing.T) {
 	if os.Getenv("EYRIE_PICKER_LIVE") != "1" {

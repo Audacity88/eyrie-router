@@ -152,7 +152,7 @@ func validateExisting(path string) error {
 }
 
 // existingVersion returns the version validated in the read-only snapshot.
-// Keep SPS-1's WAL recovery and immutable-mode rules for all supported versions.
+// Keep picker's WAL recovery and immutable-mode rules for all supported versions.
 func existingVersion(path string) (int, error) {
 	if err := checkRollbackJournal(path); err != nil {
 		return 0, err

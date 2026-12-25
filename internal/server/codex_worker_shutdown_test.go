@@ -105,6 +105,7 @@ func TestCodexWorkerShutdownTerminatesOpenEventStreams(t *testing.T) {
 	listener, serveDone := serveWorkerPipeFixture(t, s)
 	responses := []*http.Response{
 		openWorkerPipeStream(t, listener, "/api/projects/fixture/events"),
+		openWorkerPipeStream(t, listener, "/api/chief/events"),
 	}
 	drained := make(chan error, len(responses))
 	for _, response := range responses {

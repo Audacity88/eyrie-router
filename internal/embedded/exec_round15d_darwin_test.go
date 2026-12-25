@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// Round 15 fix cycle 3 (review finding): the process marker pair lives in
+// Round 15 fix cycle 3 (Astra on 39a2f04): the process marker pair lives in
 // Eyrie's TMPDIR. When that lies inside the workspace, the workspace grant
 // let the call see both markers, so contains() rejected the call's own
 // processes and a detached child that closed its output outlived the call.

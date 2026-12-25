@@ -354,7 +354,7 @@ func TestOpenRejectsInconsistentContents(t *testing.T) {
 			UPDATE outbox SET project_id = 'other' WHERE change_seq = 1`},
 		{"outbox section edited", "", `UPDATE outbox SET section = 'owners' WHERE change_seq = 1`},
 		{"extra outbox row", "", `INSERT INTO outbox (change_seq, project_id, section, project_version, actor, created_at)
-			VALUES (999, 'project', 'state', 999, 'operator', 0)`},
+			VALUES (999, 'project', 'state', 999, 'dan', 0)`},
 		{"negative outbox attempts", "", `PRAGMA ignore_check_constraints = ON; UPDATE outbox SET attempts = -1`},
 		{"nonnumeric outbox attempts", "", `UPDATE outbox SET attempts = 'invalid'`},
 		{"invalid outbox state", "", `PRAGMA ignore_check_constraints = ON; UPDATE outbox SET state = 'unknown'`},
@@ -391,12 +391,12 @@ func TestOpenManyWritesAndReverts(t *testing.T) {
 		}
 		for i := uint64(25); i < 35; i++ {
 			if _, _, err := s.Revert(ctx, RevertRequest{ProjectID: "project", Section: section,
-				ToVersion: i%2 + 1, BasedOn: i, Actor: "operator"}); err != nil {
+				ToVersion: i%2 + 1, BasedOn: i, Actor: "dan"}); err != nil {
 				t.Fatal(err)
 			}
 		}
 	}
-	if _, err := s.CreateProject(ctx, "empty", "No changes", "operator"); err != nil {
+	if _, err := s.CreateProject(ctx, "empty", "No changes", "dan"); err != nil {
 		t.Fatal(err)
 	}
 	_ = s.Close()
@@ -426,7 +426,7 @@ func TestSecretScanAllText(t *testing.T) {
 				case "create actor":
 					_, err = s.CreateProject(ctx, "new-project", "title", token)
 				case "create project":
-					_, err = s.CreateProject(ctx, token, "title", "operator")
+					_, err = s.CreateProject(ctx, token, "title", "dan")
 				case "put actor", "put project":
 					r := request("state", "third body", 2)
 					if field == "put actor" {
@@ -436,7 +436,7 @@ func TestSecretScanAllText(t *testing.T) {
 					}
 					_, _, err = s.PutSection(ctx, r)
 				case "revert actor", "revert project":
-					r := RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "operator"}
+					r := RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "dan"}
 					if field == "revert actor" {
 						r.Actor = token
 					} else {
@@ -449,9 +449,9 @@ func TestSecretScanAllText(t *testing.T) {
 					_, _, err = s.PutSection(ctx, r)
 				case "revert summary":
 					_, _, err = s.Revert(ctx, RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1,
-						BasedOn: 2, Actor: "operator", Summary: token})
+						BasedOn: 2, Actor: "dan", Summary: token})
 				case "title":
-					_, err = s.CreateProject(ctx, "new-project", token, "operator")
+					_, err = s.CreateProject(ctx, "new-project", token, "dan")
 				case "body":
 					_, _, err = s.PutSection(ctx, request("state", token, 2))
 				}
@@ -533,7 +533,7 @@ func TestReplaceWithoutRecursiveTriggers(t *testing.T) {
 				t.Run(verb+"/"+table+"/"+alias, func(t *testing.T) {
 					statement := fmt.Sprintf(`%s INTO section_history
 						(%s, project_id, section, version, body, actor, ts)
-						VALUES (1, 'project', 'owners', 1, 'attempted overwrite', 'operator', 0)`, verb, alias)
+						VALUES (1, 'project', 'owners', 1, 'attempted overwrite', 'dan', 0)`, verb, alias)
 					wantError := "has no column named " + alias
 					if table == "changes" {
 						statement = fmt.Sprintf(`%s INTO changes
@@ -636,7 +636,7 @@ func TestOpenCrashHelper(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.CreateProject(ctx, "project", "Crash test", "operator"); err != nil {
+	if _, err := s.CreateProject(ctx, "project", "Crash test", "dan"); err != nil {
 		t.Fatal(err)
 	}
 	mustPut(t, s, request("state", "uncheckpointed history", 0))

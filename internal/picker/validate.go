@@ -32,7 +32,7 @@ type validator struct {
 	offerings map[string]Offering
 	sel       selection
 	urls      map[string]string
-	usage     map[string]bool // usage:tfy:<model> refs offered to the ranker
+	usage     map[string]bool // usage:gateway:<model> refs offered to the ranker
 }
 
 // check parses the reply and lists every problem a retry could fix. A nil
@@ -86,7 +86,7 @@ func (v *validator) pickErrors(p rankPickRaw) []string {
 
 // hardErrors are the problems that remove a pick after the retry: an
 // offering that does not exist, no reason, no basis. Bad refs are not
-// among them; finalize relabels those claims as judgement (Operator,
+// among them; finalize relabels those claims as judgement (Dan,
 // 2026-10-07: keep the pick, say honestly that it is the picker's view).
 func (v *validator) hardErrors(p rankPickRaw) []string {
 	var errs []string

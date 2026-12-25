@@ -73,7 +73,7 @@ func TestLegacyDarwinDefaultConfigDir(t *testing.T) {
 						kill:      func(legacyZeroClawOwner) error { t.Fatal("ambiguous ownership reached signal"); return nil },
 						start:     func(bool) error { t.Fatal("ambiguous ownership reached launch"); return nil },
 					}
-					if err := controlDiscoveredZeroClaw(context.Background(), filepath.Join(home, ".zeroclaw/config.toml"), true, false, action, c); err == nil {
+					if err := controlDiscoveredZeroClaw(context.Background(), filepath.Join(home, ".config/zeroclaw/config.toml"), true, false, action, c); err == nil {
 						t.Fatalf("%s accepted ambiguous ownership", action)
 					}
 				}
@@ -179,7 +179,7 @@ func TestLegacyDarwinEnvironmentOwnership(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		owner := legacyZeroClawOwnership("/tmp/default-home/.zeroclaw/config.toml", true)
+		owner := legacyZeroClawOwnership("/tmp/default-home/.config/zeroclaw/config.toml", true)
 		found, err := controlLegacyZeroClawPIDs([]int{42}, owner, func(int) (legacyZeroClawProcessInfo, error) { return info, nil }, func(int) error {
 			t.Fatal("default instance signaled an environment-selected daemon")
 			return nil
@@ -211,8 +211,8 @@ func TestLegacyDarwinDuplicateEnvSelectorFirstWins(t *testing.T) {
 		path string
 		want bool
 	}{
-		{"/tmp/first-home/.zeroclaw/config.toml", true},
-		{"/tmp/last-home/.zeroclaw/config.toml", false},
+		{"/tmp/first-home/.config/zeroclaw/config.toml", true},
+		{"/tmp/last-home/.config/zeroclaw/config.toml", false},
 		{"/tmp/last-config/config.toml", false},
 	} {
 		t.Run(tc.path, func(t *testing.T) {

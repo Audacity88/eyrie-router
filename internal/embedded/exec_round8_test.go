@@ -16,7 +16,7 @@ func r8Fsmonitor(path, marker string) string {
 	return fmt.Sprintf(`printf '[core]\n\tfsmonitor = "touch %s; false #"\n' >> %s`, marker, path)
 }
 
-// review finding and #7: git reads a linked worktree's config.worktree
+// Astra b9da5d3 #1 and #7: git reads a linked worktree's config.worktree
 // from its own admin directory, and takes any git boolean
 // (worktreeConfig=2, 1k, yes) as true. Eyrie now reads every git directory's
 // config.worktree whatever extensions.worktreeConfig says, so no protection
@@ -53,7 +53,7 @@ func TestExecLinkedWorktreeConfigProtected(t *testing.T) {
 	}
 }
 
-// review finding and #6: every git directory, in the workspace or
+// Astra b9da5d3 #2 and #6: every git directory, in the workspace or
 // outside it, is walked whole and each symlink in it followed: config,
 // hooks/, objects/, refs/, info/, nested entries, and alternates.
 func TestExecGitDirSymlinksProtected(t *testing.T) {
@@ -141,7 +141,7 @@ func TestExecGitDirSymlinksProtected(t *testing.T) {
 	})
 }
 
-// review finding: a path is resolved the way the kernel resolves it, with
+// Astra b9da5d3 #3: a path is resolved the way the kernel resolves it, with
 // ".." applied to the directory reached, never to the spelling; and a
 // workspace directory a resolution passes through is pinned so the command
 // cannot replace it with a symlink.
@@ -180,7 +180,7 @@ func TestExecRawPathResolution(t *testing.T) {
 	})
 }
 
-// review finding: git expands ~user to that account's home; Eyrie
+// Astra b9da5d3 #4: git expands ~user to that account's home; Eyrie
 // expands it too, and refuses exec when it cannot.
 func TestExecTildeUserPaths(t *testing.T) {
 	requireExecSandbox(t)
@@ -212,7 +212,7 @@ func TestExecTildeUserPaths(t *testing.T) {
 	})
 }
 
-// review finding: on a case-insensitive volume a differently cased
+// Astra b9da5d3 #5: on a case-insensitive volume a differently cased
 // spelling of the workspace is the workspace. Containment is decided by
 // file identity, not by string prefix.
 func TestExecCaseVariantPathProtected(t *testing.T) {
@@ -232,7 +232,7 @@ func TestExecCaseVariantPathProtected(t *testing.T) {
 	r7ExpectRun(t, ws, ws, r7WriteHook("hooks/pre-commit", marker), marker, false, false, true)
 }
 
-// review finding: commondirs are followed for every git directory, however
+// Astra b9da5d3 #8: commondirs are followed for every git directory, however
 // many there are; the old loop stopped silently after 64.
 func TestExecCommondirBeyondOldCap(t *testing.T) {
 	requireExecSandbox(t)

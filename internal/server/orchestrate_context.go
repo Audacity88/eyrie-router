@@ -147,17 +147,17 @@ func unseenContextLines(msgs []project.ChatMessage, agentName, excludeID string,
 }
 
 // externalRole marks a project chat message posted through the API on behalf
-// of someone other than Operator and other than a project participant.
+// of someone other than Dan and other than a project participant.
 const externalRole = "external"
 
 var externalSenderRe = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,39}$`)
 
 // validateExternalSender rejects sender names that would be confused with
-// Operator, Eyrie itself, or a project participant.
+// Dan, Eyrie itself, or a project participant.
 //
 // WHY not allow a participant's name: the participant's Eyrie session is a
-// different conversation from the outside session posting (Operator's Codex
-// Coordinator thread is not Eyrie's "coordinator" thread). unseenContextLines treats a
+// different conversation from the outside session posting (Dan's Codex
+// Magnus thread is not Eyrie's "magnus" thread). unseenContextLines treats a
 // message from a participant's name as that participant's own reply, so a
 // collision would make Eyrie skip sending it the messages before the post.
 func validateExternalSender(sender string, proj *project.Project, disc discovery.Result, instStore *instance.Store) error {

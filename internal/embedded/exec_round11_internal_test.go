@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// review finding, by class: pointer files are read exactly as git reads
+// Astra 520d38d #1, by class: pointer files are read exactly as git reads
 // them (setup.c read_gitfile_gently, get_common_dir_noenv,
 // worktree.c strbuf_rtrim), and anything git could read differently from
 // Eyrie refuses.
@@ -31,7 +31,7 @@ func TestParseGitPointerExactly(t *testing.T) {
 		}
 	}
 	refuse := []string{
-		"gitdir: /a/b \n", // reviewer: git keeps the trailing space
+		"gitdir: /a/b \n", // Astra: git keeps the trailing space
 		"gitdir: /a/b\t\n",
 		"gitdir:  /a/b\n", // leading space in the path
 		"gitdir: /a/b\n \n",
@@ -77,7 +77,7 @@ func TestParseGitPointerExactly(t *testing.T) {
 	}
 }
 
-// review finding: every git-format file Eyrie parses refuses bytes git
+// Astra 520d38d #1: every git-format file Eyrie parses refuses bytes git
 // could read differently: alternates lines and config.
 func TestGitFormatFilesRefuseUnusualBytes(t *testing.T) {
 	for _, in := range []string{"[core]\n\tx = 1\x00\n", "[co\x00re]\n"} {
@@ -99,13 +99,13 @@ func TestGitFormatFilesRefuseUnusualBytes(t *testing.T) {
 }
 
 // Round 12: one rule instead of argument grammars. A program alone or
-// with pure flags is accepted; everything else refuses (review finding,
+// with pure flags is accepted; everything else refuses (Astra 9168858 #2,
 // #3 and the class "interpreter and wrapper argument grammars").
 func TestAnalyzeCommand(t *testing.T) {
 	type want struct{ progs, names []string }
 	home, _ := os.UserHomeDir()
 	ok := map[string]want{
-		// Operator's real config on the mini.
+		// Dan's real config on the mini.
 		"code --wait":                              {names: []string{"code"}},
 		"git-lfs filter-process":                   {names: []string{"git-lfs"}},
 		"git-lfs clean -- %f":                      {names: []string{"git-lfs"}},
@@ -136,7 +136,7 @@ func TestAnalyzeCommand(t *testing.T) {
 		"https://x/y", `a "$X"y`, `a "b\c"`, `a "b$c"`, "a 'b", `a "b`, "a ''",
 		// Relative programs.
 		"tools/fsm.sh", "./x", "../x --y",
-		// Any non-flag argument, value or path (review finding, #3).
+		// Any non-flag argument, value or path (Astra 9168858 #2, #3).
 		"sh tools/hook=1.sh", "python3 -X utf8 tools/new.py", "ssh -i /k/id", "ssh -o IdentitiesOnly=yes",
 		"ssh -o ProxyCommand=/ws/p", "tool --path=a:/ws/q", "difft --config cfg/d.toml", "vimdiff $LOCAL $REMOTE",
 		`meld "$LOCAL" "$REMOTE"`, "tool file:///ws/r", "a 'b c'", `"/My Proj/x.sh" --flag`, "git --no-pager log",
@@ -160,7 +160,7 @@ func cfgEntry(section, subsection, key, value string) gitConfigEntry {
 	return gitConfigEntry{section: section, subsection: subsection, key: key, value: value, hasValue: true, inSection: true}
 }
 
-// review finding, by class: every key git documents as a program or a
+// Astra 520d38d #3, by class: every key git documents as a program or a
 // path (Documentation/config/*.adoc, v2.49.0) is analyzed. Round 12: a
 // relative value refuses; an absolute one is a program or file the
 // caller refuses inside the workspace; an unknown key's absolute paths
@@ -265,7 +265,7 @@ func TestConfigEntryRefsSpecialForms(t *testing.T) {
 		{e: cfgEntry("submodule", "m", "update", "rebase")},
 		{e: cfgEntry("user", "", "signingkey", "keys/id"), bad: true},
 		{e: cfgEntry("user", "", "signingkey", "id_ed25519"), bad: true},
-		{e: cfgEntry("user", "", "signingkey", "user@example.com"), bad: true},
+		{e: cfgEntry("user", "", "signingkey", "dan@example.com"), bad: true},
 		{e: cfgEntry("user", "", "signingkey", "0xDEADBEEF12345678")},
 		{e: cfgEntry("user", "", "signingkey", "key::ssh-ed25519 AAAA")},
 		{e: cfgEntry("user", "", "signingkey", "ssh-ed25519 AAAA")},

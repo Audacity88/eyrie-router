@@ -165,13 +165,3 @@ func capitalize(s string) string {
 	}
 	return strings.ToUpper(s[:1]) + s[1:]
 }
-
-// loopbackBind reports whether host names this machine's loopback interface.
-func loopbackBind(host string) bool {
-	h := strings.TrimSuffix(strings.TrimPrefix(strings.TrimSpace(host), "["), "]")
-	if strings.EqualFold(h, "localhost") {
-		return true
-	}
-	ip := net.ParseIP(h)
-	return ip != nil && ip.IsLoopback()
-}

@@ -4909,7 +4909,7 @@
       "limits": {
         "context_tokens": 1048576,
         "max_output_tokens": null,
-        "notes": "Z.ai price; the maintainer reaches it through TrueFoundry/Fireworks (fireworks-primary/glm-5p3), whose price may differ. OpenRouter lists $0.07/$7, which disagrees with Z.ai. Context from OpenRouter."
+        "notes": "Z.ai price; Dan reaches it through enterprise gateway/Fireworks (fireworks-primary/glm-5p3), whose price may differ. OpenRouter lists $0.07/$7, which disagrees with Z.ai. Context from OpenRouter."
       },
       "capabilities": [
         "tools",
@@ -4969,7 +4969,7 @@
       "limits": {
         "context_tokens": 1048576,
         "max_output_tokens": null,
-        "notes": "the maintainer's ox route (openrouter z-ai/glm-5.3-flash). OpenRouter price agrees. Context from OpenRouter."
+        "notes": "Dan's ox route (openrouter z-ai/glm-5.3-flash). OpenRouter price agrees. Context from OpenRouter."
       },
       "capabilities": [
         "tools",
@@ -5036,7 +5036,7 @@
       "limits": {
         "context_tokens": null,
         "max_output_tokens": null,
-        "notes": "Served by Ollama on the remote machine via model-route (forwarded to laptop :11434). Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+        "notes": "Served by Ollama on the Mac mini via local-runtime (forwarded to laptop :11434). Local fit (memory, speed) is lane 2's job; context here is null on purpose."
       },
       "capabilities": [],
       "privacy": "local",
@@ -5045,16 +5045,6 @@
           "url": "https://ollama.com/library/qwen3.5",
           "retrieved": "2026-10-07",
           "claim": "model identity"
-        },
-        {
-          "url": "file://~/.local/bin/model-route",
-          "retrieved": "2026-10-07",
-          "claim": "runtime and host"
-        },
-        {
-          "url": "file://~/.zeroclaw/config.toml",
-          "retrieved": "2026-10-07",
-          "claim": "model id qwen3.5:9b"
         }
       ],
       "updated": "2026-10-07",
@@ -5113,16 +5103,6 @@
           "url": "https://ollama.com/library/llama3.2",
           "retrieved": "2026-10-07",
           "claim": "model identity, default tag"
-        },
-        {
-          "url": "file://~/.local/bin/model-route",
-          "retrieved": "2026-10-07",
-          "claim": "runtime and host"
-        },
-        {
-          "url": "file://~/.zeroclaw/config.toml",
-          "retrieved": "2026-10-07",
-          "claim": "model id llama3.2:latest"
         }
       ],
       "updated": "2026-10-07",
@@ -5172,7 +5152,7 @@
       "limits": {
         "context_tokens": null,
         "max_output_tokens": null,
-        "notes": "model-route 'woof' route; exposed on :8081 as model id default_model. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+        "notes": "local-runtime 'woof' route; exposed on :8081 as model id default_model. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
       },
       "capabilities": [],
       "privacy": "local",
@@ -5181,11 +5161,6 @@
           "url": "https://huggingface.co/ConwayResearch/Underdog-Woof-4B-1.1",
           "retrieved": "2026-10-07",
           "claim": "model identity, maker"
-        },
-        {
-          "url": "file://~/.local/bin/model-route",
-          "retrieved": "2026-10-07",
-          "claim": "runtime, host, alias default_model"
         }
       ],
       "updated": "2026-10-07",
@@ -5238,7 +5213,7 @@
       "limits": {
         "context_tokens": null,
         "max_output_tokens": null,
-        "notes": "model-route 'bonsai' route (PTQ1_0 GGUF, served as bonsai-mini). Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+        "notes": "local-runtime 'bonsai' route (PTQ1_0 GGUF, served as bonsai-mini). Local fit (memory, speed) is lane 2's job; context here is null on purpose."
       },
       "capabilities": [],
       "privacy": "local",
@@ -5247,16 +5222,6 @@
           "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
           "retrieved": "2026-10-07",
           "claim": "model identity, maker"
-        },
-        {
-          "url": "file://~/.local/bin/model-route",
-          "retrieved": "2026-10-07",
-          "claim": "runtime, host, GGUF file"
-        },
-        {
-          "url": "file://~/.zeroclaw/config.toml",
-          "retrieved": "2026-10-07",
-          "claim": "model id bonsai2-27b"
         }
       ],
       "updated": "2026-10-07",
@@ -5305,7 +5270,7 @@
       "limits": {
         "context_tokens": null,
         "max_output_tokens": null,
-        "notes": "In the maintainer's config on 127.0.0.1:8083; which server and host is not recorded. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+        "notes": "In Dan's config on 127.0.0.1:8083; which server and host is not recorded. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
       },
       "capabilities": [],
       "privacy": "local",
@@ -5314,11 +5279,6 @@
           "url": "https://huggingface.co/poolside/Laguna-XS-2.1",
           "retrieved": "2026-10-07",
           "claim": "model identity, maker"
-        },
-        {
-          "url": "file://~/.zeroclaw/config.toml",
-          "retrieved": "2026-10-07",
-          "claim": "model id laguna-xs-2.1"
         }
       ],
       "updated": "2026-10-07",
@@ -5367,7 +5327,7 @@
       "limits": {
         "context_tokens": null,
         "max_output_tokens": null,
-        "notes": "In the maintainer's config on 127.0.0.1:8083; which server and host is not recorded. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
+        "notes": "In Dan's config on 127.0.0.1:8083; which server and host is not recorded. Local fit (memory, speed) is lane 2's job; context here is null on purpose."
       },
       "capabilities": [],
       "privacy": "local",
@@ -5376,11 +5336,6 @@
           "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
           "retrieved": "2026-10-07",
           "claim": "model identity"
-        },
-        {
-          "url": "file://~/.zeroclaw/config.toml",
-          "retrieved": "2026-10-07",
-          "claim": "model id qwen3.8-27b"
         }
       ],
       "updated": "2026-10-07",
@@ -5635,7 +5590,7 @@
         "from": "2026-06-09"
       },
       {
-        "_known_fact": "docs/picker/README.md: a teammate's 'Fable' in his post-mortems is claude-fable-5"
+        "_known_fact": "docs/picker/README.md: Patrick's 'Fable' in his post-mortems is claude-fable-5"
       }
     ],
     "sonnet": [
@@ -5715,7 +5670,7 @@
     ]
   },
   "unmapped_config_models": {
-    "_note": "Model strings in the maintainer's config that this catalog does not map, with the reason.",
+    "_note": "Model strings in Dan's config that this catalog does not map, with the reason.",
     "deepseek-reasoner": "DeepSeek API alias; which DeepSeek model it serves today was not checked.",
     "ai21/jamba-large-1.7": "Configured as openrouter.default but no longer in OpenRouter's model list.",
     "devstral-small-2": "Local route on :8083; model card not checked (Mistral Devstral Small 2 is my guess, unverified).",

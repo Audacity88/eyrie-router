@@ -84,7 +84,7 @@ export default function CaptainActionPanel({ project, target, paused }: {
   return <details className="border-b border-border px-4 py-2">
     <summary className="cursor-pointer text-xs">Captain message approval</summary>
     <div className="mt-3 max-h-80 space-y-3 overflow-y-auto">
-      <p className="text-xs text-text-muted">Live use is disabled until Operator selects the captain and authorizes the action.</p>
+      <p className="text-xs text-text-muted">Live use is disabled until Dan selects the captain and authorizes the action.</p>
       {error && <p role="alert" className="text-xs text-red">{error}</p>}
       <button type="button" disabled={busy || paused} onClick={() => { void refresh(); }} className="text-xs">Refresh action status</button>
       {snapshot?.enabled && <div className="space-y-2 text-xs">

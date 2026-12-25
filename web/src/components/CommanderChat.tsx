@@ -39,6 +39,7 @@ import type {
 import { useAutoScroll } from "../lib/useAutoScroll";
 import { KEYS_CHANGED_EVENT, COMMANDER_PREFILL_EVENT } from "../lib/events";
 import { useData } from "../lib/DataContext";
+import ChiefChat from "./ChiefChat";
 import { SafeMarkdown } from "../lib/safeMarkdown";
 import { commanderUnavailable, normalizeCommanderHistory } from "../lib/commanderAvailability";
 
@@ -174,7 +175,7 @@ interface ContextUsage {
 const STORAGE_KEY = "eyrie-commander-chat-expanded";
 const TARGET_KEY = "eyrie-chat-target";
 
-type ChatTarget = "commander";
+type ChatTarget = "commander" | "chief";
 
 interface Props {
   /** Current onboarding phase — drives context-aware greeting + chips. */
@@ -193,7 +194,7 @@ export default function CommanderChat({ phase }: Props) {
   });
   const [target, setTarget] = useState<ChatTarget>(() => {
     try {
-      return "commander";
+      return localStorage.getItem(TARGET_KEY) === "chief" ? "chief" : "commander";
     } catch {
       return "commander";
     }
@@ -462,7 +463,8 @@ export default function CommanderChat({ phase }: Props) {
 
   /** Pre-fill the chat input (used by "ask commander" CTAs). */
   const prefill = useCallback((text: string) => {
-    // "Ask commander" actions target the commander.
+    // "Ask commander" actions target the commander: switch back to it if
+    // the Chief tab is showing, or the prefilled input would be unmounted.
     setTarget("commander");
     setInput(text);
     if (!expanded) setExpanded(true);
@@ -521,8 +523,21 @@ export default function CommanderChat({ phase }: Props) {
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-border px-3 py-2">
         <MessageSquare className="h-3.5 w-3.5 text-purple" />
-        <div className="flex flex-1 items-center gap-1">
-          <span className="px-1.5 py-0.5 text-xs font-semibold text-text">commander</span>
+        <div className="flex flex-1 items-center gap-1" role="tablist" aria-label="chat target">
+          {(["commander", "chief"] as const).map((t) => (
+            <button
+              key={t}
+              role="tab"
+              aria-selected={target === t}
+              onClick={() => setTarget(t)}
+              className={`rounded px-1.5 py-0.5 text-xs font-semibold transition-colors ${
+                target === t ? "bg-surface-hover text-text" : "text-text-muted hover:text-text"
+              }`}
+              title={t === "chief" ? "talk to the chief (same as Workbench)" : "talk to the Eyrie commander"}
+            >
+              {t === "chief" ? "Chief" : "commander"}
+            </button>
+          ))}
         </div>
 
         {target === "commander" && (<>
@@ -586,7 +601,7 @@ export default function CommanderChat({ phase }: Props) {
         </button>
       </div>
 
-      {(<>
+      {target === "chief" ? <ChiefChat /> : (<>
       {/* Memory drawer */}
       {memoryOpen && memories.length > 0 && (
         <div className="border-b border-border bg-bg px-3 py-2 max-h-48 overflow-y-auto">
@@ -826,7 +841,7 @@ function ConfirmCard({
         {Array.isArray(entry.args.to) && ` · to: ${(entry.args.to as unknown[]).join(", ")}`}
         {entry.args.wait === true && ` · wait ${typeof entry.args.wait_s === "number" ? entry.args.wait_s : 30}s`}
       </div>
-      {/* Show the whole message, not the 80-char summary: what Operator approves is what gets sent. */}
+      {/* Show the whole message, not the 80-char summary: what Dan approves is what gets sent. */}
       {typeof entry.args.message === "string" && entry.args.message.length > 80 && (
         <pre className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap rounded border border-border bg-bg px-2 py-1 text-[10px] text-text-secondary">
           {entry.args.message}

@@ -46,8 +46,8 @@ func TestListOpen(t *testing.T) {
 }
 
 func TestStringList(t *testing.T) {
-	got := stringList([]any{"zeroclaw", " coordinator ", "", 3, nil})
-	if !reflect.DeepEqual(got, []string{"zeroclaw", "coordinator"}) {
+	got := stringList([]any{"zeroclaw", " magnus ", "", 3, nil})
+	if !reflect.DeepEqual(got, []string{"zeroclaw", "magnus"}) {
 		t.Fatalf("stringList = %v", got)
 	}
 	if stringList(nil) != nil || stringList("x") != nil {

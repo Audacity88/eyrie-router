@@ -58,7 +58,7 @@ func TestMergeLocalInstalledAndCandidates(t *testing.T) {
 	if got := strings.Join(ids, ","); got != "o@web=opus,local.qwen3.5:9b@ollama=qwen3.5-9b,local.junk@mlx.mini=junk" {
 		t.Errorf("after merge: %s", got)
 	}
-	if !strings.Contains(localNote(c.Offerings[1]), "remote machine") {
+	if !strings.Contains(localNote(c.Offerings[1]), "local worker") {
 		t.Errorf("local note does not say where it runs: %s", localNote(c.Offerings[1]))
 	}
 	if s := Status(c.Offerings[2], Request{}); s != "needs_setup" {
@@ -192,7 +192,7 @@ func TestPrivacyRankingOnlyLocalAndConflictModels(t *testing.T) {
 	}
 	m := sp("grok-4.7")
 	sel := selection{byID: map[string]Observation{"n1": {ID: "n1", Model: m}}}
-	got := conflictModels([]string{"n1", "agg:private:gpt-6-astra:coding.spec", "usage:tfy:claude-opus-5-5", "n1", "nope"}, sel)
+	got := conflictModels([]string{"n1", "agg:private:gpt-6-astra:coding.spec", "usage:gateway:claude-opus-5-5", "n1", "nope"}, sel)
 	if strings.Join(got, ",") != "grok-4.7,gpt-6-astra,claude-opus-5-5" {
 		t.Errorf("conflict models %v", got)
 	}

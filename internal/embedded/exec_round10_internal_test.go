@@ -11,7 +11,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// review finding, by class: every file the protection logic reads, and
+// Astra 8922131 #1, by class: every file the protection logic reads, and
 // every symlink it follows on the way, goes through readGitFile or
 // pathResolver.resolve, and either refuses a second hard link.
 func TestExecGitFileReaderRefusesHardLinks(t *testing.T) {

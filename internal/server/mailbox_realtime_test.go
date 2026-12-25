@@ -17,9 +17,11 @@ import (
 	"time"
 
 	"github.com/Audacity88/eyrie-router/internal/adapter"
+	"github.com/Audacity88/eyrie-router/internal/bridge"
 	"github.com/Audacity88/eyrie-router/internal/config"
 	"github.com/Audacity88/eyrie-router/internal/instance"
 	"github.com/Audacity88/eyrie-router/internal/mailbox"
+	"github.com/google/uuid"
 	"nhooyr.io/websocket"
 	"nhooyr.io/websocket/wsjson"
 )
@@ -312,7 +314,7 @@ func TestRealtimeRegistrationRacesShutdown(t *testing.T) {
 	}
 }
 
-func TestRealtimeDashboardOwnsMailboxWithoutIngress(t *testing.T) {
+func TestRealtimeDashboardOwnsMailboxWithoutBridge(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
 	t.Setenv("OPENROUTER_API_KEY", "")
 	t.Setenv("ANTHROPIC_API_KEY", "")
@@ -332,8 +334,8 @@ func TestRealtimeDashboardOwnsMailboxWithoutIngress(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !s.mailboxStore.AuthenticateAgent(context.Background(), a, key) {
-		t.Fatal("mailbox must work standalone")
+	if s.chief != nil || !s.mailboxStore.AuthenticateAgent(context.Background(), a, key) {
+		t.Fatal("mailbox depends on optional bridge configuration")
 	}
 	body, _ := json.Marshal(mailbox.SendRequest{ID: "standalone-send", To: a, Text: "offline"})
 	req := httptest.NewRequest("POST", "/api/mailbox/agents/"+a+"/messages", bytes.NewReader(body))
@@ -361,26 +363,26 @@ func TestRealtimeIdentityNeverDispatchesRuntime(t *testing.T) {
 	}
 }
 
-type realtimeIngressAgent struct {
+type realtimeBridgeAgent struct {
 	started chan struct{}
 	events  chan adapter.ChatEvent
 }
 
-func (a *realtimeIngressAgent) Health(context.Context) (*adapter.HealthStatus, error) {
+func (a *realtimeBridgeAgent) Health(context.Context) (*adapter.HealthStatus, error) {
 	return &adapter.HealthStatus{Alive: true}, nil
 }
-func (a *realtimeIngressAgent) Status(context.Context) (*adapter.AgentStatus, error) {
+func (a *realtimeBridgeAgent) Status(context.Context) (*adapter.AgentStatus, error) {
 	return &adapter.AgentStatus{BusyState: "idle"}, nil
 }
-func (a *realtimeIngressAgent) StreamMailboxAttempt(context.Context, string, string, string) (<-chan adapter.ChatEvent, error) {
+func (a *realtimeBridgeAgent) StreamMailboxAttempt(context.Context, string, string, string) (<-chan adapter.ChatEvent, error) {
 	a.started <- struct{}{}
 	return a.events, nil
 }
-func (a *realtimeIngressAgent) MailboxAttemptStatus(context.Context, string) (string, error) {
+func (a *realtimeBridgeAgent) MailboxAttemptStatus(context.Context, string) (string, error) {
 	return "handled", nil
 }
 
-func TestRealtimeSharedStoreWithActiveIngressPreservesDelivery(t *testing.T) {
+func TestRealtimeSharedStoreWithActiveBridgePreservesDelivery(t *testing.T) {
 	s, client := realtimeFixture(t)
 	ctx := context.Background()
 	a, aKey, err := s.mailboxStore.ConnectAgent(ctx, "a")
@@ -398,7 +400,7 @@ func TestRealtimeSharedStoreWithActiveIngressPreservesDelivery(t *testing.T) {
 	conn := connectRealtime(t, client, b, bKey)
 	sendRealtime(t, client, a, aKey, "pending-ack", b, "unread until ack", http.StatusAccepted)
 	pending := readRealtime(t, conn)
-	// A crashed dashboard leaves an expired generic lease. Ingress reconciliation
+	// A crashed dashboard leaves an expired generic lease. Bridge reconciliation
 	// must preserve it for the WebSocket transport to reclaim after restart.
 	if _, _, err := s.mailboxStore.Enqueue(ctx, "expired-realtime", crashed, a, "offline after crash"); err != nil {
 		t.Fatal(err)
@@ -406,10 +408,10 @@ func TestRealtimeSharedStoreWithActiveIngressPreservesDelivery(t *testing.T) {
 	if _, err := s.mailboxStore.Claim(ctx, crashed, "old-dashboard", time.Nanosecond); err != nil {
 		t.Fatal(err)
 	}
-	runtime := &realtimeIngressAgent{started: make(chan struct{}, 1), events: make(chan adapter.ChatEvent, 1)}
-	ingress := mailbox.NewMailboxIngress(s.mailboxStore, func(_ context.Context, name string) (mailbox.Agent, error) {
+	runtime := &realtimeBridgeAgent{started: make(chan struct{}, 1), events: make(chan adapter.ChatEvent, 1)}
+	ingress := bridge.NewMailboxIngress(s.mailboxStore, func(_ context.Context, name string) (bridge.MailboxAgent, error) {
 		if mailbox.IsRealtimeAgent(name) {
-			t.Error("ingress scanned a realtime identity")
+			t.Error("bridge scanned a realtime identity")
 		}
 		if name != "runtime" {
 			return nil, errors.New("unavailable fixture target")
@@ -417,14 +419,21 @@ func TestRealtimeSharedStoreWithActiveIngressPreservesDelivery(t *testing.T) {
 		return runtime, nil
 	})
 	t.Cleanup(ingress.Close)
-	if err := ingress.Submit(ctx, "runtime-request", "runtime", "relay", "", "runtime fixture"); err != nil {
-		t.Fatal("mailbox did not accept its own runtime message")
+	bridgeKey := uuid.NewString()
+	transport := bridge.NewServer(bridge.Config{BridgeTokenSHA256: bridge.HashToken(bridgeKey)}, nil, nil, nil)
+	transport.AttachMailbox(ingress)
+	request := httptest.NewRequest("POST", "/bridge/v1/mailbox", strings.NewReader(`{"message_id":"runtime-request","agent":"runtime","sender":"relay","text":"runtime fixture"}`))
+	request.Header.Set("Authorization", "Bearer "+bridgeKey)
+	response := httptest.NewRecorder()
+	transport.Handler().ServeHTTP(response, request)
+	if response.Code != http.StatusAccepted {
+		t.Fatal("bridge did not accept its own runtime message")
 	}
 	ingress.Start()
 	select {
 	case <-runtime.started:
 	case <-time.After(time.Second):
-		t.Fatal("active ingress worker did not dispatch its runtime message")
+		t.Fatal("active bridge worker did not dispatch its runtime message")
 	}
 	// Exercise the public reconciliation entry point while both transports are
 	// active, as well as the worker scan above. It must leave ack/defer usable.
@@ -434,7 +443,7 @@ func TestRealtimeSharedStoreWithActiveIngressPreservesDelivery(t *testing.T) {
 		}
 	}
 	if msg, _ := s.mailboxStore.Get(ctx, pending.ID); msg.State != mailbox.Leased {
-		t.Fatal("ingress changed an outstanding WebSocket lease")
+		t.Fatal("bridge changed an outstanding WebSocket lease")
 	}
 	runtime.events <- adapter.ChatEvent{Type: "done"}
 	deadline := time.Now().Add(time.Second)
@@ -455,7 +464,7 @@ func TestRealtimeSharedStoreWithActiveIngressPreservesDelivery(t *testing.T) {
 	recovered := connectRealtime(t, client, crashed, crashedKey)
 	frame := readRealtime(t, recovered)
 	if frame.ID != "expired-realtime" {
-		t.Fatal("ingress stranded the crashed dashboard's message")
+		t.Fatal("bridge stranded the crashed dashboard's message")
 	}
 	ackRealtime(t, recovered, frame)
 	sendRealtime(t, client, a, aKey, "disconnect-pending", b, "keep unread", http.StatusAccepted)
@@ -466,7 +475,7 @@ func TestRealtimeSharedStoreWithActiveIngressPreservesDelivery(t *testing.T) {
 	_ = conn.CloseNow()
 	waitRealtimeSlot(t, s, b)
 	if msg, _ := s.mailboxStore.Get(ctx, frame.ID); msg.State != mailbox.Queued {
-		t.Fatal("ingress stranded disconnect cleanup")
+		t.Fatal("bridge stranded disconnect cleanup")
 	}
 	conn = connectRealtime(t, client, b, bKey)
 	frame = readRealtime(t, conn)

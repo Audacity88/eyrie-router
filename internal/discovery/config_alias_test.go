@@ -35,14 +35,14 @@ func TestScanZeroClawConfigIdentityNameWins(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(dir, "workspace"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "workspace", "IDENTITY.md"), []byte("- **Name:** Nova\n"), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "workspace", "IDENTITY.md"), []byte("- **Name:** Danya\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	got, err := scanZeroClawConfig(path)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.DisplayName != "Nova" {
-		t.Fatalf("display %q, want Nova", got.DisplayName)
+	if got.DisplayName != "Danya" {
+		t.Fatalf("display %q, want Danya", got.DisplayName)
 	}
 }

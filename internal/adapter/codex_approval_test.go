@@ -268,9 +268,9 @@ func TestCodexApprovalRequestMapping(t *testing.T) {
 		"i9": {"id": "i9", "type": "commandExecution", "command": "go test ./...", "cwd": "/w"},
 	}
 	t.Run("command with reason and limited options", func(t *testing.T) {
-		r := codexApprovalRequest("coordinator", codexMethodCommandApproval, json.RawMessage(
+		r := codexApprovalRequest("magnus", codexMethodCommandApproval, json.RawMessage(
 			`{"itemId":"i1","threadId":"t","turnId":"u","startedAtMs":1,"command":"ssh -o BatchMode=yes mini true","cwd":"/w","reason":"needs network","availableDecisions":["accept","decline",{"acceptWithExecpolicyAmendment":{"execpolicy_amendment":["ssh"]}}]}`), items)
-		if r.Kind != ApprovalKindCommand || r.ID != "i1" || r.Agent != "coordinator" || r.Command != "ssh -o BatchMode=yes mini true" || r.CWD != "/w" || r.Reason != "needs network" {
+		if r.Kind != ApprovalKindCommand || r.ID != "i1" || r.Agent != "magnus" || r.Command != "ssh -o BatchMode=yes mini true" || r.CWD != "/w" || r.Reason != "needs network" {
 			t.Fatalf("request = %+v", r)
 		}
 		if strings.Join(r.Options, ",") != "approve,deny" || r.SessionScope != "" {
@@ -278,38 +278,38 @@ func TestCodexApprovalRequestMapping(t *testing.T) {
 		}
 	})
 	t.Run("command without text falls back to the item", func(t *testing.T) {
-		r := codexApprovalRequest("coordinator", codexMethodCommandApproval, json.RawMessage(`{"itemId":"i9","approvalId":"cb-1","threadId":"t","turnId":"u","startedAtMs":1}`), items)
+		r := codexApprovalRequest("magnus", codexMethodCommandApproval, json.RawMessage(`{"itemId":"i9","approvalId":"cb-1","threadId":"t","turnId":"u","startedAtMs":1}`), items)
 		if r.ID != "cb-1" || r.Command != "go test ./..." || r.CWD != "/w" || len(r.Options) != 3 {
 			t.Fatalf("request = %+v", r)
 		}
 	})
 	t.Run("network approval", func(t *testing.T) {
-		r := codexApprovalRequest("coordinator", codexMethodCommandApproval, json.RawMessage(`{"itemId":"i1","threadId":"t","turnId":"u","startedAtMs":1,"command":"curl x","networkApprovalContext":{"host":"example.com","protocol":"https"}}`), items)
+		r := codexApprovalRequest("magnus", codexMethodCommandApproval, json.RawMessage(`{"itemId":"i1","threadId":"t","turnId":"u","startedAtMs":1,"command":"curl x","networkApprovalContext":{"host":"example.com","protocol":"https"}}`), items)
 		if !strings.HasPrefix(r.Summary, "network access to example.com (https)") {
 			t.Fatalf("summary = %q", r.Summary)
 		}
 	})
 	t.Run("file change takes paths and diff from item/started", func(t *testing.T) {
-		r := codexApprovalRequest("coordinator", codexMethodFileChangeApproval, json.RawMessage(`{"itemId":"i2","threadId":"t","turnId":"u","startedAtMs":1,"reason":"write"}`), items)
+		r := codexApprovalRequest("magnus", codexMethodFileChangeApproval, json.RawMessage(`{"itemId":"i2","threadId":"t","turnId":"u","startedAtMs":1,"reason":"write"}`), items)
 		if r.Kind != ApprovalKindFileChange || strings.Join(r.Files, ",") != "/w/a.go,/w/b.go" ||
 			!strings.Contains(r.Diff, "--- /w/a.go (update)") || !strings.Contains(r.Diff, "+new") || r.Summary != "change 2 files: /w/a.go, /w/b.go; update /w/a.go; add /w/b.go" {
 			t.Fatalf("request = %+v", r)
 		}
 	})
 	t.Run("permissions", func(t *testing.T) {
-		r := codexApprovalRequest("coordinator", codexMethodPermissionsApproval, json.RawMessage(`{"itemId":"i3","threadId":"t","turnId":"u","startedAtMs":1,"cwd":"/w","permissions":{"network":{"enabled":true},"fileSystem":{"write":["/x"]}}}`), items)
+		r := codexApprovalRequest("magnus", codexMethodPermissionsApproval, json.RawMessage(`{"itemId":"i3","threadId":"t","turnId":"u","startedAtMs":1,"cwd":"/w","permissions":{"network":{"enabled":true},"fileSystem":{"write":["/x"]}}}`), items)
 		if r.Kind != ApprovalKindPermissions || r.Summary != "grant network access; write: /x" {
 			t.Fatalf("request = %+v", r)
 		}
 	})
 	t.Run("legacy exec argv is quoted", func(t *testing.T) {
-		r := codexApprovalRequest("coordinator", codexMethodExecApproval, json.RawMessage(`{"callId":"c1","conversationId":"t","command":["sh","-c","echo hi"],"cwd":"/w","parsedCmd":[]}`), items)
+		r := codexApprovalRequest("magnus", codexMethodExecApproval, json.RawMessage(`{"callId":"c1","conversationId":"t","command":["sh","-c","echo hi"],"cwd":"/w","parsedCmd":[]}`), items)
 		if r.ID != "c1" || r.Command != "sh -c 'echo hi'" {
 			t.Fatalf("request = %+v", r)
 		}
 	})
 	t.Run("legacy patch", func(t *testing.T) {
-		r := codexApprovalRequest("coordinator", codexMethodPatchApproval, json.RawMessage(`{"callId":"c2","conversationId":"t","fileChanges":{"/w/z.go":{"type":"delete","content":"x"},"/w/a.go":{"type":"add","content":"package a"}}}`), items)
+		r := codexApprovalRequest("magnus", codexMethodPatchApproval, json.RawMessage(`{"callId":"c2","conversationId":"t","fileChanges":{"/w/z.go":{"type":"delete","content":"x"},"/w/a.go":{"type":"add","content":"package a"}}}`), items)
 		if strings.Join(r.Files, ",") != "/w/a.go,/w/z.go" || !strings.Contains(r.Diff, "(new file)") || !strings.Contains(r.Diff, "(delete)") {
 			t.Fatalf("request = %+v", r)
 		}
@@ -321,7 +321,7 @@ func TestCodexApprovalRequestMapping(t *testing.T) {
 			many[fmt.Sprintf("/w/f%03d", i)] = map[string]any{"type": "add", "content": big}
 		}
 		raw, _ := json.Marshal(map[string]any{"callId": "c3", "conversationId": "t", "fileChanges": many})
-		r := codexApprovalRequest("coordinator", codexMethodPatchApproval, raw, nil)
+		r := codexApprovalRequest("magnus", codexMethodPatchApproval, raw, nil)
 		if len(r.Files) != ApprovalFileLimit+1 || r.Files[ApprovalFileLimit] != "… 5 more" {
 			t.Fatalf("files not capped: %d, last %q", len(r.Files), r.Files[len(r.Files)-1])
 		}
@@ -457,7 +457,7 @@ func fakeCodexAdapter(t *testing.T, method, params string) (*CodexAdapter, strin
 	if err := os.WriteFile(cfg, cj, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	return NewCodexAdapter("codex-test", "coordinator", cfg, dir), out
+	return NewCodexAdapter("codex-test", "magnus", cfg, dir), out
 }
 
 func TestCodexApprovalRelayEndToEnd(t *testing.T) {
@@ -540,7 +540,7 @@ func TestCodexApprovalRelayEndToEnd(t *testing.T) {
 					_ = store.Cancel(context.Background(), r.ID, b)
 					return ApprovalDecision{}, err
 				}
-				if _, err := store.DecideNative(ctx, r.ID, dec.Decision, "operator (fixture)", approvals.ViaLocalUI); err != nil {
+				if _, err := store.DecideNative(ctx, r.ID, dec.Decision, "dan (fixture)", approvals.ViaLocalUI); err != nil {
 					return ApprovalDecision{}, err
 				}
 				if dec.Decision != ApprovalDeny {
@@ -581,7 +581,7 @@ func TestCodexApprovalRelayEndToEnd(t *testing.T) {
 				}
 			}
 			mu.Lock()
-			if len(got) != 1 || got[0].Agent != "coordinator" {
+			if len(got) != 1 || got[0].Agent != "magnus" {
 				t.Fatalf("approver calls = %+v", got)
 			}
 			mu.Unlock()

@@ -21,7 +21,7 @@ const (
 	StateSucceeded       State = "succeeded"
 	StateFailed          State = "failed"
 	StateCancelled       State = "cancelled"
-	StateUnknown         State = "unknown" // can't establish; block for Operator
+	StateUnknown         State = "unknown" // can't establish; block for Dan
 )
 
 func (s State) Terminal() bool {

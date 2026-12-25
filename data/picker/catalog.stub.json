@@ -900,7 +900,7 @@
    "updated": "2026-10-07"
   },
   {
-   "id": "local.underdog-woof-4b@model-route",
+   "id": "local.underdog-woof-4b@local-runtime",
    "model": {
     "id": "underdog-woof-4b",
     "name": "Woof (Underdog-Woof-4B)",
@@ -912,8 +912,8 @@
     ]
    },
    "harness": {
-    "id": "model-route",
-    "name": "model-route helper",
+    "id": "local-runtime",
+    "name": "local-runtime helper",
     "kind": "local-runtime"
    },
    "surface": "local",
@@ -926,7 +926,7 @@
      "plan_usd_month": null
     },
     "local": {
-     "runtime": "model-route",
+     "runtime": "local-runtime",
      "host": "mini",
      "installed": true,
      "fit": null
@@ -949,7 +949,7 @@
    "updated": "2026-10-07"
   },
   {
-   "id": "local.ternary-bonsai-2-27b@model-route",
+   "id": "local.ternary-bonsai-2-27b@local-runtime",
    "model": {
     "id": "ternary-bonsai-2-27b",
     "name": "Bonsai (Ternary-Bonsai-2-27B)",
@@ -961,8 +961,8 @@
     ]
    },
    "harness": {
-    "id": "model-route",
-    "name": "model-route helper",
+    "id": "local-runtime",
+    "name": "local-runtime helper",
     "kind": "local-runtime"
    },
    "surface": "local",
@@ -975,7 +975,7 @@
      "plan_usd_month": null
     },
     "local": {
-     "runtime": "model-route",
+     "runtime": "local-runtime",
      "host": "mini",
      "installed": true,
      "fit": null

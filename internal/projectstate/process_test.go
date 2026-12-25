@@ -130,7 +130,7 @@ func TestMaintenanceProcessHelper(t *testing.T) {
 		return
 	}
 	if mode == "synthetic" {
-		if _, err := s.CreateProject(ctx, "project", "Crash", "operator"); err != nil {
+		if _, err := s.CreateProject(ctx, "project", "Crash", "dan"); err != nil {
 			t.Fatal(err)
 		}
 		mustPut(t, s, request("state", "checkpointed first", 0))

@@ -175,7 +175,7 @@ func TestPickerAgentsRoutesObserveWithoutLaunchOrStoreMutation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	eng.Jev = &picker.JevClient{} // No scoring call when the preview surface excludes the combination.
+	eng.FastScorer = &picker.FastScorerClient{} // No scoring call when the preview surface excludes the combination.
 	cat, b, _ := pickerAgentFixture()
 	cat.Offerings[0].ID = "x.m@web"
 	cat.Offerings[0].Dispatch = &picker.Dispatch{Mode: picker.DispatchEyrie, Adapter: "codex"}

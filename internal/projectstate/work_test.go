@@ -356,7 +356,7 @@ func TestWorkSameHeadResubmitClearsMergeYes(t *testing.T) {
 		t.Fatalf("gates survive %+v %v", r, e)
 	}
 }
-func TestWorkLowerGatesNeedsOperator(t *testing.T) {
+func TestWorkLowerGatesNeedsDan(t *testing.T) {
 	f := newWorkFixture(t)
 	f.approved()
 	v := false
@@ -474,7 +474,7 @@ func TestWorkA8_ApprovalCommitRecovery(t *testing.T) {
 			}
 		})
 	}
-	for _, by := range []string{"Operator", "operator (web)"} {
+	for _, by := range []string{"Dan", "dan (web)"} {
 		f := newWorkFixture(t)
 		f.approved()
 		a := f.request("reviewer", "merge-yes/request", WorkRequest{Submission: f.item.Submission, Head: f.item.Head, TargetBranch: "main"})

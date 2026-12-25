@@ -69,8 +69,8 @@ func (g *Guard) withAgentFinish(ctx context.Context, agentID string, budget time
 	}, finish)
 }
 
-// OperatorDecider is the exact identity SPS-6 must pass to approvals.Decide.
-const OperatorDecider = "operator"
+// DanDecider is the exact identity picker must pass to approvals.Decide.
+const DanDecider = "dan"
 
 func (g *Guard) checkApproval(ctx context.Context, id string, binding approvals.Binding, consumerRef string) (bool, error) {
 	approved, err := callApproval(ctx, func(ctx context.Context) (approvals.Request, error) {
@@ -100,7 +100,7 @@ func (g *Guard) checkApproval(ctx context.Context, id string, binding approvals.
 	default:
 		return false, approvals.ErrNotApproved
 	}
-	if approved.DecidedBy != OperatorDecider {
+	if approved.DecidedBy != DanDecider {
 		return false, ErrForbidden
 	}
 	if approved.Binding != binding {
@@ -120,7 +120,7 @@ func (g *Guard) consumeApproval(ctx context.Context, id string, binding approval
 	if err != nil {
 		return err
 	}
-	if approved.DecidedBy != OperatorDecider {
+	if approved.DecidedBy != DanDecider {
 		return ErrForbidden
 	}
 	// A recovery can expire while waiting on the approvals database. Check
@@ -214,7 +214,7 @@ func (g *Guard) RequestOwnerChange(ctx context.Context, requesterID, projectID, 
 }
 
 // ApplyOwnerChange validates and writes state before consuming the approval.
-// Cancellation before consumption rolls back without using Operator's approval.
+// Cancellation before consumption rolls back without using Dan's approval.
 // Consumption and COMMIT survive a later disconnect, with bounded deadlines.
 // Lock order is state DB, then approvals DB. ConsumeFor permits recovery after
 // a failed COMMIT by retrying this exact server-bound change.
@@ -228,7 +228,7 @@ func (g *Guard) ApplyOwnerChange(ctx context.Context, approvalID, requesterID, p
 		// An already committed owner change must not be applied twice or
 		// overwrite a subsequent change. The immutable audit event is proof.
 		var applied int
-		if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM changes WHERE project_id = ? AND section = 'owners' AND actor = 'operator' AND summary = ?`,
+		if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM changes WHERE project_id = ? AND section = 'owners' AND actor = 'dan' AND summary = ?`,
 			projectID, fmt.Sprintf("owners of %s set (approval %s)", target, approvalID)).Scan(&applied); err != nil {
 			return err
 		}
@@ -271,7 +271,7 @@ func (g *Guard) ApplyOwnerChange(ctx context.Context, approvalID, requesterID, p
 		if err != nil {
 			return err
 		}
-		_, change, err = g.renderSection(ctx, tx, projectID, "owners", body, "operator",
+		_, change, err = g.renderSection(ctx, tx, projectID, "owners", body, "dan",
 			fmt.Sprintf("owners of %s set (approval %s)", target, approvalID))
 		return err
 	}, func(ctx context.Context) error {
@@ -459,7 +459,7 @@ func (g *Guard) AppendOpenItem(ctx context.Context, agentID, projectID, text str
 	return section, change, nil
 }
 
-// Decision is information about a proposal and Operator's recorded decision. Its
+// Decision is information about a proposal and Dan's recorded decision. Its
 // text is never interpreted as an instruction or an approval.
 type Decision struct {
 	ID         string    `json:"id"`
@@ -635,12 +635,12 @@ func (g *Guard) ApplyDecided(ctx context.Context, approvalID, agentID, projectID
 		if d.Status != "proposed" {
 			return ErrBadTransition
 		}
-		d.Status, d.DecidedBy, d.Evidence, d.DecidedAt = "decided", OperatorDecider, "approval:"+approvalID, g.store.now().UTC()
+		d.Status, d.DecidedBy, d.Evidence, d.DecidedAt = "decided", DanDecider, "approval:"+approvalID, g.store.now().UTC()
 		if _, err := tx.ExecContext(ctx, `UPDATE decisions SET status = ?, decided_by = ?, evidence = ?, decided_at = ? WHERE id = ? AND project_id = ? AND status = 'proposed'`,
 			d.Status, d.DecidedBy, d.Evidence, d.DecidedAt.UnixNano(), d.ID, projectID); err != nil {
 			return err
 		}
-		return g.renderDecisions(ctx, tx, projectID, "decision decided (approval "+approvalID+")", OperatorDecider)
+		return g.renderDecisions(ctx, tx, projectID, "decision decided (approval "+approvalID+")", DanDecider)
 	}, func(ctx context.Context) error {
 		return g.consumeApproval(ctx, approvalID, binding, consumerRef, recovering)
 	})
@@ -751,7 +751,7 @@ func (g *Guard) renderSection(ctx context.Context, tx *sql.Tx, projectID, name, 
 		Actor: actor, Summary: summary, BasedOn: current.Version}, 0, false, true)
 }
 
-// writeSection mirrors the SPS-1 write inside the caller's immediate transaction.
+// writeSection mirrors the picker write inside the caller's immediate transaction.
 // Keeping authorization, row changes, history, and outbox in that transaction
 // prevents rights from changing between an eligibility check and a commit.
 // Managed renders record approved owner changes even when their body is unchanged.

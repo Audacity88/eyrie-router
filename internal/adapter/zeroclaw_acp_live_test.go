@@ -9,7 +9,7 @@ import (
 )
 
 // TestZeroClawACPLive runs two cheap turns against the real local daemon.
-// Gated: EYRIE_ACP_LIVE=1. Uses ~/.zeroclaw/config.toml (or
+// Gated: EYRIE_ACP_LIVE=1. Uses ~/.config/zeroclaw/config.toml (or
 // EYRIE_ACP_LIVE_CONFIG) and agent EYRIE_ZEROCLAW_AGENT (default fable).
 // HOME is redirected so Eyrie's enriched store is not written in ~.
 func TestZeroClawACPLive(t *testing.T) {
@@ -18,7 +18,7 @@ func TestZeroClawACPLive(t *testing.T) {
 	}
 	cfg := os.Getenv("EYRIE_ACP_LIVE_CONFIG")
 	if cfg == "" {
-		cfg = expandHome("~/.zeroclaw/config.toml")
+		cfg = expandHome("~/.config/zeroclaw/config.toml")
 	}
 	if os.Getenv("EYRIE_ZEROCLAW_AGENT") == "" {
 		t.Setenv("EYRIE_ZEROCLAW_AGENT", "fable")

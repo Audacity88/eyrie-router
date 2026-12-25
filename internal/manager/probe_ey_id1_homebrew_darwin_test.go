@@ -24,7 +24,7 @@ func TestProbeLegacyZeroClawHomebrewDaemonNotClaimedByDefault(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		defaultPath := "/tmp/default-home/.zeroclaw/config.toml"
+		defaultPath := "/tmp/default-home/.config/zeroclaw/config.toml"
 		owner := legacyZeroClawOwnership(defaultPath, true)
 		if matched, err := owner.matchesProcess(info); matched && err == nil {
 			t.Errorf("%s: Homebrew daemon (config <prefix>/var/zeroclaw) claimed by default instance %s", exe, owner.configDir)

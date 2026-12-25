@@ -7,13 +7,13 @@ import (
 	"github.com/Audacity88/eyrie-router/internal/picker/local"
 )
 
-// listLocalModelsTool reports local models: what model-route serves
+// listLocalModelsTool reports local models: what local-route serves
 // (installed) and what llmfit recommends installing, each scored by llmfit
 // on the machine that serves it. Read-only, so RiskAuto.
 func listLocalModelsTool(src *local.Source) Tool {
 	return Tool{
 		Name: "list_local_models",
-		Description: "List local models: the ones installed and served through model-route (endpoints on this laptop, forwarded to the remote machine or to laptop runtimes), then every curated candidate (Qwen, Llama, Gemma, Devstral, GLM, gpt-oss) that fits but is not installed, unranked (weigh fit.score and fit.score_components yourself against the task). " +
+		Description: "List local models: the ones installed and served through local-route (endpoints on this laptop, forwarded to the Mac mini or to laptop runtimes), then every curated candidate (Qwen, Llama, Gemma, Devstral, GLM, gpt-oss) that fits but is not installed, unranked (weigh fit.score and fit.score_components yourself against the task). " +
 			"Each entry is a picker catalog offering (surface 'local', privacy 'local'); access.local has runtime, host (mini or laptop: the machine that actually runs it), installed, health, base_url, served_id, served_quant, speed {tok_s, basis measured|estimated, measured_at} and fit (llmfit's fit_level, score, memory_required_gb, best_quant, ...; scored_on says which machine, hardware_estimated whether that is a stand-in for the serving machine). " +
 			"Use for 'what local models do I have', 'what would run well on the mini', or before recommending a model for private data. Cached 10 minutes. Returns {offerings, unmatched, warnings, max_context, timings, generated, cached}. " +
 			"refresh_bench=true first measures real tok/s for every installed model with llmfit bench (real inference on the serving machine, a few minutes); use only when asked to measure.",

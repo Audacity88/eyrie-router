@@ -443,7 +443,7 @@ func CheckTainted(path string) error {
 //
 // Error is what exec, branch sharing and their logs show: it describes the
 // marked folder only relative to Path (the workspace that was refused) and
-// never spells a path outside it (review finding): a record
+// never spells a path outside it (Round 15, Astra on d250df1): a record
 // also refuses a workspace inside the marked folder or an alias of it.
 // Detail is the full text for the operator CLI.
 type TaintedError struct {

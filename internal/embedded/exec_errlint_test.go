@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// Round 13 (review finding, by class): every error the exec sandbox and
+// Round 13 (Astra e9109a9 #3, by class): every error the exec sandbox and
 // gitsafe build goes through the sanitized constructor (gitsafe.Errorf,
 // Causef, Wrapf), whose arguments are typed: a fixed label, a count, a
 // mode, or a path made relative to the workspace. Nothing else can put

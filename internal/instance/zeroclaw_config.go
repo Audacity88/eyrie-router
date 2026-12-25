@@ -144,7 +144,7 @@ func zeroClawStampedButUnmigrated(cfg map[string]any) bool {
 
 // zeroClawAgentFor picks the agent: [acp].default_agent, else the only
 // [agents.*] table. Not EYRIE_ZEROCLAW_AGENT: that names an agent on
-// Operator's own daemon, not on an instance.
+// Dan's own daemon, not on an instance.
 func zeroClawAgentFor(cfg map[string]any) string {
 	if v, _ := tomlTable(cfg, "acp")["default_agent"].(string); strings.TrimSpace(v) != "" {
 		return strings.TrimSpace(v)

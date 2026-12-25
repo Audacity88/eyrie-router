@@ -26,7 +26,7 @@ func register(t *testing.T, s *Store, id string) string {
 
 func TestAgentKeys(t *testing.T) {
 	s, clock, _ := openTestStore(t)
-	for _, id := range []string{"operator", "OPERATOR", "eYrIe", "SYSTEM", "admin", "Admin"} {
+	for _, id := range []string{"dan", "DAN", "eYrIe", "SYSTEM", "admin", "Admin"} {
 		if key, err := s.RegisterAgent(ctx, id); err != ErrReservedID || key != "" {
 			t.Fatalf("reserved ID registration error = %v", err)
 		}

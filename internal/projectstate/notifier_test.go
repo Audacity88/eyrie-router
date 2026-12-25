@@ -594,7 +594,7 @@ func TestNotifyManagedDecisionNoSelfWake(t *testing.T) {
 	notifyStep(t, n)
 	notifyAdvance(c, time.Minute)
 	notifyStep(t, n)
-	if payloads := w.all(); len(payloads) != 2 || payloads[1].AgentID != "operator" {
+	if payloads := w.all(); len(payloads) != 2 || payloads[1].AgentID != "dan" {
 		t.Fatalf("approved decision attribution=%+v", payloads)
 	}
 }

@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/Audacity88/eyrie-router/internal/adapter"
+	"github.com/Audacity88/eyrie-router/internal/bridge"
 	"github.com/Audacity88/eyrie-router/internal/instance"
 	"github.com/Audacity88/eyrie-router/internal/mailbox"
 )
@@ -193,12 +194,12 @@ func TestProbeEYD1R6InteractiveTurnAfterStop(t *testing.T) {
 }
 
 type codexMailboxStopDispatch struct {
-	mailbox.Agent
+	bridge.MailboxAgent
 	result chan error
 }
 
 func (a *codexMailboxStopDispatch) StreamMailboxAttempt(ctx context.Context, message, session, attempt string) (<-chan adapter.ChatEvent, error) {
-	ch, err := a.Agent.StreamMailboxAttempt(ctx, message, session, attempt)
+	ch, err := a.MailboxAgent.StreamMailboxAttempt(ctx, message, session, attempt)
 	a.result <- err
 	return ch, err
 }
@@ -236,7 +237,7 @@ func TestProbeEYD1R5StopAfterFinalResolve(t *testing.T) {
 			calls := 0
 			stopped := make(chan *httptest.ResponseRecorder, 1)
 			dispatched := make(chan error, 1)
-			worker := mailbox.NewMailboxIngress(queue, func(ctx context.Context, name string) (mailbox.Agent, error) {
+			worker := bridge.NewMailboxIngress(queue, func(ctx context.Context, name string) (bridge.MailboxAgent, error) {
 				a, err := s.MailboxTarget(ctx, name)
 				if err != nil {
 					return nil, err
@@ -247,7 +248,7 @@ func TestProbeEYD1R5StopAfterFinalResolve(t *testing.T) {
 					s.mux.ServeHTTP(w, httptest.NewRequest(http.MethodPost, path, nil))
 					stopped <- w
 				}
-				return &codexMailboxStopDispatch{Agent: a, result: dispatched}, nil
+				return &codexMailboxStopDispatch{MailboxAgent: a, result: dispatched}, nil
 			})
 			t.Cleanup(worker.Close)
 			worker.Start()
@@ -283,12 +284,12 @@ func TestProbeEYD1R5StopAfterFinalResolve(t *testing.T) {
 				t.Fatalf("explicit start: HTTP %d %s", w.Code, w.Body.String())
 			}
 			assertCodexHandlerLifecycle(t, s, inst, instance.StatusRunning)
-			worker = mailbox.NewMailboxIngress(queue, func(ctx context.Context, name string) (mailbox.Agent, error) {
+			worker = bridge.NewMailboxIngress(queue, func(ctx context.Context, name string) (bridge.MailboxAgent, error) {
 				a, err := s.MailboxTarget(ctx, name)
 				if err != nil {
 					return nil, err
 				}
-				return &codexMailboxStopDispatch{Agent: a, result: dispatched}, nil
+				return &codexMailboxStopDispatch{MailboxAgent: a, result: dispatched}, nil
 			})
 			t.Cleanup(worker.Close)
 			worker.Start()
@@ -313,7 +314,7 @@ func TestProbeEYD1R5StopAfterFinalResolve(t *testing.T) {
 // launching a process. The active-turn interruption fixture above covers Stop
 // after dispatch; this fixture covers Stop before the worker claims the work.
 type codexMailboxDispatchFixture struct {
-	mailbox.Agent
+	bridge.MailboxAgent
 	calls *atomic.Int32
 	sent  chan struct{}
 }
@@ -352,7 +353,7 @@ func TestCodexStopBetweenResolveAndDispatch(t *testing.T) {
 				path = "/api/instances/" + inst.ID + "/"
 			}
 			first := true
-			worker := mailbox.NewMailboxIngress(queue, func(ctx context.Context, name string) (mailbox.Agent, error) {
+			worker := bridge.NewMailboxIngress(queue, func(ctx context.Context, name string) (bridge.MailboxAgent, error) {
 				a, err := s.MailboxTarget(ctx, name)
 				if first {
 					first = false
@@ -367,7 +368,7 @@ func TestCodexStopBetweenResolveAndDispatch(t *testing.T) {
 				if err != nil {
 					return nil, err
 				}
-				return &codexMailboxDispatchFixture{Agent: a, calls: &calls, sent: sent}, nil
+				return &codexMailboxDispatchFixture{MailboxAgent: a, calls: &calls, sent: sent}, nil
 			})
 			t.Cleanup(worker.Close)
 			worker.Start()
@@ -400,9 +401,9 @@ func TestCodexStopBetweenResolveAndDispatch(t *testing.T) {
 				t.Fatalf("explicit start: HTTP %d %s", w.Code, w.Body.String())
 			}
 			assertCodexHandlerLifecycle(t, s, inst, instance.StatusRunning)
-			worker = mailbox.NewMailboxIngress(queue, func(ctx context.Context, name string) (mailbox.Agent, error) {
+			worker = bridge.NewMailboxIngress(queue, func(ctx context.Context, name string) (bridge.MailboxAgent, error) {
 				a, err := s.MailboxTarget(ctx, name)
-				return &codexMailboxDispatchFixture{Agent: a, calls: &calls, sent: sent}, err
+				return &codexMailboxDispatchFixture{MailboxAgent: a, calls: &calls, sent: sent}, err
 			})
 			t.Cleanup(worker.Close)
 			worker.Start()

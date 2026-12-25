@@ -21,9 +21,9 @@ type liveFixtureTransport func(*http.Request) (*http.Response, error)
 
 func (f liveFixtureTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
-func liveFixtureJev(t *testing.T) *JevClient {
+func liveFixtureFastScorer(t *testing.T) *FastScorerClient {
 	t.Helper()
-	return &JevClient{URL: "http://fixture.invalid", client: &http.Client{Transport: liveFixtureTransport(func(r *http.Request) (*http.Response, error) {
+	return &FastScorerClient{URL: "http://fixture.invalid", client: &http.Client{Transport: liveFixtureTransport(func(r *http.Request) (*http.Response, error) {
 		var body struct {
 			Questions map[string]any `json:"questions"`
 		}
@@ -34,7 +34,7 @@ func liveFixtureJev(t *testing.T) *JevClient {
 		for key := range body.Questions {
 			answers[key] = map[string]any{"type": "score", "score": 3}
 		}
-		data, err := json.Marshal(map[string]any{"model": jevModel, "answers": answers})
+		data, err := json.Marshal(map[string]any{"model": defaultFastScorerModel, "answers": answers})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -47,7 +47,7 @@ func TestLivePreferenceBeforePreviewAndRanking(t *testing.T) {
 	idle := off("m@cli", "m", "cli", nil, true)
 	e, ranker := testEngine(t, []Offering{generic, idle}, nil, reply(`{"offering":"m@cli","why":"fit","basis":[{"kind":"judgement","refs":[]}],`+scores+`}`, ""))
 	e.Classifier = fixedClassifier{"writing.edit"}
-	e.Jev = liveFixtureJev(t)
+	e.FastScorer = liveFixtureFastScorer(t)
 	state := "ready"
 	source := func(_ context.Context, cat *LiveCatalog) error {
 		cat.LiveAgents = []LiveAgent{{AgentID: "idle", OfferingID: idle.ID, State: state}}
@@ -87,7 +87,7 @@ func TestLivePreferenceBeforePreviewAndRanking(t *testing.T) {
 
 func TestLiveStatusFailureAvoidsScoring(t *testing.T) {
 	e, ranker := testEngine(t, []Offering{off("m@cli", "m", "cli", nil, true)}, nil)
-	e.Jev = &JevClient{URL: "http://fixture.invalid", client: &http.Client{Transport: liveFixtureTransport(func(*http.Request) (*http.Response, error) {
+	e.FastScorer = &FastScorerClient{URL: "http://fixture.invalid", client: &http.Client{Transport: liveFixtureTransport(func(*http.Request) (*http.Response, error) {
 		t.Fatal("preview scored after status failed")
 		return nil, errors.New("unexpected scoring")
 	})}}
@@ -104,7 +104,7 @@ func TestLiveStatusFailureAvoidsScoring(t *testing.T) {
 
 func TestLiveEmptySourcePreservesFrozenResults(t *testing.T) {
 	e, _ := testEngine(t, []Offering{off("m@cli", "m", "cli", nil, true)}, nil, reply(`{"offering":"m@cli","why":"fit","basis":[{"kind":"judgement","refs":[]}],`+scores+`}`, ""))
-	e.Jev = liveFixtureJev(t)
+	e.FastScorer = liveFixtureFastScorer(t)
 	source := func(context.Context, *LiveCatalog) error { return nil }
 	req := Request{Task: "write a spec"}
 	for _, preview := range []bool{true, false} {

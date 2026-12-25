@@ -8,7 +8,7 @@ import (
 )
 
 // recoveryChange prepares two approved actions against the same target. The
-// second action represents Operator's later decision after the first apply fails.
+// second action represents Dan's later decision after the first apply fails.
 func recoveryChange(t *testing.T, g *Guard, operation string) (approvals.Request, func() error, func()) {
 	t.Helper()
 	if operation == "owners" {

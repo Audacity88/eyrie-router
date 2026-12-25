@@ -98,12 +98,12 @@ test("only pending unexpired drafts permit decisions and only approved unexpired
 });
 
 test("consumed action shows the decision and stable outcome receipt; live panel starts disabled", () => {
-  const html = render(action("consumed", { receipt_id: "approval-1", outcome: "delivered", decided_by: "Operator" }));
-  for (const value of ["consumed", "Operator", "delivered", "Receipt", "approval-1", "Delivery does not confirm task success"]) {
+  const html = render(action("consumed", { receipt_id: "approval-1", outcome: "delivered", decided_by: "Dan" }));
+  for (const value of ["consumed", "Dan", "delivered", "Receipt", "approval-1", "Delivery does not confirm task success"]) {
     assert.ok(html.includes(value));
   }
   const panel = renderToStaticMarkup(createElement(CaptainActionPanel, { project: "fixture-project", target: "fixture-captain", paused: false }));
-  assert.ok(panel.includes("Live use is disabled until Operator selects the captain and authorizes the action"));
+  assert.ok(panel.includes("Live use is disabled until Dan selects the captain and authorizes the action"));
   assert.ok(!panel.includes("Preview and request approval"));
 });
 

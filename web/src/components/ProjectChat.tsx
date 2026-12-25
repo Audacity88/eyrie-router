@@ -343,7 +343,7 @@ export function ProjectChat({ projectId, participants }: ProjectChatProps) {
 
         case "debug":
           console.log(`[eyrie] ${event.msg}`, event.detail || "");
-          // "routing to coordinator (commander)" → extract "coordinator"
+          // "routing to magnus (commander)" → extract "magnus"
           if (event.msg?.startsWith("routing to ")) {
             const name = event.msg.slice(11).replace(/ \(.*\)$/, "");
             setPendingAgent(displayNames.get(name) || name);

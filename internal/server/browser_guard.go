@@ -10,7 +10,7 @@ import (
 // browserGuard protects the management API from requests a browser makes
 // on behalf of some other website. CORS only stops a page from *reading*
 // responses; it does not stop the request (a form POST, a text/plain fetch)
-// and does not apply to WebSockets at all, so without this any page Operator
+// and does not apply to WebSockets at all, so without this any page Dan
 // visits could POST to agent actions or open /api/terminal/ws.
 //
 // Rules, each checked on its own:

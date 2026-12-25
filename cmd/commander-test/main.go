@@ -4,11 +4,10 @@
 // viewing and clearing conversation history.
 //
 // Usage:
-//
-//	commander-test "what projects do I have?"
-//	commander-test -history
-//	commander-test -clear
-//	commander-test -url http://localhost:7200 "hello"
+//   commander-test "what projects do I have?"
+//   commander-test -history
+//   commander-test -clear
+//   commander-test -url http://localhost:7200 "hello"
 package main
 
 import (

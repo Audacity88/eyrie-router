@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-// Review (PK-D1 P2): the External extractor emits "setup" for multi-agent
+// Review (picker P2): the Nessie extractor emits "setup" for multi-agent
 // runs, and the schema allows it, but parseObservation rejected it as an
 // unknown field, so those evidence rows were dropped. The fixture is
 // synthetic (no private evidence).
@@ -58,7 +58,8 @@ func TestObservationSetupValidation(t *testing.T) {
 	}
 }
 
-// The same, against a checked-in record in the extractor's output shape.
+// The same, against a record produced by the extractor's own mk_obs
+// (testdata/gen_setup_from_extractor.py), so the two can't drift apart.
 func TestExtractorSetupRecordLoads(t *testing.T) {
 	b, err := os.ReadFile("testdata/observations-setup-extractor.jsonl")
 	if err != nil {

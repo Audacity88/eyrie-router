@@ -349,6 +349,248 @@ export interface ProjectTree {
   talons: AgentInstance[];
 }
 
+// --- Local agent mesh types ---
+
+export interface MeshStatus {
+  available: boolean;
+  root?: string;
+  manifest_path?: string;
+  updated?: string;
+  status?: string;
+  project?: string;
+  project_id?: string;
+  owner?: string;
+  parent_agent?: MeshAgentSummary;
+  subordinates?: MeshAgentSummary[];
+  channels?: MeshChannelSummary;
+  inboxes?: MeshInboxSummary[];
+  latest_outbox?: MeshNoticeSummary;
+  reports?: MeshReportSummary[];
+  commander_refs?: MeshCommanderRef[];
+  generated_at: string;
+  unavailable_text?: string;
+}
+
+export interface MeshAgentSummary {
+  id: string;
+  display_name: string;
+  planned_framework: string;
+  role: string;
+  inbox?: string;
+}
+
+export interface MeshChannelSummary {
+  broadcasts?: string;
+  parent_inbox?: string;
+  outbox?: string;
+  reports?: string;
+  runtime_registry?: string;
+  docs_inbox?: string;
+  danya_inbox?: string;
+  magnus_inbox?: string;
+}
+
+export interface MeshInboxSummary {
+  recipient: string;
+  path: string;
+  updated?: string;
+  total: number;
+  open: number;
+  pending_acknowledgements: number;
+  notices: MeshNoticeSummary[];
+}
+
+export interface MeshNoticeSummary {
+  id: string;
+  kind?: string;
+  title?: string;
+  created?: string;
+  from?: string;
+  to?: string[];
+  parent?: string;
+  status?: string;
+  priority?: string;
+  summary?: string;
+  request?: string;
+  deliverable?: string;
+  response?: string;
+  source_path?: string;
+}
+
+export interface MeshReportSummary {
+  path: string;
+  title: string;
+  modified_at: string;
+}
+
+export interface MeshCommanderRef {
+  path: string;
+  notice?: string;
+  source?: string;
+}
+
+export interface CommandRoom {
+  generated_at: string;
+  mesh: MeshStatus;
+  board?: CommandRoomBoard;
+  runtime_registry: CommandRoomRuntime[];
+  development_mesh?: CommandRoomDevelopment;
+  zeroclaw_agents: CommandRoomZeroClawAgent[];
+  data_sources: CommandRoomDataSource[];
+  approval_boundary: string[];
+}
+
+export interface CommandRoomBoard {
+  path: string;
+  generated_at?: string;
+  captain?: string;
+  domain?: string;
+  items: CommandRoomBoardItem[];
+}
+
+export interface CommandRoomBoardItem {
+  id: string;
+  title: string;
+  status: string;
+  priority: string;
+  lane: string;
+  owner: string;
+  primary_agent: string;
+  summary: string;
+  next_action: string;
+  commander_visible: boolean;
+  source?: string;
+  linked_item_ref?: string;
+}
+
+export interface CommandRoomRuntime {
+  id: string;
+  display_name: string;
+  status: string;
+  parent_agent: string;
+  owning_domain: string;
+  role: string;
+  framework: string;
+  transport: string;
+  workspace?: string;
+  current_assignment?: string;
+  path: string;
+}
+
+export interface CommandRoomDevelopment {
+  root: string;
+  scope: string;
+  status: string;
+  provenance: string;
+  assignments: CommandRoomDevelopmentNotice[];
+  work_items: CommandRoomDevelopmentWorkItem[];
+  runtime_smokes: CommandRoomRuntimeSmoke[];
+  project_controls: CommandRoomProjectControl[];
+}
+
+export interface CommandRoomDevelopmentNotice {
+  id: string;
+  title: string;
+  status: string;
+  priority: string;
+  from: string;
+  owner: string;
+  worker: string;
+  summary: string;
+  request: string;
+  response_path?: string;
+  approval_boundary?: string;
+  context_refs?: string[];
+  source_path: string;
+  provenance: string;
+}
+
+export interface CommandRoomDevelopmentWorkItem {
+  id: string;
+  kind?: string;
+  title: string;
+  status: string;
+  priority: string;
+  lane?: string;
+  owner: string;
+  summary: string;
+  next_action: string;
+  parent_project_id?: string;
+  source_refs?: string[];
+  updated?: string;
+  source_path: string;
+  provenance: string;
+}
+
+export interface CommandRoomArtifactRef {
+  path: string;
+  title?: string;
+  modified_at?: string;
+  provenance: string;
+}
+
+export interface CommandRoomProjectControl {
+  id: string;
+  kind?: string;
+  title: string;
+  status: string;
+  priority: string;
+  lane?: string;
+  owner: string;
+  summary: string;
+  next_action: string;
+  parent_project_id?: string;
+  parent_project?: CommandRoomDevelopmentWorkItem;
+  source_refs?: string[];
+  notices: CommandRoomDevelopmentNotice[];
+  response_packets: CommandRoomArtifactRef[];
+  reports: CommandRoomArtifactRef[];
+  route_boundary: string;
+  source_path: string;
+  provenance: string;
+}
+
+export interface CommandRoomRuntimeSmoke {
+  id: string;
+  title: string;
+  status: string;
+  summary: string;
+  source_path: string;
+  facts: CommandRoomFact[];
+  findings?: string[];
+  provenance: string;
+}
+
+export interface CommandRoomFact {
+  label: string;
+  value: string;
+  provenance: string;
+  source_path?: string;
+}
+
+export interface CommandRoomZeroClawAgent {
+  id: string;
+  name: string;
+  display_name: string;
+  status: string;
+  hierarchy_role?: string;
+  project_id?: string;
+  parent_id?: string;
+  port: number;
+  config_path?: string;
+  workspace_path?: string;
+  created_by?: string;
+  health_status?: string;
+  last_seen?: string;
+  provenance: string;
+}
+
+export interface CommandRoomDataSource {
+  label: string;
+  path?: string;
+  status: string;
+}
+
 export interface ProjectChatMessage {
   id: string;
   sender: string;

@@ -22,10 +22,10 @@ import (
 // Audit outcome constants. Kept here (not in tools.go or pending.go)
 // because they describe audit-specific semantics.
 const (
-	auditRiskAuto     = "auto"
-	auditRiskConfirm  = "confirm"
+	auditRiskAuto    = "auto"
+	auditRiskConfirm = "confirm"
 	auditDecisionAuto = "auto"
-	// auditDecisionAlways: a Confirm tool run under Operator's "always approve".
+	// auditDecisionAlways: a Confirm tool run under Dan's "always approve".
 	auditDecisionAlways = "always_approved"
 	auditOutcomeSuccess = "success"
 	auditOutcomeError   = "error"

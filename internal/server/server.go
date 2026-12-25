@@ -15,6 +15,7 @@ import (
 
 	"github.com/Audacity88/eyrie-router/internal/adapter"
 	"github.com/Audacity88/eyrie-router/internal/approvals"
+	"github.com/Audacity88/eyrie-router/internal/bridge"
 	"github.com/Audacity88/eyrie-router/internal/commander"
 	"github.com/Audacity88/eyrie-router/internal/config"
 	"github.com/Audacity88/eyrie-router/internal/discovery"
@@ -68,6 +69,9 @@ type Server struct {
 	// so we don't spawn goroutines on every discovery poll.
 	pairAttempted sync.Map // map[string]bool
 
+	// chief is the Chief front door (see chief.go). nil when the bridge
+	// is not configured.
+	chief              *bridge.Service
 	mailboxStore       *mailbox.Store
 	ownMailbox         bool
 	mailboxMu          sync.Mutex
@@ -191,6 +195,7 @@ func New(cfg config.Config) (*Server, error) {
 
 func (s *Server) registerRoutes() {
 	s.registerCaptainActions()
+	s.registerChiefRoutes()
 	s.mux.HandleFunc("GET /api/projects/{id}/approvals", loopbackApprovalPeer(s.handleListApprovals))
 	s.mux.HandleFunc("POST /api/projects/{id}/approvals/{aid}", localApprovalUI(s.handleDecideApproval))
 	s.mux.HandleFunc("POST /api/agents/{name}/workers/read-only", s.handleCodexWorker)
@@ -284,6 +289,11 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /api/hierarchy", s.handleGetHierarchy)
 	s.mux.HandleFunc("GET /api/hierarchy/commander", s.handleGetCommander)
 	s.mux.HandleFunc("POST /api/projects/{id}/captain/brief", s.handleBriefCaptain)
+
+	// Local file-backed agent mesh
+	s.mux.HandleFunc("GET /api/mesh/status", s.handleMeshStatus)
+	s.mux.HandleFunc("GET /api/command-room", s.handleCommandRoom)
+	s.mux.HandleFunc("POST /api/command-room/dispatch", s.handleCommandRoomDispatch)
 
 	// Key vault endpoints
 	s.mux.HandleFunc("GET /api/keys", s.handleListKeys)

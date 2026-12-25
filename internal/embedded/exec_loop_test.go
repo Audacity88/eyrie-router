@@ -36,7 +36,7 @@ func (p *scriptedProvider) ChatStream(context.Context, []Message, []ToolDef, str
 	return &Response{ToolCalls: []ToolCall{tc}, FinishReason: "tool_calls"}, nil
 }
 
-// review finding: a refused command must not reach the agent log (or the
+// Astra 2c4a1ac #1: a refused command must not reach the agent log (or the
 // tool result) verbatim, because it may carry credentials.
 func TestExecRefusalLogNeverEchoesCommand(t *testing.T) {
 	const secret = "sk-live-ROUND4SECRET"
@@ -69,7 +69,7 @@ func TestExecRefusalLogNeverEchoesCommand(t *testing.T) {
 	}
 }
 
-// review finding, through the production path: AgentLoop.executeTool with a
+// Astra 2c4a1ac #2, through the production path: AgentLoop.executeTool with a
 // 60 s tool timeout, a 45 s approval wait and an approved command needing
 // 30 s (> the 15 s that would remain), all scaled by 1/50.
 func TestExecApprovalWaitThroughAgentLoop(t *testing.T) {

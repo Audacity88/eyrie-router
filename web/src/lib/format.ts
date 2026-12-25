@@ -10,7 +10,7 @@ export function formatUptime(nanoseconds: number | null | undefined): string {
   return `${mins}m`;
 }
 
-/** Strip markdown bold markers (e.g., "** Coordinator" → "Coordinator") from display names. */
+/** Strip markdown bold markers (e.g., "** Magnus" → "Magnus") from display names. */
 export function cleanDisplayName(name: string | undefined): string | undefined {
   if (!name) return name;
   return name.replace(/\*+/g, "").trim() || name;

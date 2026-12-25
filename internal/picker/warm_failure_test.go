@@ -12,9 +12,9 @@ import (
 	"time"
 )
 
-// PK-D7: warm start and failure rehearsal. Fixtures only.
+// picker: warm start and failure rehearsal. Fixtures only.
 
-// An unreachable remote machine (the inventory call hangs) costs at most
+// An unreachable local worker (the inventory call hangs) costs at most
 // LocalTimeout and the request still returns eligible cloud picks.
 func TestOfflineMiniStillYieldsPicks(t *testing.T) {
 	e, _ := testEngine(t, []Offering{off("o@web", "opus", "web", nil, true)}, nil,
@@ -56,7 +56,7 @@ func TestMissingRankerKeyKeepsPreview(t *testing.T) {
 	if calls.Load() != 0 {
 		t.Errorf("classifier called %d times before failing on the missing ranker", calls.Load())
 	}
-	e.Jev = fakeJev(t)
+	e.FastScorer = fakeFastScorer(t)
 	p, err := e.Preview(context.Background(), Request{Task: "write a spec", Surfaces: []string{"web", "cli"}})
 	if err != nil || len(p.Rankings["quality"]) == 0 {
 		t.Fatalf("preview with no ranker: %v %+v", err, p)
@@ -139,8 +139,8 @@ func TestWarmUpBoundedAndShape(t *testing.T) {
 	(&Engine{}).WarmUp(context.Background()) // no inventory: no-op, no panic
 }
 
-// fakeJev is a Jev server that scores every question 4.
-func fakeJev(t *testing.T) *JevClient {
+// fakeFastScorer is a FastScorer server that scores every question 4.
+func fakeFastScorer(t *testing.T) *FastScorerClient {
 	t.Helper()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var body struct {
@@ -151,10 +151,10 @@ func fakeJev(t *testing.T) *JevClient {
 		for k := range body.Questions {
 			ans[k] = map[string]any{"type": "score", "score": 4.0}
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"model": jevModel, "answers": ans})
+		_ = json.NewEncoder(w).Encode(map[string]any{"model": defaultFastScorerModel, "answers": ans})
 	}))
 	t.Cleanup(srv.Close)
-	return &JevClient{URL: srv.URL, Key: "k", client: srv.Client()}
+	return &FastScorerClient{URL: srv.URL, Key: "k", client: srv.Client()}
 }
 
 // The setup hint names the configured provider, never a key, and doesn't

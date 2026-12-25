@@ -10,7 +10,7 @@ import type {
 import {
   PRIORITIES,
   SCORE_DIMS,
-  TFY_PLAN,
+  GATEWAY_PLAN,
   cheapestPlan,
   hasFreePlan,
 } from "./pickerApi";
@@ -23,6 +23,7 @@ import type { AnswerText } from "./ask";
 import type { Phase } from "./Progress";
 import { Scramble } from "./Scramble";
 import { LiveAgents } from "./LiveAgents";
+import { AlternativeFeedback } from "./AlternativeFeedback";
 
 const BASIS_LABEL: Record<Basis["kind"], string> = {
   team_note: "Team note",
@@ -46,8 +47,8 @@ const STATUS_LABEL: Record<Pick["status"], string> = {
 const PH_WHY =
   "The reasons for this pick are being written and will appear here.";
 const PH_BASIS = [
-  "Checking what the team has said about it…",
-  "Checking benchmarks and team usage…",
+  "Checking seed opinions and notes…",
+  "Checking public benchmarks and pricing…",
 ];
 const PH_WATCH = "Anything to watch out for will appear here.";
 const PH_NAME = "Ranking the options…";
@@ -68,8 +69,8 @@ function statusText(p: Pick, o: Offering | undefined, have: Set<string>) {
     }
     const mine = (o?.access.plans ?? []).find((x) => have.has(x));
     if (mine) return `ready · on your ${mine}`;
-    if (o?.access.api && have.has(TFY_PLAN))
-      return "ready · via the team's TrueFoundry gateway";
+    if (o?.access.api && have.has(GATEWAY_PLAN))
+      return "ready · via configured API gateway";
     if (hasFreePlan(o)) return "ready · free plan";
     return "ready";
   }
@@ -109,7 +110,7 @@ export function PickCard({
   tiedTop: boolean;
   conflicts: Conflict[];
   phase: Phase;
-  /** Set when running the pick through Eyrie is offered. */
+  /** Set when sending to Workbench is offered (picker). */
   send?: { text: AnswerText; taskId?: string; priority: string; answerId: string };
   handoffText?: AnswerText | null;
   answerId?: string;
@@ -251,6 +252,9 @@ export function PickCard({
           taskId={send.taskId} answerId={send.answerId}
         />
       )}
+      {full && send && dispatchBadge(off).mode === "eyrie" && (
+        
+      )}
     </div>
   );
 }
@@ -269,6 +273,7 @@ export function Results({
   handoffText,
   taskId,
   answerId,
+  audience = "team",
 }: {
   res: PickerResponse | null;
   phase: Phase;
@@ -281,11 +286,12 @@ export function Results({
   onRerun: () => void;
   /** The text the shown answer was made for, when sending is offered. */
   sendText?: AnswerText | null;
-  /** Original task for the displayed answer. */
+  /** Original task for the displayed answer, independent of Workbench sending. */
   handoffText?: AnswerText | null;
   /** Unique id of the answer on screen (minted when it arrived). */
   answerId?: string;
   taskId?: string;
+  audience?: "team" | "dan";
 }) {
   const offs = new Map((catalog?.offerings ?? []).map((o) => [o.id, o]));
   for (const [id, o] of Object.entries(res?.offerings ?? {})) offs.set(id, o);
@@ -403,6 +409,16 @@ export function Results({
             ))}
           </ul>
         </details>
+      )}
+      {full && res!.answer_id && (
+        <AlternativeFeedback
+          key={`${res!.answer_id}|${tab}|${audience}`}
+          answerId={res!.answer_id}
+          priority={tab}
+          picks={picks.filter((p): p is Pick => p !== null)}
+          offerings={offs}
+          audience={audience}
+        />
       )}
       {full && (
         <div className="foot">

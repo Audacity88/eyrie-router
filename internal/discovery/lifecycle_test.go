@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/Audacity88/eyrie-router/internal/adapter"
+	"github.com/Audacity88/eyrie-router/internal/bridge"
 	"github.com/Audacity88/eyrie-router/internal/config"
 	"github.com/Audacity88/eyrie-router/internal/instance"
 	"github.com/Audacity88/eyrie-router/internal/mailbox"
@@ -137,12 +138,12 @@ func TestCodexDiscoveryMailboxHeldUntilEligibleIdle(t *testing.T) {
 			var busy atomic.Bool
 			var calls atomic.Int32
 			seen := make(chan struct{}, 16)
-			openWorker := func() (*mailbox.Store, *mailbox.MailboxIngress) {
+			openWorker := func() (*mailbox.Store, *bridge.MailboxIngress) {
 				st, err := mailbox.Open(path, mailbox.Options{})
 				if err != nil {
 					t.Fatal(err)
 				}
-				worker := mailbox.NewMailboxIngress(st, func(ctx context.Context, name string) (mailbox.Agent, error) {
+				worker := bridge.NewMailboxIngress(st, func(ctx context.Context, name string) (bridge.MailboxAgent, error) {
 					result := Run(ctx, config.Config{})
 					if len(result.Agents) != 1 || result.Agents[0].Agent.Name != name {
 						return nil, fmt.Errorf("fixture recipient unavailable")

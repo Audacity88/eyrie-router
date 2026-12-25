@@ -18,6 +18,7 @@ import type {
   ReviewArtifact,
   ReviewTaskKind,
   HierarchyTree,
+  MeshStatus,
   ProjectChatMessage,
   KeyEntry,
   SetKeyResponse,
@@ -25,6 +26,8 @@ import type {
   CommanderEvent,
   CommanderHistoryMessage,
   CommanderStatus,
+  CommandRoom,
+  CommandRoomBoardItem,
   MemoryEntry,
 } from "./types";
 
@@ -729,6 +732,66 @@ export async function fetchCommander(): Promise<HierarchyTree["commander"]> {
   return data.commander ?? null;
 }
 
+export async function fetchMeshStatus(): Promise<MeshStatus> {
+  const res = await fetchWithTimeout(`${BASE}/api/mesh/status`);
+  if (!res.ok) throw new Error(`Failed to fetch mesh status: ${res.statusText}`);
+  return res.json();
+}
+
+export async function fetchCommandRoom(): Promise<CommandRoom> {
+  const res = await fetchWithTimeout(`${BASE}/api/command-room`);
+  if (!res.ok) throw new Error(`Failed to fetch command room: ${res.statusText}`);
+  return res.json();
+}
+
+export type CommandRoomDispatchEvent = ChatEvent | {
+  type: "dispatch";
+  agent: string;
+  session_key: string;
+  board_item: string;
+};
+
+export function streamCommandRoomDispatch(
+  targetAgent: string,
+  boardItem: CommandRoomBoardItem,
+  note: string,
+  onEvent: (event: CommandRoomDispatchEvent) => void,
+): AbortController {
+  const controller = new AbortController();
+  (async () => {
+    try {
+      const res = await fetchWithTimeout(`${BASE}/api/command-room/dispatch`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          target_agent: targetAgent,
+          board_item: boardItem,
+          note,
+        }),
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({ error: res.statusText }));
+        onEvent({
+          type: "error",
+          error: body.error || `Failed to dispatch: ${res.statusText}`,
+          code: body.code,
+        });
+        return;
+      }
+      await readSSEStream(res.body!, onEvent);
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") {
+        onEvent({
+          type: "error",
+          error: e instanceof Error ? e.message : "Dispatch failed",
+        });
+      }
+    }
+  })();
+  return controller;
+}
+
 // --- Commander chat endpoints ---
 
 /** Fire-and-forget SSE request — shared plumbing for commander endpoints. */
@@ -973,4 +1036,79 @@ export async function validateKey(
     throw new Error(body.error || `Failed to validate key: ${res.statusText}`);
   }
   return res.json();
+}
+
+// ── Chief front door (loopback management API) ──────────────────────
+
+export interface ChiefReply {
+  reply_id: string;
+  in_reply_to: string;
+  text: string;
+  final: boolean;
+  ts: string;
+}
+
+export interface ChiefMessage {
+  conversation_id: string;
+  message_id: string;
+  text: string;
+  ts: string;
+  state: "pending" | "waiting" | "answered" | "failed";
+  attempts: number;
+  last_error?: string;
+  replies?: ChiefReply[];
+}
+
+export async function fetchChiefStatus(): Promise<{ enabled: boolean; wake_configured: boolean }> {
+  const res = await fetchWithTimeout(`${BASE}/api/chief/status`);
+  if (!res.ok) throw new Error(`chief status: ${res.statusText}`);
+  return res.json();
+}
+
+export async function fetchChiefMessages(conversation = "chief"): Promise<ChiefMessage[]> {
+  const res = await fetchWithTimeout(`${BASE}/api/chief/messages?conversation=${encodeURIComponent(conversation)}`);
+  if (!res.ok) throw new Error(`chief messages: ${res.statusText}`);
+  const data = await res.json();
+  return data.messages ?? [];
+}
+
+export async function sendChiefMessage(text: string, conversation = "chief"): Promise<ChiefMessage> {
+  const res = await fetchWithTimeout(`${BASE}/api/chief/messages`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversation_id: conversation, text }),
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(body.error || "send failed");
+  }
+  return res.json();
+}
+
+export async function retryChiefMessage(messageId: string): Promise<ChiefMessage> {
+  const res = await fetchWithTimeout(`${BASE}/api/chief/messages/${encodeURIComponent(messageId)}/retry`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: "{}",
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({ error: res.statusText }));
+    throw new Error(body.error || "retry failed");
+  }
+  return res.json();
+}
+
+/** Subscribe to chief refresh hints. Returns an unsubscribe function.
+ *  The stream carries no data, only "re-read the store". Every `connected`
+ *  frame (first connect and every EventSource auto-reconnect) also triggers
+ *  a re-read, because updates published while disconnected are not replayed. */
+export function subscribeChiefEvents(onChange: () => void): () => void {
+  const es = new EventSource(`${BASE}/api/chief/events`);
+  es.onmessage = (e) => {
+    try {
+      const ev = JSON.parse(e.data);
+      if (ev.type === "chief_updated" || ev.type === "connected") onChange();
+    } catch { /* ignore */ }
+  };
+  return () => es.close();
 }

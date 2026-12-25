@@ -1,6 +1,7 @@
-// safeMarkdown.tsx — minimal markdown → React elements for agent replies.
+// safeMarkdown.tsx — minimal markdown → React elements for chief replies.
 //
-// WHY no library and no innerHTML: agent replies are untrusted. This renderer only ever creates React
+// WHY no library and no innerHTML: chief replies arrive over the public
+// bridge, so they are untrusted. This renderer only ever creates React
 // elements from text, so any HTML in a reply shows as literal text. Links
 // are kept only for http(s) and open in a new tab with noopener.
 //
@@ -20,7 +21,7 @@ function safeHref(href: string): string | null {
   }
 }
 
-// Inline parsing is a single left-to-right scan, not a regex: agent replies
+// Inline parsing is a single left-to-right scan, not a regex: chief replies
 // are untrusted, and backtracking regexes over unmatched brackets are
 // quadratic. Each opener looks for its closer within MAX_SPAN characters
 // (an unclosed opener costs at most MAX_SPAN), and nested emphasis is

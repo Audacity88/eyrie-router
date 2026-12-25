@@ -289,7 +289,7 @@ func (s *Server) handleDecideApproval(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusConflict, map[string]string{"error": "approval no longer live"})
 		return
 	}
-	record, err := s.approvals.store.DecideNative(r.Context(), id, body.Decision, "operator (eyrie web; account confirmed)", approvals.ViaLocalUI)
+	record, err := s.approvals.store.DecideNative(r.Context(), id, body.Decision, "dan (eyrie web; account confirmed)", approvals.ViaLocalUI)
 	switch {
 	case errors.Is(err, approvals.ErrOptionNotOffered):
 		writeJSON(w, 400, map[string]string{"error": "decision not offered"})
@@ -345,7 +345,7 @@ func (s *Server) handleDecideDetachedApproval(w http.ResponseWriter, r *http.Req
 	}
 	// The store atomically rejects a competing decision or expiry while the
 	// account prompt was open. Only the requesting bot can consume and apply.
-	record, err := s.approvals.store.Decide(r.Context(), current.ID, approve, projectstate.OperatorDecider, approvals.ViaLocalUI)
+	record, err := s.approvals.store.Decide(r.Context(), current.ID, approve, projectstate.DanDecider, approvals.ViaLocalUI)
 	switch {
 	case errors.Is(err, approvals.ErrNotFound):
 		writeJSON(w, 404, map[string]string{"error": "approval not found"})

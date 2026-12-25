@@ -61,7 +61,7 @@ type PendingStore struct {
 	mu      sync.Mutex
 	actions map[string]*PendingAction
 	ttl     time.Duration
-	// always holds tool names Operator chose "always approve" for. Memory only:
+	// always holds tool names Dan chose "always approve" for. Memory only:
 	// an Eyrie restart clears it, the same lifetime as pending actions.
 	always map[string]bool
 }

@@ -43,7 +43,7 @@ func newStateApprovalFixture(t *testing.T) *stateApprovalFixture {
 		}
 	}
 	for _, project := range []string{"project", "other"} {
-		if _, err := f.state.CreateProject(context.Background(), project, project, projectstate.OperatorDecider); err != nil {
+		if _, err := f.state.CreateProject(context.Background(), project, project, projectstate.DanDecider); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -151,7 +151,7 @@ func TestStateApprovalListedInInbox(t *testing.T) {
 	}
 }
 
-func TestStateApprovalDecideRecordsOperatorDecider(t *testing.T) {
+func TestStateApprovalDecideRecordsDanDecider(t *testing.T) {
 	for _, kind := range []string{"owners", "decided"} {
 		t.Run(kind, func(t *testing.T) {
 			f := newStateApprovalFixture(t)
@@ -166,7 +166,7 @@ func TestStateApprovalDecideRecordsOperatorDecider(t *testing.T) {
 				t.Fatalf("decide: %d %s", w.Code, w.Body)
 			}
 			got, err := f.s.approvals.store.Get(context.Background(), r.ID)
-			if err != nil || got.DecidedBy != "operator" || got.DecidedVia != approvals.ViaLocalUI || got.State != approvals.Approved || got.ConsumerRef != "" {
+			if err != nil || got.DecidedBy != "dan" || got.DecidedVia != approvals.ViaLocalUI || got.State != approvals.Approved || got.ConsumerRef != "" {
 				t.Fatalf("decision: %+v %v", got, err)
 			}
 			for _, text := range []string{r.Action, r.Project, r.Target, r.Summary, r.ID} {
@@ -190,7 +190,7 @@ func TestStateApprovalDecideRecordsOperatorDecider(t *testing.T) {
 				if kind == "owners" && section.Name == "owners" && strings.Contains(section.Body, "- state: bob") {
 					rendered = true
 				}
-				if kind == "decided" && section.Name == "decisions" && strings.Contains(section.Body, "decided by operator") {
+				if kind == "decided" && section.Name == "decisions" && strings.Contains(section.Body, "decided by dan") {
 					rendered = true
 				}
 			}
@@ -301,7 +301,7 @@ func TestStateApprovalCompetingDecisionDuringConfirmation(t *testing.T) {
 	f := newStateApprovalFixture(t)
 	r, apply := f.request(t, "owners")
 	f.s.approvals.confirm = func(ctx context.Context, _ string) error {
-		_, err := f.s.approvals.store.Decide(ctx, r.ID, false, projectstate.OperatorDecider, approvals.ViaLocalUI)
+		_, err := f.s.approvals.store.Decide(ctx, r.ID, false, projectstate.DanDecider, approvals.ViaLocalUI)
 		return err
 	}
 	if w := f.decide("project", r.ID, "approve"); w.Code != 409 {
@@ -321,7 +321,7 @@ func TestStateApprovalEndedDuringClassification409(t *testing.T) {
 			// before its native-options classification check.
 			if ended == "expired" {
 				f.now.Store(current.ExpiresAt.UnixNano())
-			} else if _, err := f.s.approvals.store.Decide(context.Background(), current.ID, false, projectstate.OperatorDecider, approvals.ViaLocalUI); err != nil {
+			} else if _, err := f.s.approvals.store.Decide(context.Background(), current.ID, false, projectstate.DanDecider, approvals.ViaLocalUI); err != nil {
 				t.Fatal(err)
 			}
 			f.s.approvals.confirm = func(context.Context, string) error { t.Error("ended request reached confirmation"); return nil }
@@ -490,7 +490,7 @@ func TestRuntimeApprovalUnchanged(t *testing.T) {
 		t.Fatal("runtime stalled")
 	}
 	r, err := s.approvals.store.Get(context.Background(), p.Record.ID)
-	if err != nil || r.DecidedBy != "operator (eyrie web; account confirmed)" || r.State != approvals.Consumed {
+	if err != nil || r.DecidedBy != "dan (eyrie web; account confirmed)" || r.State != approvals.Consumed {
 		t.Fatalf("runtime record: %+v %v", r, err)
 	}
 	if w := decideFixture(s, "project", p.Record.ID, "approve", "http://localhost:7200", "127.0.0.1:1"); w.Code != 409 || !strings.Contains(w.Body.String(), "approval no longer live") {

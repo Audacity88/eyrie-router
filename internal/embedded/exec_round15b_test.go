@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// Round 15 fix cycle 1 (review finding, by class): a program is
+// Round 15 fix cycle 1 (Astra on d250df1 #1, by class): a program is
 // classified by its name and by that name without a trailing version, and
 // by what it resolves to, so a versioned interpreter (tclsh8.5) is not a
 // plain program. Text editors, which read piped data as commands, are

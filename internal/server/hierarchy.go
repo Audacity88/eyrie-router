@@ -40,13 +40,13 @@ func builtInCommander() *CommanderInfo {
 // HierarchyTree is the full tree response: commander → projects → agents.
 type HierarchyTree struct {
 	Commander *CommanderInfo `json:"commander,omitempty"`
-	Projects  []ProjectTree  `json:"projects"`
+	Projects    []ProjectTree    `json:"projects"`
 }
 
 type ProjectTree struct {
-	Project project.Project     `json:"project"`
+	Project      project.Project     `json:"project"`
 	Captain *instance.Instance  `json:"captain,omitempty"`
-	Talons  []instance.Instance `json:"talons"`
+	Talons       []instance.Instance `json:"talons"`
 }
 
 func (s *Server) handleGetHierarchy(w http.ResponseWriter, r *http.Request) {
@@ -76,8 +76,8 @@ func (s *Server) handleGetHierarchy(w http.ResponseWriter, r *http.Request) {
 	var trees []ProjectTree
 	for _, p := range projects {
 		tree := ProjectTree{
-			Project: p,
-			Talons:  []instance.Instance{},
+			Project:    p,
+			Talons: []instance.Instance{},
 		}
 		if p.OrchestratorID != "" {
 			tree.Captain = resolveCaptainInstance(&p, instByID)
@@ -95,7 +95,7 @@ func (s *Server) handleGetHierarchy(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusOK, HierarchyTree{
 		Commander: commander,
-		Projects:  trees,
+		Projects:    trees,
 	})
 }
 
@@ -106,6 +106,7 @@ func (s *Server) handleGetHierarchy(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleGetCommander(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"commander": builtInCommander()})
 }
+
 
 // handleBriefCaptain sends a project-scoped briefing to a captain agent.
 // POST /api/projects/{id}/captain/brief
@@ -309,3 +310,4 @@ func composeCaptainBriefing(proj *project.Project) string {
 	}
 	return text
 }
+

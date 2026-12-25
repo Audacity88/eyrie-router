@@ -409,7 +409,7 @@ func frameworkBinaryExists(framework string) bool {
 		return true // in-process, no binary needed
 	case adapter.FrameworkCodex:
 		// v0 spike: EYRIE_CODEX_BINARY names a wrapper (e.g. ssh to the
-		// remote machine's codex) when no local codex is installed.
+		// Mac mini's codex) when no local codex is installed.
 		if v := os.Getenv("EYRIE_CODEX_BINARY"); v != "" {
 			_, err := os.Stat(v)
 			return err == nil

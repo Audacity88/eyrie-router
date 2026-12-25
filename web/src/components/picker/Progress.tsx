@@ -19,13 +19,13 @@ function call(
 
 function classifierLabel(res: PickerResponse | null) {
   const c = res?.meta.classifier ?? "";
-  if (c.startsWith("jev:")) return { name: "Jev", version: c.slice(4) };
+  if (c.startsWith("fast-scorer:")) return { name: "Fast Scorer", version: c.slice(12) };
   if (c.startsWith("llm:"))
     return {
       name: c.includes("haiku") ? "Claude Haiku" : c.slice(4),
       version: "",
     };
-  return { name: "Jev", version: "" };
+  return { name: "Fast Scorer", version: "" };
 }
 
 function Step({
@@ -55,7 +55,7 @@ function Step({
 
 /**
  * What the picker is doing, step by step, with the real model calls:
- * the options considered, Jev reading and scoring, then the ranker
+ * the options considered, fast scorer reading and scoring, then the ranker
  * writing the reasons. Stays on the page after the answer as a record.
  */
 export function Progress({
@@ -101,7 +101,7 @@ export function Progress({
   const nOffs = src?.meta.candidates ?? options.offerings;
   const shownModels = options.models.slice(0, 14);
   const more = options.models.length - shownModels.length;
-  const jevDone = !!quick || (!!full && !loading);
+  const fastDone = !!quick || (!!full && !loading);
   const fullDone = !!full && !loading;
 
   return (
@@ -123,7 +123,7 @@ export function Progress({
           {more > 0 && <span className="opt more">+{more} more</span>}
         </div>
       </Step>
-      <Step state={jevDone || cls ? "done" : "run"}>
+      <Step state={fastDone || cls ? "done" : "run"}>
         <b className="brand">{clsName}</b>
         {clsVer && <span className="ver">{clsVer}</span>} reads the task
         {src && src.read_as.types.length > 0 && (
@@ -138,7 +138,7 @@ export function Progress({
         {cls && <span className="t"> · {secs(cls.latency_ms)}</span>}
       </Step>
       <Step state={quick ? "done" : fullDone ? "skip" : "run"}>
-        <b className="brand">Jev</b> scores the {nModels} models for fit
+        <b className="brand">Fast Scorer</b> scores the {nModels} models for fit
         {prev ? (
           <span className="t">
             {" "}

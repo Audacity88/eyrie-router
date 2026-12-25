@@ -131,7 +131,7 @@ func TestWorkApprovalRecoveryRechecksProjectOwners(t *testing.T) {
 			peer := workPeerGuard(t, f.g)
 			setOwners(t, peer, target, "runner")
 			// The same role in another project must not authorize recovery.
-			if _, err := peer.store.CreateProject(ctx, "foreign", "Foreign", "operator"); err != nil {
+			if _, err := peer.store.CreateProject(ctx, "foreign", "Foreign", "dan"); err != nil {
 				t.Fatal(err)
 			}
 			if _, err := peer.store.db.Exec(`INSERT INTO owners VALUES ('foreign',?,'reviewer')`, target); err != nil {

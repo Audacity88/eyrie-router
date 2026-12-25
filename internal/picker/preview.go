@@ -10,11 +10,11 @@ import (
 	"time"
 )
 
-// Preview is the fast first answer (about 2-3 s): Jev scores each model's
+// Preview is the fast first answer (about 2-3 s): FastScorer scores each model's
 // fit for the task from the same evidence the ranker sees, and code scores
 // price, speed and privacy from the catalog, gateway usage and local
 // measurements. No reasons and no evidence labels: the page shows it as a
-// quick estimate until Recommend's full answer arrives (Operator, 2026-10-07).
+// quick estimate until Recommend's full answer arrives (Dan, 2026-10-07).
 func (e *Engine) Preview(ctx context.Context, req Request) (*Response, error) {
 	var snap obsSnapshot
 	resp, err := e.preview(ctx, req, &snap)
@@ -26,7 +26,7 @@ func (e *Engine) Preview(ctx context.Context, req Request) (*Response, error) {
 
 func (e *Engine) preview(ctx context.Context, req Request, snap *obsSnapshot) (*Response, error) {
 	t0 := time.Now()
-	if e.Jev == nil {
+	if e.FastScorer == nil {
 		return nil, &PreviewUnavailableError{}
 	}
 	if err := ValidateRequest(&req); err != nil {
@@ -57,7 +57,7 @@ func (e *Engine) preview(ctx context.Context, req Request, snap *obsSnapshot) (*
 		resp.Rankings[p] = []Pick{}
 	}
 	resp.Meta.CatalogUpdated = cat.Updated
-	resp.Meta.Model = "jev:" + jevModel + " (quick estimate)"
+	resp.Meta.Model = "fast-scorer:" + defaultFastScorerModel + " (quick estimate)"
 	resp.Meta.Classifier = clsName
 	resp.Meta.Calls = append(resp.Meta.Calls, calls...)
 	resp.Meta.Preview = true
@@ -95,11 +95,11 @@ func (e *Engine) preview(ctx context.Context, req Request, snap *obsSnapshot) (*
 
 	resp.Meta.Candidates = len(survivors)
 	resp.Meta.CandidateModels = len(reps)
-	quality, st, err := e.jevQuality(ctx, req, types, reps, sel)
+	quality, st, err := e.fastScorerQuality(ctx, req, types, reps, sel)
 	resp.Meta.Calls = append(resp.Meta.Calls, st)
 	if err != nil {
 		e.finish(resp, t0, sel.used)
-		return nil, fmt.Errorf("jev scoring: %w", err)
+		return nil, fmt.Errorf("fast-scorer scoring: %w", err)
 	}
 	var cands []Pick
 	for _, o := range reps {
@@ -173,9 +173,9 @@ func representatives(offs []Offering, req Request, types []string) []Offering {
 	return out
 }
 
-// jevQuality asks Jev, in one call, how well each model fits the task.
+// fastScorerQuality asks FastScorer, in one call, how well each model fits the task.
 // The state carries the task and a compact evidence digest per model.
-func (e *Engine) jevQuality(ctx context.Context, req Request, types []string, reps []Offering, sel selection) (map[string]int, CallStat, error) {
+func (e *Engine) fastScorerQuality(ctx context.Context, req Request, types []string, reps []Offering, sel selection) (map[string]int, CallStat, error) {
 	task := req.Task
 	if task == "" && req.FullPrompt != nil {
 		task = clip(*req.FullPrompt, 1500)
@@ -217,7 +217,7 @@ func (e *Engine) jevQuality(ctx context.Context, req Request, types []string, re
 		}
 	}
 	state := map[string]any{"task": task, "task_types": strings.Join(types, ", "), "team_evidence": evidence}
-	ans, st, err := e.Jev.Ask(ctx, state, qs)
+	ans, st, err := e.FastScorer.Ask(ctx, state, qs)
 	st.Purpose = "preview"
 	if err != nil {
 		return nil, st, err
@@ -228,11 +228,11 @@ func (e *Engine) jevQuality(ctx context.Context, req Request, types []string, re
 		if !ok || a.Score == nil {
 			continue
 		}
-		// Jev's 0-4 expected score -> 1-5 dots.
+		// FastScorer's 0-4 expected score -> 1-5 dots.
 		out[id] = int(math.Max(1, math.Min(5, math.Round(*a.Score+1))))
 	}
 	if len(out) == 0 {
-		return nil, st, errors.New("jev returned no scores")
+		return nil, st, errors.New("fast-scorer returned no scores")
 	}
 	return out, st, nil
 }
@@ -243,7 +243,7 @@ func hostOf(o Offering) string {
 	case "", "laptop":
 		return "this laptop"
 	case "mini":
-		return "the remote machine"
+		return "the local worker"
 	}
 	return h
 }

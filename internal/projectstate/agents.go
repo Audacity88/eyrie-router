@@ -129,10 +129,10 @@ func validateAgentID(id string) error {
 	if !alnum(id[0]) || !alnum(id[len(id)-1]) {
 		return ErrBadID
 	}
-	// Reserve components as well as prefixes, including the probe's rt:operator.
+	// Reserve components as well as prefixes, including the probe's rt:dan.
 	for _, part := range strings.FieldsFunc(strings.ToLower(id), func(r rune) bool { return strings.ContainsRune(".-_:", r) }) {
 		switch part {
-		case "operator", "eyrie", "system", "admin", "root", "chief":
+		case "dan", "eyrie", "system", "admin", "root", "chief":
 			return ErrReservedID
 		}
 	}

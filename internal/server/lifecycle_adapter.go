@@ -179,7 +179,7 @@ func discoveredLifecycle(ctx context.Context, ar discovery.AgentResult, action m
 	d := ar.Agent
 	if d.Framework == adapter.FrameworkZeroClaw && !discovery.ManagedInstance(d) {
 		path := discovery.CanonicalConfigPath(d.ConfigPath)
-		isDefault := path == discovery.CanonicalConfigPath(config.ExpandHome("~/.zeroclaw/config.toml"))
+		isDefault := path == discovery.CanonicalConfigPath(config.ExpandHome("~/.config/zeroclaw/config.toml"))
 		return manager.ExecuteDiscoveredZeroClaw(ctx, path, isDefault, ar.Alive, action, env)
 	}
 	return manager.ExecuteWithConfigEnv(ctx, d.Framework, d.ConfigPath, action, env)

@@ -23,7 +23,7 @@ func IsPendingStateApproval(ctx context.Context, store *approvals.Store, record 
 	// tentative expiry updates. Do not replace the empty choice with a valid
 	// native option: that would turn this classification probe into a decision.
 	_, err := callApproval(ctx, func(ctx context.Context) (approvals.Request, error) {
-		return store.DecideNative(ctx, record.ID, "", OperatorDecider, approvals.ViaLocalUI)
+		return store.DecideNative(ctx, record.ID, "", DanDecider, approvals.ViaLocalUI)
 	})
 	switch {
 	case errors.Is(err, sql.ErrNoRows):

@@ -12,12 +12,12 @@ import (
 	"github.com/Audacity88/eyrie-router/internal/config"
 )
 
-// PK-DL: the demo picker gets local offerings from the inventory hook
+// picker: the demo picker gets local offerings from the inventory hook
 // (Engine.Local), and the ranker sees where each runs, whether it's
 // installed and healthy, and its speed, quant and fit. Fixtures only.
 
 const localInventoryFixture = `[
- {"id":"local.coder:30b@mlx.mini","model":{"id":"coder-30b","name":"Coder 30B","maker":"m","aliases":["coder:30b"]},"harness":{"id":"mlx","name":"OpenAI-compatible server (model-route coding)","kind":"local-runtime"},"surface":"local",
+ {"id":"local.coder:30b@mlx.mini","model":{"id":"coder-30b","name":"Coder 30B","maker":"m","aliases":["coder:30b"]},"harness":{"id":"mlx","name":"OpenAI-compatible server (local-route coding)","kind":"local-runtime"},"surface":"local",
   "access":{"api":false,"local":{"installed":true,"host":"mini","health":"healthy","served_quant":"mlx-8bit","speed":{"tok_s":41,"basis":"measured"},"fit":{"fit_level":"Perfect","memory_required_gb":32,"score_components":{"quality":80,"speed":70,"fit":90,"context":60}}}},
   "limits":{},"capabilities":["tools"],"privacy":"local","sources":[],"updated":"x"},
  {"id":"local.chatty:8b@ollama","model":{"id":"chatty-8b","name":"Chatty 8B","maker":"m","aliases":["chatty:8b"]},"harness":{"id":"ollama","name":"Ollama","kind":"local-runtime"},"surface":"local",
@@ -66,7 +66,7 @@ func TestLocalOfferingsReachTheRanker(t *testing.T) {
 	if p == "" {
 		t.Fatal("no rank prompt")
 	}
-	for _, want := range []string{"local.coder:30b@mlx.mini", "remote machine", "health=healthy", "served quant=mlx-8bit", "speed 41 tok/s", "fit=Perfect", "quality 80"} {
+	for _, want := range []string{"local.coder:30b@mlx.mini", "local worker", "health=healthy", "served quant=mlx-8bit", "speed 41 tok/s", "fit=Perfect", "quality 80"} {
 		if !strings.Contains(p, want) {
 			t.Errorf("rank prompt lacks %q", want)
 		}
@@ -164,7 +164,7 @@ func candidate(id string, score int, tools bool) string {
 const installedChatty = `{"id":"local.chatty:8b@ollama","model":{"id":"chatty-8b","name":"Chatty 8B","maker":"m"},"harness":{"id":"ollama","name":"Ollama","kind":"local-runtime"},"surface":"local",
   "access":{"api":false,"local":{"installed":true,"host":"laptop","health":"healthy"}},"limits":{},"capabilities":[],"privacy":"local","sources":[],"updated":"x"}`
 
-// PK-DL review (Codex #364): the per-host cap must not be spent on
+// picker review (Codex #364): the per-host cap must not be spent on
 // candidates the task filter later drops. Three higher-scoring tool-less
 // suggestions used to fill the laptop's quota, so the tool-capable one was
 // gone before the coding filter ran.
@@ -216,7 +216,7 @@ func TestLocalCandidateCapStillApplies(t *testing.T) {
 	}
 }
 
-// PK-DL review (Codex #387): request filters (here Request.Models) must
+// picker review (Codex #387): request filters (here Request.Models) must
 // also run before the cap. Four tool-capable laptop suggestions scored
 // 90/70/40/10; the request allows only the score-10 one plus cloud opus.
 // The three excluded ones used to fill the quota, so the allowed local
@@ -264,11 +264,11 @@ func TestSelectedLocalModelSurvivesOverCapPreview(t *testing.T) {
 		for k := range body.Questions {
 			ans[k] = map[string]any{"type": "score", "score": 3.0}
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"model": jevModel, "answers": ans})
+		_ = json.NewEncoder(w).Encode(map[string]any{"model": defaultFastScorerModel, "answers": ans})
 	}))
 	defer srv.Close()
 	e, _, _ := localEngine(t, "coding.spec")
-	e.Jev = &JevClient{URL: srv.URL, Key: "k", client: srv.Client()}
+	e.FastScorer = &FastScorerClient{URL: srv.URL, Key: "k", client: srv.Client()}
 	inv := selectedOverCapInventory()
 	e.Local = func(context.Context, string, bool) ([]byte, error) { return []byte(inv), nil }
 	resp, err := e.Preview(context.Background(), Request{Task: "Refactor this Go package", Priority: "quality", Models: []string{"local.tool-10@mlx.laptop", "opus"}})
@@ -301,11 +301,11 @@ func TestLocalCandidateCapStillAppliesPreview(t *testing.T) {
 		for k := range body.Questions {
 			ans[k] = map[string]any{"type": "score", "score": 3.0}
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"model": jevModel, "answers": ans})
+		_ = json.NewEncoder(w).Encode(map[string]any{"model": defaultFastScorerModel, "answers": ans})
 	}))
 	defer srv.Close()
 	e, _, _ := localEngine(t, "coding.spec")
-	e.Jev = &JevClient{URL: srv.URL, Key: "k", client: srv.Client()}
+	e.FastScorer = &FastScorerClient{URL: srv.URL, Key: "k", client: srv.Client()}
 	inv := selectedOverCapInventory()
 	e.Local = func(context.Context, string, bool) ([]byte, error) { return []byte(inv), nil }
 	resp, err := e.Preview(context.Background(), Request{Task: "Refactor this Go package", Priority: "quality"})

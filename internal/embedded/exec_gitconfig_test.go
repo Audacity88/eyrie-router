@@ -78,7 +78,7 @@ func TestGitConfigParserMatchesGit(t *testing.T) {
 		"# only comment\n; another\n[core]\n\tbare\n\tfsmonitor = \"x; y #\" # z\n",
 		"[core]\n\thooksPath = a\"b c\"d e  \n[core]hooksPath = second\n",
 		"[a]\n\tk = \"one\" two \"three\"\n\tk2 = x\\\n  y\n",
-		// review finding: git accepts a leading UTF-8 BOM.
+		// Astra 693fb64 #4: git accepts a leading UTF-8 BOM.
 		"\xef\xbb\xbf[core]\n\thooksPath = h\n",
 		"\xef\xbb\xbf[core]\r\n\thooksPath = crlf\r\n",
 		"[a]\n\tk = \"\" x\n\tk2 = \\\n",

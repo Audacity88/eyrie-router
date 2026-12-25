@@ -179,7 +179,7 @@ var (
 	outcomeBases  = []string{"explicit", "inferred", "none"}
 	visibilities  = []string{"private", "team", "public"}
 	setupRoles    = []string{"solo", "planner", "worker", "judge", "reviewer"}
-	sourceSystems = []string{"external", "zeroclaw-ledger", "zeroclaw-acp", "codex-sessions", "claude-code", "web", "manual"}
+	sourceSystems = []string{"nessie", "zeroclaw-ledger", "zeroclaw-acp", "codex-sessions", "claude-code", "web", "manual"}
 )
 
 // parseObservation decodes one line and checks the fields the core relies

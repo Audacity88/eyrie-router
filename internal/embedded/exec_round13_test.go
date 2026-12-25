@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-// Round 13 (review finding, by class): every program-valued setting,
+// Round 13 (Astra e9109a9 #2, by class): every program-valued setting,
 // whatever its syntax, reaches checkProgram, so the shell and wrapper ban
 // holds for all of them. The test enumerates the key table itself, so a
 // key added there is covered without editing this test.
@@ -146,7 +146,7 @@ func TestExecProgramResolvingToShellRefused(t *testing.T) {
 	})
 }
 
-// Fix 1 (review finding, by class): the sandbox protects paths, so any
+// Fix 1 (Astra e9109a9 #1, by class): the sandbox protects paths, so any
 // workspace entry that is a second name for a file (a hard link) or that
 // reaches outside by itself (a device node, socket or FIFO) refuses exec,
 // whether or not git uses it.

@@ -1,0 +1,18 @@
+{
+  "task_id": "demo-task-1",
+  "request_id": "req-demo-1",
+  "title": "Synthetic demo: implement a feature from a written spec",
+  "fixture": true,
+  "sources": [
+    {"task_id": "demo-task-1", "ref": "nessie:11111111-1111-4111-8111-111111111111", "kind": "run_trace", "agents": ["planner-agent"], "harness": "claude-code", "state": "ingested", "visibility": "team", "note": "planner"},
+    {"task_id": "demo-task-1", "ref": "nessie:22222222-2222-4222-8222-222222222222", "kind": "run_trace", "agents": ["worker-agent"], "harness": "codex", "state": "ingested", "visibility": "team", "note": "worker"},
+    {"task_id": "demo-task-1", "ref": "NESSIE:22222222-2222-4222-8222-222222222222", "kind": "run_trace", "agents": ["reviewer-agent"], "harness": "codex", "state": "ingested", "visibility": "team", "note": "same session, second agent"},
+    {"task_id": "demo-task-1", "ref": "nessie:33333333-3333-4333-8333-333333333333", "kind": "run_trace", "agents": ["cursor-agent"], "harness": "cursor", "state": "pending", "visibility": "team", "note": "not synced yet"},
+    {"task_id": "demo-task-1", "ref": "nessie:44444444-4444-4444-8444-444444444444", "kind": "run_trace", "agents": ["zeroclaw-agent"], "harness": "zeroclaw", "state": "ingested", "visibility": "team", "note": "harness Nessie does not ingest"},
+    {"task_id": "demo-task-1", "ref": "nessie:55555555-5555-4555-8555-555555555555", "kind": "run_trace", "agents": ["dan-own"], "harness": "claude-code", "state": "ingested", "visibility": "private", "note": "owner private session"},
+    {"task_id": "demo-task-1", "ref": "nessie:66666666-6666-4666-8666-666666666666#2", "kind": "evidence", "agents": [], "state": "ingested", "visibility": "team", "note": "cited team note"},
+    {"task_id": "demo-task-1", "ref": "nessie:77777777-7777-4777-8777-777777777777", "kind": "evidence", "agents": [], "state": "denied", "visibility": "team", "note": "owner has not shared it"},
+    {"task_id": "other-task", "ref": "nessie:88888888-8888-4888-8888-888888888888", "kind": "run_trace", "agents": ["stray"], "harness": "codex", "state": "ingested", "visibility": "team"},
+    {"task_id": "demo-task-1", "ref": "zeroclaw-acp:local-session-9", "kind": "run_trace", "agents": ["zc"], "harness": "zeroclaw", "state": "ingested", "visibility": "team"}
+  ]
+}

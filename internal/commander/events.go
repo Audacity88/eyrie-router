@@ -40,7 +40,7 @@ const (
 	EventConfirmRequired = "confirm_required"
 
 	// EventAutoApproved: a Confirm-tier tool ran without a prompt because
-	// Operator chose "always approve" for it. Field: {"type": "auto_approved",
+	// Dan chose "always approve" for it. Field: {"type": "auto_approved",
 	// "id": "<tool_call_id>", "tool": "...", "summary": "..."}
 	EventAutoApproved = "auto_approved"
 )

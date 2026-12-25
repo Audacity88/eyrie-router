@@ -323,7 +323,7 @@ func localNote(o Offering) string {
 	case strings.HasPrefix(host, "profile:"):
 		parts = append(parts, "scored for hardware profile "+strings.TrimPrefix(host, "profile:"))
 	default:
-		parts = append(parts, "runs on "+host+" (the user's remote machine) over the local network: data leaves the laptop but stays on the user's own machines")
+		parts = append(parts, "runs on "+host+" (the user's local worker) over the local network: data leaves the laptop but stays on the user's own machines")
 	}
 	if inst, ok := l["installed"].(bool); ok {
 		if inst {
@@ -368,8 +368,8 @@ func localNote(o Offering) string {
 	return strings.Join(parts, ", ")
 }
 
-// localHarnessName turns "OpenAI-compatible server (model-route coding)"
-// into "local server on the remote machine (model-route coding)": the page shows
+// localHarnessName turns "OpenAI-compatible server (local-route coding)"
+// into "local server on the local worker (local-route coding)": the page shows
 // "<model> in <harness>", and where it runs is what a person needs.
 func localHarnessName(o Offering) string {
 	name := strings.Replace(o.Harness.Name, "OpenAI-compatible server", "local server", 1)
@@ -382,7 +382,7 @@ func localHarnessName(o Offering) string {
 	case "", "laptop", "localhost", "this":
 		where = "this laptop"
 	case "mini":
-		where = "the remote machine"
+		where = "the local worker"
 	default:
 		where = host
 	}

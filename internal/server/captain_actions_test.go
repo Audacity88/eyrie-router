@@ -146,7 +146,7 @@ func TestCaptainActionPreviewAndConcurrentDuplicateReceipt(t *testing.T) {
 		wg.Go(func() {
 			w := f.dispatch(v)
 			var receipt captainActionView
-			if w.Code != 200 || json.Unmarshal(w.Body.Bytes(), &receipt) != nil || receipt.ReceiptID != v.ApprovalID || receipt.Outcome != "delivered" || receipt.ApprovalState != approvals.Consumed || receipt.DecidedBy != "Operator" {
+			if w.Code != 200 || json.Unmarshal(w.Body.Bytes(), &receipt) != nil || receipt.ReceiptID != v.ApprovalID || receipt.Outcome != "delivered" || receipt.ApprovalState != approvals.Consumed || receipt.DecidedBy != "Dan" {
 				t.Errorf("duplicate receipt: %d %s", w.Code, w.Body.String())
 			}
 		})
@@ -166,7 +166,7 @@ func TestCaptainActionPreviewAndConcurrentDuplicateReceipt(t *testing.T) {
 		t.Fatalf("approval replay: %v", err)
 	}
 	status := captainRequest(f.s, "GET", f.base(), nil)
-	for _, want := range []string{`"actor":"eyrie"`, `"approval_state":"consumed"`, `"decided_by":"Operator"`, `"outcome":"delivered"`, `"receipt_id":"` + v.ApprovalID + `"`} {
+	for _, want := range []string{`"actor":"eyrie"`, `"approval_state":"consumed"`, `"decided_by":"Dan"`, `"outcome":"delivered"`, `"receipt_id":"` + v.ApprovalID + `"`} {
 		if !strings.Contains(status.Body.String(), want) {
 			t.Errorf("status missing %s: %s", want, status.Body.String())
 		}
@@ -238,7 +238,7 @@ func TestCaptainActionRefusesPendingDeniedExpiredAndChangedBindings(t *testing.T
 				if err != nil {
 					t.Fatal(err)
 				}
-				if _, err := f.store.Decide(context.Background(), row.Request.ID, true, "Operator", approvals.ViaLocalUI); err != nil {
+				if _, err := f.store.Decide(context.Background(), row.Request.ID, true, "Dan", approvals.ViaLocalUI); err != nil {
 					t.Fatal(err)
 				}
 				v.ApprovalID = row.Request.ID
@@ -259,7 +259,7 @@ func TestCaptainActionRefusesPendingDeniedExpiredAndChangedBindings(t *testing.T
 func TestCaptainActionDecisionChannelsAndLocalGuards(t *testing.T) {
 	f := newCaptainFixture(t)
 	v := f.draft(t, "request-1")
-	for _, via := range []string{"chat", "agent", "reply", "commander", ""} {
+	for _, via := range []string{"chat", "chief", "reply", "commander", ""} {
 		if w := f.decide(v, "approve", via); w.Code != 403 {
 			t.Fatalf("via %q: %d", via, w.Code)
 		}

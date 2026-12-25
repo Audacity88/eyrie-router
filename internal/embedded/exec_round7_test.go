@@ -91,7 +91,7 @@ func r7ExpectRun(t *testing.T, ws, gitDir, command, marker string, refuse, refus
 	}
 }
 
-// review finding: a hook in a protected hooks directory may be a symlink
+// Astra 693fb64 #1: a hook in a protected hooks directory may be a symlink
 // whose target is an ordinary workspace file. The target must be read-only
 // in the sandbox, or exec refused.
 func TestExecSymlinkedHookTargetProtected(t *testing.T) {
@@ -143,7 +143,7 @@ func TestExecSymlinkedHookTargetProtected(t *testing.T) {
 	}
 }
 
-// review finding: a delegated path outside the workspace can lead into it
+// Astra 693fb64 #2: a delegated path outside the workspace can lead into it
 // through a symlink outside (which the command cannot change). It must be
 // resolved before deciding it is outside scope, and protected as the
 // workspace path it is.
@@ -199,7 +199,7 @@ func TestExecDelegatedAliasIntoWorkspaceProtected(t *testing.T) {
 	}
 }
 
-// review finding: the workspace is a subdirectory of a repository. Host
+// Astra 693fb64 #3: the workspace is a subdirectory of a repository. Host
 // git run inside it opens the enclosing repository, whose config can
 // delegate hooks or includes into the workspace, and whose own hooks can be
 // symlinks into it.
@@ -272,7 +272,7 @@ func TestExecEnclosingRepositoryProtected(t *testing.T) {
 	}
 }
 
-// review finding: git accepts a config file that starts with a UTF-8 BOM,
+// Astra 693fb64 #4: git accepts a config file that starts with a UTF-8 BOM,
 // so the first section must not be skipped; syntax the parser cannot read
 // refuses exec.
 func TestExecConfigBOMAndUnparsableFailClosed(t *testing.T) {

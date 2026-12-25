@@ -10,7 +10,6 @@ import (
 	"os"
 	"os/exec"
 	"path"
-	"path/filepath"
 	"sort"
 	"strconv"
 	"strings"
@@ -31,7 +30,7 @@ type Options struct {
 	// Limit caps llmfit discovery results per scoring machine (default 5,
 	// max 30). Curated candidates are not capped: every one that fits is
 	// returned, in data/picker/local-candidates.json order, because ranking
-	// belongs to the picker core (Operator, 2026-10-07). Negative = installed
+	// belongs to the picker core (Dan, 2026-10-07). Negative = installed
 	// models only (no candidates, no discovery).
 	Limit int
 	// MaxContext is llmfit's --max-context (tokens) for memory estimates.
@@ -47,7 +46,7 @@ type Options struct {
 type Source struct {
 	Run          Runner
 	Get          Getter
-	ModelRoute   string              // model-route helper path
+	ModelRoute   string              // local-route helper path
 	LLMFit       string              // llmfit on this machine
 	RemoteLLMFit string              // llmfit path on ssh hosts
 	Hosts        map[string]HostSpec // "mini", "laptop"
@@ -55,7 +54,7 @@ type Source struct {
 	// llmfit name). Everything else resolves from the route config,
 	// endpoint ids and llmfit's model list.
 	LLMFitNames map[string]string
-	// RouteConfig: model-route config path; "" = the path `model-route
+	// RouteConfig: local-route config path; "" = the path `local-route
 	// check` prints; "off" = do not read it ($EYRIE_PICKER_ROUTE_CONFIG).
 	RouteConfig    string
 	CandidatesPath string // "" = data/picker/local-candidates.json (see dataDir)
@@ -92,7 +91,7 @@ var DefaultLLMFitNames = map[string]string{
 	"devstral-small-2": "mistralai/Devstral-Small-2-24B-Instruct-2512",
 }
 
-// DefaultHosts: the laptop (this machine) and the remote machine. ProfileHint
+// DefaultHosts: the laptop (this machine) and the local worker. ProfileHint
 // matches the llmfit user profiles written 2026-10-07
 // (~/Library/Application Support/llmfit/hardware/apple-m5-pro-64gb.json,
 // apple-m2-16gb.json).
@@ -107,7 +106,6 @@ const DefaultMaxContext = 32768
 
 // NewSource returns a Source wired to the real binaries and network.
 func NewSource() *Source {
-	home, _ := os.UserHomeDir()
 	llmfit := "/opt/homebrew/bin/llmfit"
 	if p, err := exec.LookPath("llmfit"); err == nil {
 		llmfit = p
@@ -115,7 +113,7 @@ func NewSource() *Source {
 	return &Source{
 		Run:               ExecRunner{}.Run,
 		Get:               httpGet,
-		ModelRoute:        filepath.Join(home, ".local", "bin", "model-route"),
+		ModelRoute:        os.Getenv("EYRIE_LOCAL_ROUTE_BIN"),
 		LLMFit:            llmfit,
 		RemoteLLMFit:      "/opt/homebrew/bin/llmfit",
 		Hosts:             DefaultHosts,
@@ -233,7 +231,7 @@ func (s *Source) compute(ctx context.Context, opts Options) (*Report, error) {
 
 	t0 := s.Now()
 	routes, rw, routeErr := s.readRoutes(ctx)
-	stamp("model-route", t0)
+	stamp("local-route", t0)
 	r.Warnings = append(r.Warnings, rw...)
 	if routeErr != nil {
 		r.Warnings = append(r.Warnings, "installed models unknown: "+routeErr.Error())
@@ -261,7 +259,7 @@ func (s *Source) compute(ctx context.Context, opts Options) (*Report, error) {
 		fromEndpoint, err := s.endpointModels(ctx, rt)
 		stamp("endpoint "+rt.Name, t2)
 		if err != nil {
-			r.Warnings = append(r.Warnings, fmt.Sprintf("route %s: endpoint %s: %v (using model-route's list)", rt.Name, rt.ModelsURL(), err))
+			r.Warnings = append(r.Warnings, fmt.Sprintf("route %s: endpoint %s: %v (using local-route's list)", rt.Name, rt.ModelsURL(), err))
 		}
 		rt.Runtime, rt.RuntimeBasis = detectRuntime(rt, fromEndpoint)
 		scoreHosts[rt.Host()] = true
@@ -528,13 +526,13 @@ func (s *Source) installedOffering(im installedModel, lm llmfitModel, t scoreTar
 			ctxTokens = &v
 		}
 	}
-	notes := fmt.Sprintf("model-route route %q (%s mode) at %s", rt.Name, rt.Mode, rt.BaseURL())
+	notes := fmt.Sprintf("local-route route %q (%s mode) at %s", rt.Name, rt.Mode, rt.BaseURL())
 	var version *string
 	if rt.Version != "" {
 		v := rt.Version
 		version = &v
 	}
-	sources := []Source_{{URL: "model-route status", Retrieved: retrieved, Claim: "installed, host, health; price: local runtime, no per-token charge"}}
+	sources := []Source_{{URL: "local-route status", Retrieved: retrieved, Claim: "installed, host, health; price: local runtime, no per-token charge"}}
 	if lm != nil {
 		sources = append(sources, Source_{URL: "llmfit", Retrieved: retrieved, Claim: "fit"})
 	}
@@ -735,9 +733,9 @@ func makerFor(m servedModel) string {
 
 func runtimeFor(rt Route, m servedModel) (id, name string) {
 	if rt.Kind == "ollama" {
-		return "ollama", "Ollama (model-route " + rt.Name + ")"
+		return "ollama", "Ollama (local-route " + rt.Name + ")"
 	}
-	return "openai-compatible", "OpenAI-compatible server (model-route " + rt.Name + ")"
+	return "openai-compatible", "OpenAI-compatible server (local-route " + rt.Name + ")"
 }
 
 // capsFor maps runtime and llmfit capabilities onto the schema's enum.

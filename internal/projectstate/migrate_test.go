@@ -156,7 +156,7 @@ func assertCurrentStore(t *testing.T, s *Store) {
 	}
 }
 
-// Exercise each SPS-2 table and the existing approvals boundary on either a
+// Exercise each picker table and the existing approvals boundary on either a
 // fresh v2 store or a migrated v1 store. The caller supplies project creation.
 func exerciseV2Rights(t *testing.T, s *Store) {
 	t.Helper()
@@ -191,7 +191,7 @@ func exerciseV2Rights(t *testing.T, s *Store) {
 	}
 	approve(t, g, r)
 	decision, err = g.ApplyDecided(ctx, r.ID, "alice", "project", decision.ID)
-	if err != nil || decision.Status != "decided" || decision.DecidedBy != "operator" {
+	if err != nil || decision.Status != "decided" || decision.DecidedBy != "dan" {
 		t.Fatalf("decision after schema upgrade = %q, %v", decision.Status, err)
 	}
 	if err := s.RevokeAgent(ctx, "bob"); err != nil {
@@ -319,7 +319,7 @@ func TestOpenRefusesDamagedV1BeforeMigration(t *testing.T) {
 func TestOpenRefusesDamagedV2RightsSchema(t *testing.T) {
 	// The existing schemaObjects drop test covers every v2 table, index, and
 	// trigger. These cases also cover weakening and adding objects on each new
-	// table. SPS-2 has no explicit indexes or append-only tables of its own.
+	// table. picker has no explicit indexes or append-only tables of its own.
 	for _, table := range []string{"agents", "owners", "decisions"} {
 		for _, mutation := range []struct{ name, sql string }{
 			{"weakened", "CREATE TABLE weakened AS SELECT * FROM " + table + "; DROP TABLE " + table + "; ALTER TABLE weakened RENAME TO " + table},
@@ -507,7 +507,7 @@ func TestOpenV1MigrationWithWAL(t *testing.T) {
 						t.Fatal(err)
 					}
 				}
-				// Final SPS-1 lets SQLite rebuild derived SHM after a crash.
+				// Final picker lets SQLite rebuild derived SHM after a crash.
 				// DB, WAL, journal, and marker bytes must remain unchanged.
 				before := diskHashes(t, path)
 				if damage == "corrupt" {

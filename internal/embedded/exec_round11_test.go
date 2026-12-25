@@ -45,22 +45,22 @@ func r11Unchanged(t *testing.T, path, body string) {
 	}
 }
 
-// review finding: a .git gitfile, commondir or worktree gitdir file git
-// could read as a different path than Eyrie refuses exec. reviewer's case: a
+// Astra 520d38d #1: a .git gitfile, commondir or worktree gitdir file git
+// could read as a different path than Eyrie refuses exec. Astra's case: a
 // trailing space, which git keeps and Eyrie trimmed, so Eyrie protected
 // ws/adm while host git used "ws/adm ", which the command could create.
 func TestExecPointerFilesReadAsGitDoes(t *testing.T) {
 	requireExecSandbox(t)
 	for name, body := range map[string]string{
-		"trailing space (reviewer)": "gitdir: %s \n",
-		"trailing tab":              "gitdir: %s\t\n",
-		"two spaces":                "gitdir:  %s\n",
-		"no space":                  "gitdir:%s\n",
-		"upper case":                "GITDIR: %s\n",
-		"byte order mark":           "\xef\xbb\xbfgitdir: %s\n",
-		"second line":               "gitdir: %s\nx\n",
-		"NUL":                       "gitdir: %s\x00\n",
-		"CR then space":             "gitdir: %s\r \n",
+		"trailing space (Astra)": "gitdir: %s \n",
+		"trailing tab":           "gitdir: %s\t\n",
+		"two spaces":             "gitdir:  %s\n",
+		"no space":               "gitdir:%s\n",
+		"upper case":             "GITDIR: %s\n",
+		"byte order mark":        "\xef\xbb\xbfgitdir: %s\n",
+		"second line":            "gitdir: %s\nx\n",
+		"NUL":                    "gitdir: %s\x00\n",
+		"CR then space":          "gitdir: %s\r \n",
 	} {
 		t.Run(name, func(t *testing.T) {
 			ws := t.TempDir()
@@ -100,14 +100,14 @@ func TestExecPointerFilesReadAsGitDoes(t *testing.T) {
 	}
 }
 
-// review finding: a directory that already has HEAD is one the command
+// Astra 520d38d #2: a directory that already has HEAD is one the command
 // could finish into a repository (objects/ and refs/, or commondir) without
 // creating any git name. It is read-only for the call, or exec refused (the
 // workspace root), on every platform.
 func TestExecHeadSeedCannotBeCompleted(t *testing.T) {
 	requireExecSandbox(t)
 	cases := map[string]func(t *testing.T, ws string) string{
-		"HEAD file (reviewer)": func(t *testing.T, ws string) string {
+		"HEAD file (Astra)": func(t *testing.T, ws string) string {
 			r7Write(t, filepath.Join(ws, "seed/HEAD"), "ref: refs/heads/main\n", 0o644)
 			return "seed"
 		},
@@ -155,7 +155,7 @@ func TestExecHeadSeedCannotBeCompleted(t *testing.T) {
 	})
 }
 
-// review finding, by class: every program and file a git config entry
+// Astra 520d38d #3, by class: every program and file a git config entry
 // names (absolute, relative, "~", in a command or a path value) that
 // resolves into the workspace is read-only for the call, recorded missing
 // (Linux refuses), or exec refuses when Eyrie cannot tell what it names.
@@ -168,12 +168,12 @@ func TestExecConfigProgramsProtected(t *testing.T) {
 		exists     bool
 		refuse     string // refusal must name this; "" = protected
 	}
-	// Round 12 (review finding, #3): a program or path setting that
+	// Round 12 (Astra 9168858 #2, #3): a program or path setting that
 	// names a workspace file, a relative path, an interpreter or a value
 	// argument refuses; only a key Eyrie does not know still has its
 	// absolute paths protected.
 	cases := map[string]cfg{
-		"fsmonitor, absolute, reviewer":       {"core.fsmonitor", "WS/tools/fsm.sh", "tools/fsm.sh", true, "core.fsmonitor"},
+		"fsmonitor, absolute, Astra":          {"core.fsmonitor", "WS/tools/fsm.sh", "tools/fsm.sh", true, "core.fsmonitor"},
 		"fsmonitor, quoted path with a space": {"core.fsmonitor", "'WS/my tools/fsm.sh'", "my tools/fsm.sh", true, "core.fsmonitor"},
 		"gpg program with a space":            {"gpg.program", "WS/my tools/gpg", "my tools/gpg", true, "gpg.program"},
 		"fsmonitor, relative":                 {"core.fsmonitor", "tools/fsm.sh", "tools/fsm.sh", true, "core.fsmonitor"},

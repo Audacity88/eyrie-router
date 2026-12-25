@@ -118,15 +118,15 @@ func TestClassifierErrorsCarryNoModelOutput(t *testing.T) {
 	}
 }
 
-// Jev's rejected choice and model never enter the error.
-func TestJevErrorsCarryNoModelOutput(t *testing.T) {
+// FastScorer's rejected choice and model never enter the error.
+func TestFastScorerErrorsCarryNoModelOutput(t *testing.T) {
 	const secret = "SECRET-choice-echo"
 	for name, body := range map[string]string{
-		"bad choice": `{"model":"` + jevModel + `","answers":{"task_type":{"type":"choice","choice":"` + secret + `"}}}`,
+		"bad choice": `{"model":"` + defaultFastScorerModel + `","answers":{"task_type":{"type":"choice","choice":"` + secret + `"}}}`,
 		"bad model":  `{"model":"` + secret + `","answers":{}}`,
 	} {
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(body)) }))
-		jc, err := NewJevClassifier(&JevClient{URL: srv.URL, Key: "k", client: srv.Client()})
+		jc, err := NewFastScorerClassifier(&FastScorerClient{URL: srv.URL, Key: "k", client: srv.Client()})
 		if err != nil {
 			srv.Close()
 			t.Fatal(err)

@@ -15,8 +15,8 @@ import (
 
 // --- fixtures -------------------------------------------------------------
 
-const statusFixture = `Host: fixture-host.example
-Job: com.operator.model-route; loaded: true
+const statusFixture = `Host: MacBook-Air-6.local
+Job: com.dan.local-route; loaded: true
 state = running
 {
   "ok": true,
@@ -46,7 +46,7 @@ Read-only validation; executable/model availability and live API health were not
 `
 }
 
-// routeConfigFixture mirrors model-route's DEFAULT_CONFIG plus the coding
+// routeConfigFixture mirrors local-route's DEFAULT_CONFIG plus the coding
 // route (air-coding-route.json on the mini, 2026-10-07).
 func routeConfigFixture(t *testing.T, dir string) string {
 	t.Helper()
@@ -69,7 +69,7 @@ func routeConfigFixture(t *testing.T, dir string) string {
 			"model_ids": []string{"qwen3.8-27b", "devstral-small-2"}, "remote_port": 8083},
 	}}
 	b, _ := json.Marshal(cfg)
-	return write(t, filepath.Join(dir, "model-route-config.json"), string(b), 0o600)
+	return write(t, filepath.Join(dir, "local-route-config.json"), string(b), 0o600)
 }
 
 const tagsFixture = `{"models":[
@@ -204,7 +204,7 @@ func testSource(t *testing.T, f *fake, pages map[string]string) *Source {
 	now := time.Date(2026, 10, 7, 4, 0, 0, 0, time.FixedZone("+08", 8*3600))
 	return &Source{
 		Run: f.run, Get: getter(pages),
-		ModelRoute: "/fake/model-route", LLMFit: "/fake/llmfit", RemoteLLMFit: "/remote/llmfit",
+		ModelRoute: "/fake/local-route", LLMFit: "/fake/llmfit", RemoteLLMFit: "/remote/llmfit",
 		Hosts: DefaultHosts, LLMFitNames: DefaultLLMFitNames,
 		CandidatesPath:    write(t, filepath.Join(dir, "local-candidates.json"), candidatesFixture, 0o600),
 		BenchFile:         filepath.Join(dir, "local-bench.json"),
@@ -217,8 +217,8 @@ func testSource(t *testing.T, f *fake, pages map[string]string) *Source {
 // runtimes, and the curated candidates.
 func happyFake(cfgPath string) *fake {
 	f := &fake{}
-	f.on("", statusFixture, nil, "model-route status")
-	f.on("", checkFixture(cfgPath), nil, "model-route check")
+	f.on("", statusFixture, nil, "local-route status")
+	f.on("", checkFixture(cfgPath), nil, "local-route check")
 	f.on("", dbFixture, nil, "llmfit --json list")
 	f.on("mini", fitJSON(
 		fm("Qwen/Qwen3.5-9B", "llama.cpp", "Q8_0", "Perfect", 84.0, 30.1, "vision", "tool_use"),
@@ -542,8 +542,8 @@ func checkSchemaShape(t *testing.T, o map[string]any) {
 func TestMiniUnreachableUsesMiniProfile(t *testing.T) {
 	dir := t.TempDir()
 	f := &fake{}
-	f.on("", statusFixture, nil, "model-route status")
-	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "model-route check")
+	f.on("", statusFixture, nil, "local-route status")
+	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "local-route check")
 	f.on("", dbFixture, nil, "llmfit --json list")
 	f.on("mini", "", fmt.Errorf("ssh mini: timeout: %w", ErrUnreachable))
 	f.on("", `{"profiles":[{"name":"apple-m3-max-128gb","total_ram_gb":128},{"name":"apple-m5-pro-64gb","total_ram_gb":64}]}`, nil, "hardware list")
@@ -574,7 +574,7 @@ func TestMiniUnreachableUsesMiniProfile(t *testing.T) {
 
 func TestModelRouteMissingStillScoresCandidates(t *testing.T) {
 	f := &fake{}
-	f.on("", "", fmt.Errorf("/fake/model-route: %w", ErrNotInstalled), "model-route")
+	f.on("", "", fmt.Errorf("/fake/local-route: %w", ErrNotInstalled), "local-route")
 	f.on("", dbFixture, nil, "llmfit --json list")
 	f.on("", fitJSON(fm("Qwen/Qwen3.6-27B", "MLX", "mlx-4bit", "Good", 70, 3, "tool_use")), nil, "--min-fit good")
 	s := testSource(t, f, nil)
@@ -620,7 +620,7 @@ func TestRouteConfigOff(t *testing.T) {
 
 func TestLLMFitTimeout(t *testing.T) {
 	f := &fake{}
-	f.on("", "", ErrNotInstalled, "model-route")
+	f.on("", "", ErrNotInstalled, "local-route")
 	f.rules = append(f.rules, rule{host: "", needles: []string{"llmfit"}, block: true})
 	s := testSource(t, f, nil)
 	s.LLMFitTimeout = 50 * time.Millisecond
@@ -637,8 +637,8 @@ func TestLLMFitTimeout(t *testing.T) {
 func TestProfileScoresEverythingLocally(t *testing.T) {
 	dir := t.TempDir()
 	f := &fake{}
-	f.on("", statusFixture, nil, "model-route status")
-	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "model-route check")
+	f.on("", statusFixture, nil, "local-route status")
+	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "local-route check")
 	f.on("", dbFixture, nil, "llmfit --json list")
 	f.on("", fitJSON(fm("Qwen/Qwen3.6-27B", "llama.cpp", "Q8_0", "Good", 85, 99, "tool_use")), nil, "--profile nvidia-rtx-4090", "--min-fit good")
 	f.on("", fitJSON(), nil, "--profile nvidia-rtx-4090")
@@ -684,8 +684,8 @@ func TestCacheTenMinutes(t *testing.T) {
 func TestRefreshBench(t *testing.T) {
 	dir := t.TempDir()
 	f := &fake{}
-	f.on("", statusFixture, nil, "model-route status")
-	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "model-route check")
+	f.on("", statusFixture, nil, "local-route status")
+	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "local-route check")
 	f.on("mini", `{"result":{"model":"qwen3.5:9b","provider":"ollama","runs":[{"output_tokens":72,"prompt_tokens":37,"tps":61.2,"ttft_ms":43.9}],"summary":{"avg_tps":61.2,"avg_ttft_ms":43.9,"avg_output_tokens":72,"num_runs":1}}}`, nil,
 		"bench qwen3.5:9b --provider ollama --url http://127.0.0.1:11434")
 	f.on("mini", `{"result":{"runs":[{"prompt_tokens":40}],"summary":{"avg_tps":44.0,"avg_ttft_ms":null,"avg_output_tokens":300,"num_runs":1}}}`, nil,
@@ -787,8 +787,8 @@ func TestShellQuote(t *testing.T) {
 func TestProfileWithForcedRuntimeRetriesUnforced(t *testing.T) {
 	dir := t.TempDir()
 	f := &fake{}
-	f.on("", statusFixture, nil, "model-route status")
-	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "model-route check")
+	f.on("", statusFixture, nil, "local-route status")
+	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "local-route check")
 	f.on("", dbFixture, nil, "llmfit --json list")
 	f.on("", "", errors.New("exited 1: Error: --profile cannot be combined with --force-runtime yet"), "--force-runtime")
 	f.on("", fitJSON(fm("Qwen/Qwen3.5-9B", "MLX", "mlx-8bit", "Good", 70, 5.7)), nil, "--profile apple-m2-16gb", "recommend -n 100000 --no-dashboard")

@@ -33,7 +33,7 @@ var ctx = context.Background()
 
 func mustEnqueue(t *testing.T, s *Store, id, agent, body string) {
 	t.Helper()
-	if _, dup, err := s.Enqueue(ctx, id, agent, "lead", body); err != nil || dup {
+	if _, dup, err := s.Enqueue(ctx, id, agent, "chief", body); err != nil || dup {
 		t.Fatalf("enqueue %s: dup=%v err=%v", id, dup, err)
 	}
 }
@@ -41,14 +41,14 @@ func mustEnqueue(t *testing.T, s *Store, id, agent, body string) {
 func TestEnqueueDedupesOnID(t *testing.T) {
 	s, _, _ := open(t, 3)
 	mustEnqueue(t, s, "m1", "codex", "hello")
-	m, dup, err := s.Enqueue(ctx, "m1", "codex", "lead", "hello")
+	m, dup, err := s.Enqueue(ctx, "m1", "codex", "chief", "hello")
 	if err != nil || !dup || m.State != Queued {
 		t.Fatalf("re-enqueue: %+v dup=%v err=%v", m, dup, err)
 	}
-	if _, _, err := s.Enqueue(ctx, "m1", "codex", "lead", "different"); !errors.Is(err, ErrConflict) {
+	if _, _, err := s.Enqueue(ctx, "m1", "codex", "chief", "different"); !errors.Is(err, ErrConflict) {
 		t.Fatalf("conflicting body: err=%v, want ErrConflict", err)
 	}
-	if _, _, err := s.Enqueue(ctx, "m1", "zeroclaw", "lead", "hello"); !errors.Is(err, ErrConflict) {
+	if _, _, err := s.Enqueue(ctx, "m1", "zeroclaw", "chief", "hello"); !errors.Is(err, ErrConflict) {
 		t.Fatalf("conflicting agent: err=%v, want ErrConflict", err)
 	}
 	all, _ := s.List(ctx, "codex")
@@ -64,7 +64,7 @@ func TestEnqueueAfterDeliveryDoesNotRequeue(t *testing.T) {
 	if _, err := s.Ack(ctx, m.ID, m.LeaseToken); err != nil {
 		t.Fatal(err)
 	}
-	m, dup, err := s.Enqueue(ctx, "m1", "codex", "lead", "hello")
+	m, dup, err := s.Enqueue(ctx, "m1", "codex", "chief", "hello")
 	if err != nil || !dup || m.State != Delivered {
 		t.Fatalf("re-enqueue after delivery: state=%s dup=%v err=%v", m.State, dup, err)
 	}
@@ -532,7 +532,7 @@ func TestConcurrentEnqueueAcrossStores(t *testing.T) {
 			wg.Add(1)
 			go func(i int, st *Store) {
 				defer wg.Done()
-				_, results[i].dup, results[i].err = st.Enqueue(ctx, id, "codex", "lead", "same body")
+				_, results[i].dup, results[i].err = st.Enqueue(ctx, id, "codex", "chief", "same body")
 			}(i, st)
 		}
 		wg.Wait()
@@ -548,8 +548,8 @@ func TestConcurrentEnqueueAcrossStores(t *testing.T) {
 		cid := "conflict-" + strconv.Itoa(round)
 		var errs [2]error
 		wg.Add(2)
-		go func() { defer wg.Done(); _, _, errs[0] = a.Enqueue(ctx, cid, "codex", "lead", "one") }()
-		go func() { defer wg.Done(); _, _, errs[1] = b.Enqueue(ctx, cid, "codex", "lead", "two") }()
+		go func() { defer wg.Done(); _, _, errs[0] = a.Enqueue(ctx, cid, "codex", "chief", "one") }()
+		go func() { defer wg.Done(); _, _, errs[1] = b.Enqueue(ctx, cid, "codex", "chief", "two") }()
 		wg.Wait()
 		ok, conflict := 0, 0
 		for _, e := range errs {

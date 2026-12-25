@@ -18,7 +18,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const workerSupervisorArg = "--eyrie-private-worker-supervisor"
+const workerSupervisorArg = "--eyrie-worker-supervisor"
 
 type linuxWorkerReport struct {
 	Success     bool   `json:"success"`

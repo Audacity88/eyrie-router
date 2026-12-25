@@ -190,8 +190,8 @@ type Request struct {
 	// Empty = the default.
 	Ranker string `json:"ranker,omitempty"`
 
-	// gateway: catalog model ids the team's TrueFoundry gateway serves
-	// (set by the engine from usage data; read by Status for PlanTFY).
+	// gateway: catalog model ids the team's API Gateway gateway serves
+	// (set by the engine from usage data; read by Status for PlanGateway).
 	gateway  map[string]bool
 	Models   []string `json:"models"`
 	Priority string   `json:"priority"`
@@ -266,7 +266,7 @@ type Meta struct {
 	// Relabelled lists claims whose refs did not check out after the
 	// retry; they are kept with kind "judgement".
 	Relabelled []string `json:"relabelled,omitempty"`
-	// Preview: a quick Jev estimate (no reasons); the full answer follows.
+	// Preview: a quick FastScorer estimate (no reasons); the full answer follows.
 	Preview bool `json:"preview,omitempty"`
 	// RankerLabel: display name of the model that wrote the answer.
 	RankerLabel string `json:"ranker_label,omitempty"`
@@ -275,7 +275,7 @@ type Meta struct {
 	CandidateModels int `json:"candidate_models,omitempty"`
 }
 
-// CallStat records one LLM/Jev call made for a request: tokens, cost when
+// CallStat records one LLM/FastScorer call made for a request: tokens, cost when
 // the provider reports it, and latency.
 type CallStat struct {
 	Purpose      string   `json:"purpose"`

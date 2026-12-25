@@ -75,7 +75,7 @@ func TestShareBranchRemoteBundleClonesAtHead(t *testing.T) {
 	repo, base, head := shareRepo(t)
 	calls := localRemote(t)
 	dir := filepath.Join(t.TempDir(), "reviewer's workspace")
-	res, err := shareBranch(context.Background(), repo, "spike/x", base, "coordinator",
+	res, err := shareBranch(context.Background(), repo, "spike/x", base, "magnus",
 		shareTarget{SSHDest: "mini", Dir: dir, Host: "mini"})
 	if err != nil {
 		t.Fatal(err)
@@ -113,8 +113,8 @@ func TestShareBranchRemoteBundleClonesAtHead(t *testing.T) {
 	if got := gitT(t, clone, "diff", "--name-only", base+"..HEAD"); got != "b.txt" {
 		t.Fatalf("diff base..HEAD = %q, want b.txt", got)
 	}
-	note := shareNote(res, "coordinator")
-	for _, want := range []string{"spike/x", head[:12], "@coordinator", "git clone -b 'spike/x' ", "git diff " + base[:12]} {
+	note := shareNote(res, "magnus")
+	for _, want := range []string{"spike/x", head[:12], "@magnus", "git clone -b 'spike/x' ", "git diff " + base[:12]} {
 		if !strings.Contains(note, want) {
 			t.Errorf("note %q lacks %q", note, want)
 		}
@@ -129,7 +129,7 @@ func TestShareBranchRejectsChecksumMismatch(t *testing.T) {
 		return []byte("deadbeef\nabc refs/heads/spike/x\n"), nil
 	}
 	t.Cleanup(func() { runRemote = orig })
-	_, err := shareBranch(context.Background(), repo, "spike/x", "", "coordinator", shareTarget{SSHDest: "mini", Dir: "/x", Host: "mini"})
+	_, err := shareBranch(context.Background(), repo, "spike/x", "", "magnus", shareTarget{SSHDest: "mini", Dir: "/x", Host: "mini"})
 	if err == nil || !strings.Contains(err.Error(), "checksum") {
 		t.Fatalf("err = %v, want checksum mismatch", err)
 	}
@@ -148,7 +148,7 @@ func TestShareBranchValidatesInput(t *testing.T) {
 		{repo, "spike/x", "nope", "base"},
 	}
 	for _, c := range cases {
-		_, err := shareBranch(context.Background(), c.repo, c.branch, c.base, "coordinator", remote)
+		_, err := shareBranch(context.Background(), c.repo, c.branch, c.base, "magnus", remote)
 		if err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("shareBranch(%q, %q, %q) err = %v, want %q", c.repo, c.branch, c.base, err, c.want)
 		}
@@ -173,24 +173,24 @@ func TestShareBranchLocalTargetCopiesNothing(t *testing.T) {
 func TestParticipantShareTarget(t *testing.T) {
 	dir := t.TempDir()
 	wrapper := filepath.Join(dir, "codex-mini")
-	os.WriteFile(wrapper, []byte("#!/bin/sh\nexec /usr/bin/ssh -T -o BatchMode=yes user@mini 'codex app-server'\n"), 0o755)
+	os.WriteFile(wrapper, []byte("#!/bin/sh\nexec /usr/bin/ssh -T -o BatchMode=yes user@worker-host 'codex app-server'\n"), 0o755)
 	write := func(name, body string) string {
 		p := filepath.Join(dir, name)
 		os.WriteFile(p, []byte(body), 0o644)
 		return p
 	}
-	remoteCfg := write("remote.json", `{"binary_path":"`+wrapper+`","cwd":"/Users/example/.codex-eyrie/workspace"}`)
+	remoteCfg := write("remote.json", `{"binary_path":"`+wrapper+`","cwd":"/home/example/.codex-eyrie/workspace"}`)
 	noCwd := write("nocwd.json", `{"binary_path":"`+wrapper+`"}`)
 	localCfg := write("local.json", `{"binary_path":"/bin/sh","cwd":"/tmp/w"}`)
 
-	got, err := participantShareTarget(adapter.DiscoveredAgent{Name: "coordinator", Framework: adapter.FrameworkCodex, ConfigPath: remoteCfg})
-	if err != nil || got.SSHDest != "user@mini" || got.Dir != "/Users/example/.codex-eyrie/workspace" || got.Host != "mini" {
+	got, err := participantShareTarget(adapter.DiscoveredAgent{Name: "magnus", Framework: adapter.FrameworkCodex, ConfigPath: remoteCfg})
+	if err != nil || got.SSHDest != "user@worker-host" || got.Dir != "/home/example/.codex-eyrie/workspace" || got.Host != "mini" {
 		t.Fatalf("remote codex: %+v, %v", got, err)
 	}
 	if want := []string{"-T", "-o", "BatchMode=yes"}; strings.Join(got.SSHOpts, " ") != strings.Join(want, " ") {
 		t.Fatalf("route opts %q, want %q", got.SSHOpts, want)
 	}
-	if _, err := participantShareTarget(adapter.DiscoveredAgent{Name: "coordinator", Framework: adapter.FrameworkCodex, ConfigPath: noCwd}); err == nil || !strings.Contains(err.Error(), "cwd") {
+	if _, err := participantShareTarget(adapter.DiscoveredAgent{Name: "magnus", Framework: adapter.FrameworkCodex, ConfigPath: noCwd}); err == nil || !strings.Contains(err.Error(), "cwd") {
 		t.Fatalf("remote codex without cwd: err = %v", err)
 	}
 	if got, err := participantShareTarget(adapter.DiscoveredAgent{Framework: adapter.FrameworkCodex, ConfigPath: localCfg}); err != nil || got.SSHDest != "" {
@@ -232,11 +232,11 @@ func TestShareBranchSlugCollisionKeepsBothBundles(t *testing.T) {
 	gitT(t, repo, "branch", "spike-x", "spike/x")
 	localRemote(t)
 	remote := shareTarget{SSHDest: "mini", Dir: t.TempDir(), Host: "mini"}
-	a, err := shareBranch(context.Background(), repo, "spike/x", "", "coordinator", remote)
+	a, err := shareBranch(context.Background(), repo, "spike/x", "", "magnus", remote)
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := shareBranch(context.Background(), repo, "spike-x", "", "coordinator", remote)
+	b, err := shareBranch(context.Background(), repo, "spike-x", "", "magnus", remote)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -265,7 +265,7 @@ func TestShareBranchConcurrentSharesDoNotInterfere(t *testing.T) {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
-			r, err := shareBranch(context.Background(), repo, "spike/x", "", "coordinator", remote)
+			r, err := shareBranch(context.Background(), repo, "spike/x", "", "magnus", remote)
 			errs[i] = err
 			if r != nil {
 				paths[i] = r.Path
@@ -322,10 +322,10 @@ func TestParticipantShareTargetFollowsWrapperRoute(t *testing.T) {
 	cfgDir := t.TempDir()
 	cfg := func(name, binary string) string {
 		p := filepath.Join(cfgDir, name)
-		os.WriteFile(p, []byte(`{"binary_path":"`+binary+`","cwd":"/Users/example/w"}`), 0o644)
+		os.WriteFile(p, []byte(`{"binary_path":"`+binary+`","cwd":"/home/example/w"}`), 0o644)
 		return p
 	}
-	got, err := participantShareTarget(adapter.DiscoveredAgent{Name: "coordinator", Framework: adapter.FrameworkCodex, ConfigPath: cfg("a.json", "codex-mini")})
+	got, err := participantShareTarget(adapter.DiscoveredAgent{Name: "magnus", Framework: adapter.FrameworkCodex, ConfigPath: cfg("a.json", "codex-mini")})
 	if err != nil {
 		t.Fatal(err)
 	}

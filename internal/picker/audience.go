@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// Team-audience output gate (PK-D6).
+// Team-audience output gate (picker).
 //
 // Input filtering already keeps private observation text away from the
 // ranker for audience "team" (quotable, selectObservations: private
@@ -31,7 +31,7 @@ import (
 //     (zeroclaw-acp:..., codex-sessions:..., ...). The private observations
 //     are the ones the request itself loaded (Engine.project).
 //
-// Audience "operator" passes through unchanged: it is Operator's own view.
+// Audience "dan" passes through unchanged: it is Dan's own view.
 //
 // Limits, stated: a paraphrase of a private note isn't detectable by text
 // matching. The real guard against that is that the ranker never sees
@@ -47,7 +47,7 @@ var localPublicKeys = map[string]bool{
 // private holds the private observations that were loaded for this request
 // (used only to detect verbatim quotes); it may be nil.
 func ProjectForAudience(resp *Response, audience string, private []Observation) {
-	if resp == nil || audience == "operator" {
+	if resp == nil || audience == "dan" {
 		return
 	}
 	g := newPrivateGate(private)
@@ -144,14 +144,14 @@ func projectBasis(in []Basis, g privateGate) []Basis {
 	return out
 }
 
-// privateRefPrefixes are the id schemes of Operator's own sessions (README §2;
+// privateRefPrefixes are the id schemes of Dan's own sessions (README §2;
 // tools/picker-evidence/own). Aggregates (agg:private:...) are counts and
 // stay.
 var privateRefPrefixes = []string{"zeroclaw-acp:", "zeroclaw-ledger:", "codex-sessions:", "claude-code:", "own:"}
 
 // publicRefs drops refs in a private scheme and refs that are a known
 // private observation's id or source ref, whatever their scheme (Codex
-// #420 P1: a private benchmark with an external source id). Aggregates stay.
+// #420 P1: a private benchmark with a nessie: id). Aggregates stay.
 func (g privateGate) publicRefs(refs []string) []string {
 	out := make([]string, 0, len(refs))
 	for _, r := range refs {

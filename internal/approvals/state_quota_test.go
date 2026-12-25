@@ -107,7 +107,7 @@ func TestStateApprovalProjectQuotaRelease(t *testing.T) {
 			}
 			if release == "expire" {
 				clock.advance(time.Hour)
-			} else if _, err := s.Decide(ctx, first.ID, release == "approve", "operator", ViaLocalUI); err != nil {
+			} else if _, err := s.Decide(ctx, first.ID, release == "approve", "dan", ViaLocalUI); err != nil {
 				t.Fatal(err)
 			}
 			if _, err := s.CreateState(ctx, b, "fixture", time.Hour); err != nil {

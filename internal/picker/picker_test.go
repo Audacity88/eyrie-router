@@ -243,13 +243,13 @@ func TestAudienceQuotingRule(t *testing.T) {
 		t.Errorf("team audience: claim citing a private observation id not relabelled: %+v", q)
 	}
 
-	// Operator sees private text.
+	// Dan sees private text.
 	e, f = testEngine(t, offs, ob, r)
-	if _, err := e.Recommend(context.Background(), Request{Task: "x", Audience: "operator"}); err != nil {
+	if _, err := e.Recommend(context.Background(), Request{Task: "x", Audience: "dan"}); err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(f.prompts[0], secret) {
-		t.Error("operator audience: private text should be quotable")
+		t.Error("dan audience: private text should be quotable")
 	}
 }
 
@@ -324,7 +324,7 @@ func TestConflictPassthrough(t *testing.T) {
 		obs("c:4", "sol", "other", "success", "team", "Sol for everything"),
 	}
 	r := reply(`{"offering":"s@desk","why":"w","basis":[{"kind":"team_note","text":"t","refs":["c:1"]}],"watch_out":null,`+scores+`}`,
-		`{"text":"a teammate named Sol, then Astra.","refs":["c:1","c:2"]},{"text":"made up","refs":["zzz"]},`+
+		`{"text":"Patrick named Sol, then Astra.","refs":["c:1","c:2"]},{"text":"made up","refs":["zzz"]},`+
 			`{"text":"Opus is a daily driver but Sol is best here.","refs":["c:1","c:4"]},{"text":"one-sided","refs":["c:3"]}`)
 	e, _ := testEngine(t, offs, ob, r, r)
 	resp, err := e.Recommend(context.Background(), Request{Task: "x"})
@@ -336,7 +336,7 @@ func TestConflictPassthrough(t *testing.T) {
 		texts = append(texts, c.Text)
 	}
 	all := strings.Join(texts, " | ")
-	if !strings.Contains(all, "a teammate named Sol, then Astra.") {
+	if !strings.Contains(all, "Patrick named Sol, then Astra.") {
 		t.Errorf("ranker conflict not passed through: %s", all)
 	}
 	if !strings.Contains(all, "Mixed evidence for astra on coding.spec") {

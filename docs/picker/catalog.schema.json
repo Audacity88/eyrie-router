@@ -79,7 +79,7 @@
           },
           "updated": {"type": "string"},
           "dispatch": {
-            "description": "How a pick gets run (PK-D3). eyrie: Eyrie has an adapter that starts this harness (adapter required; codex-cli -> codex, zeroclaw -> zeroclaw-acp). handoff: a hosted web app the person takes the task to. manual: everything else. Optional; the loader defaults to manual and downgrades an eyrie claim without a matching adapter.",
+            "description": "How a pick gets run (picker). eyrie: Eyrie has an adapter that starts this harness (adapter required; codex-cli -> codex, zeroclaw -> zeroclaw-acp). handoff: a hosted web app the person takes the task to. manual: everything else. Optional; the loader defaults to manual and downgrades an eyrie claim without a matching adapter.",
             "type": "object",
             "required": ["mode"],
             "additionalProperties": false,

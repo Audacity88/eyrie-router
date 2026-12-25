@@ -47,7 +47,7 @@ func TestProbeAgentCodexAliveFromConfig(t *testing.T) {
 	cfg := filepath.Join(dir, "config.json")
 	os.WriteFile(cfg, []byte(`{"binary_path":"`+wrapper+`"}`), 0o600)
 	t.Setenv("EYRIE_CODEX_BINARY", "")
-	if !probeAgent(t.Context(), adapter.DiscoveredAgent{Name: "coordinator", Framework: adapter.FrameworkCodex, ConfigPath: cfg}, "coordinator") {
+	if !probeAgent(t.Context(), adapter.DiscoveredAgent{Name: "magnus", Framework: adapter.FrameworkCodex, ConfigPath: cfg}, "magnus") {
 		t.Fatal("codex agent with an existing binary_path should be alive")
 	}
 }

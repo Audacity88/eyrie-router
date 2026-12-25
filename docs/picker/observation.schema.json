@@ -54,7 +54,7 @@
       "required": ["system", "ref", "date"],
       "additionalProperties": false,
       "properties": {
-        "system": {"enum": ["external", "zeroclaw-ledger", "zeroclaw-acp", "codex-sessions", "claude-code", "web", "manual"]},
+        "system": {"enum": ["nessie", "zeroclaw-ledger", "zeroclaw-acp", "codex-sessions", "claude-code", "web", "manual"]},
         "ref": {"type": "string"},
         "author": {"type": ["string", "null"]},
         "date": {"type": ["string", "null"]}

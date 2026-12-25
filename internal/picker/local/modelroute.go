@@ -14,12 +14,12 @@ import (
 	"strings"
 )
 
-// Route is one model-route route: a stable endpoint on the laptop that
-// forwards either to the remote machine ("mini" mode) or to an SSD-backed
+// Route is one local-route route: a stable endpoint on the laptop that
+// forwards either to the local worker ("mini" mode) or to an SSD-backed
 // runtime on the laptop ("local" mode).
 type Route struct {
 	Name       string   // "ollama", "woof", "bonsai", "coding"
-	Kind       string   // "ollama" or "openai" (route api, from `model-route check`)
+	Kind       string   // "ollama" or "openai" (route api, from `local-route check`)
 	Mode       string   // "mini" or "local"
 	Listen     string   // "127.0.0.1:11434"
 	Target     string   // forward target
@@ -39,8 +39,8 @@ type Route struct {
 	RuntimeBasis string
 }
 
-// RouteConfig is the part of model-route's config.json this package uses
-// (schema: DEFAULT_CONFIG in ~/.local/bin/model-route).
+// RouteConfig is the part of local-route's config.json this package uses
+// (schema: local route helper config.json).
 type RouteConfig struct {
 	API          string              `json:"api"`
 	Executable   string              `json:"executable"`
@@ -81,7 +81,7 @@ func (r Route) ModelsURL() string {
 	return "http://" + r.Listen + "/v1/models"
 }
 
-// parseRouteStatus reads `model-route status`: a text header, one JSON
+// parseRouteStatus reads `local-route status`: a text header, one JSON
 // object, then lsof listings. Only the JSON object is used.
 func parseRouteStatus(out []byte) ([]Route, error) {
 	start := -1
@@ -101,7 +101,7 @@ func parseRouteStatus(out []byte) ([]Route, error) {
 		i += j + 1
 	}
 	if start < 0 {
-		return nil, fmt.Errorf("model-route status: no JSON object in output")
+		return nil, fmt.Errorf("local-route status: no JSON object in output")
 	}
 	var doc struct {
 		Routes map[string]struct {
@@ -118,7 +118,7 @@ func parseRouteStatus(out []byte) ([]Route, error) {
 		} `json:"routes"`
 	}
 	if err := json.NewDecoder(bytes.NewReader(out[start:])).Decode(&doc); err != nil {
-		return nil, fmt.Errorf("model-route status: %w", err)
+		return nil, fmt.Errorf("local-route status: %w", err)
 	}
 	routes := make([]Route, 0, len(doc.Routes))
 	for name, r := range doc.Routes {
@@ -133,7 +133,7 @@ func parseRouteStatus(out []byte) ([]Route, error) {
 	return routes, nil
 }
 
-// routeCheck is one line of `model-route check`.
+// routeCheck is one line of `local-route check`.
 type routeCheck struct {
 	Kind       string
 	RemotePort int
@@ -142,7 +142,7 @@ type routeCheck struct {
 
 var checkPortsRE = regexp.MustCompile(`Mini via \d+ -> (\d+); local (\d+)`)
 
-// parseRouteCheck reads `model-route check`: "Valid config: <path>", then
+// parseRouteCheck reads `local-route check`: "Valid config: <path>", then
 // lines like "woof: openai; client 8081; Mini via 18081 -> 8080; local 18091".
 func parseRouteCheck(out []byte) (map[string]routeCheck, string) {
 	checks := map[string]routeCheck{}
@@ -173,7 +173,7 @@ func parseRouteCheck(out []byte) (map[string]routeCheck, string) {
 	return checks, cfgPath
 }
 
-// readRoutes runs `model-route status` and `model-route check` (both
+// readRoutes runs `local-route status` and `local-route check` (both
 // read-only; this package never runs mini|local|start|stop|install), then
 // reads the route config unless RouteConfig is "off".
 func (s *Source) readRoutes(ctx context.Context) ([]Route, []string, error) {
@@ -182,7 +182,7 @@ func (s *Source) readRoutes(ctx context.Context) ([]Route, []string, error) {
 	defer cancel()
 	out, err := s.Run(sctx, "", []string{s.ModelRoute, "status"})
 	if err != nil {
-		return nil, nil, fmt.Errorf("model-route status: %w", err)
+		return nil, nil, fmt.Errorf("local-route status: %w", err)
 	}
 	routes, err := parseRouteStatus(out)
 	if err != nil {
@@ -195,7 +195,7 @@ func (s *Source) readRoutes(ctx context.Context) ([]Route, []string, error) {
 	if out, err := s.Run(cctx, "", []string{s.ModelRoute, "check"}); err == nil {
 		checks, cfgPath = parseRouteCheck(out)
 	} else {
-		warnings = append(warnings, "model-route check: "+err.Error())
+		warnings = append(warnings, "local-route check: "+err.Error())
 	}
 	configs := map[string]*RouteConfig{}
 	switch s.RouteConfig {
@@ -320,7 +320,7 @@ func detectRuntime(r Route, fromEndpoint []servedModel) (string, string) {
 	return "", "unknown runtime: llmfit picks (MLX on Apple Silicon)"
 }
 
-// servedModel is one model a route serves, merged from model-route's
+// servedModel is one model a route serves, merged from local-route's
 // health report, the route config and the endpoint's own model list.
 type servedModel struct {
 	ServedID    string   // what a client sends ("qwen3.5:9b", "default_model")
@@ -338,7 +338,7 @@ type servedModel struct {
 }
 
 // endpointModels lists models from the route's endpoint. Errors are
-// returned to the caller, which falls back to model-route's list.
+// returned to the caller, which falls back to local-route's list.
 func (s *Source) endpointModels(ctx context.Context, r Route) ([]servedModel, error) {
 	ectx, cancel := context.WithTimeout(ctx, s.EndpointTimeout)
 	defer cancel()
@@ -416,7 +416,7 @@ func (s *Source) endpointModels(ctx context.Context, r Route) ([]servedModel, er
 	return out, nil
 }
 
-// routeModels merges model-route's list (client-facing ids), the route
+// routeModels merges local-route's list (client-facing ids), the route
 // config (aliases, models.json, GGUF path) and the endpoint's list (which
 // may name the backing model instead: Woof's MLX server answers
 // /v1/models with the model path while clients send "default_model").
@@ -455,7 +455,7 @@ func routeModels(r Route, fromEndpoint []servedModel) []servedModel {
 		}
 		if e, ok := manifest[id]; ok {
 			// ModelDir, not BackingID: the offering id comes from the served
-			// id (or a backing id model-route itself reports), so it does not
+			// id (or a backing id local-route itself reports), so it does not
 			// change with whether the route config could be read.
 			m.Repository, m.ModelDir = e.Repository, e.Directory
 		}

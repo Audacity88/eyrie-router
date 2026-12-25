@@ -106,7 +106,7 @@ func newStateCommand() *cobra.Command {
 		Use: "create ID TITLE", Short: "Create a project with no owners", Args: cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return withStateStore(cmd, func(store *projectstate.Store) error {
-				p, err := store.CreateProject(cmd.Context(), args[0], args[1], "operator")
+				p, err := store.CreateProject(cmd.Context(), args[0], args[1], "dan")
 				if err != nil {
 					return err
 				}

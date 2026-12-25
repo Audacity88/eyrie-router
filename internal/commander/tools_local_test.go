@@ -27,7 +27,7 @@ func TestListLocalModelsTool(t *testing.T) {
 		calls++
 		joined := strings.Join(argv, " ")
 		switch {
-		case strings.Contains(joined, "model-route"):
+		case strings.Contains(joined, "local-route"):
 			return nil, local.ErrNotInstalled
 		case strings.Contains(joined, " list "):
 			return []byte(`[{"name":"a/B-7B","provider":"a"}]`), nil

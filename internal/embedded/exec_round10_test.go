@@ -41,7 +41,7 @@ func r10Bare(t *testing.T, dir string) {
 	}
 }
 
-// review finding, by class: any directory git could open as a repository
+// Astra 8922131 #2, by class: any directory git could open as a repository
 // anywhere in the workspace tree, nested inside another git directory
 // included, and any .git entry there, is a repository whose config is
 // evaluated. Each case nests a repository whose core.hooksPath names a
@@ -52,7 +52,7 @@ func TestExecNestedRepositoriesDiscovered(t *testing.T) {
 		name  string
 		setup func(t *testing.T, ws string) string // returns the nested git dir
 	}{
-		{"bare cache.git/child.git (reviewer)", func(t *testing.T, ws string) string {
+		{"bare cache.git/child.git (Astra)", func(t *testing.T, ws string) string {
 			r10Bare(t, filepath.Join(ws, "cache.git"))
 			r10Bare(t, filepath.Join(ws, "cache.git/child.git"))
 			return filepath.Join(ws, "cache.git/child.git")
@@ -199,7 +199,7 @@ func TestExecNestedRepositoriesDiscovered(t *testing.T) {
 	})
 }
 
-// review finding, by class: every .git pointer file, commondir and gitdir
+// Astra 8922131 #1, by class: every .git pointer file, commondir and gitdir
 // file, config file and symlink hop the protection logic reads or follows
 // refuses exec when it has a second hard link, wherever it is.
 func TestExecEveryReadFileHardLinkRefused(t *testing.T) {
@@ -211,7 +211,7 @@ func TestExecEveryReadFileHardLinkRefused(t *testing.T) {
 			t.Skipf("hard link: %v", err)
 		}
 	}
-	t.Run("enclosing repository's .git pointer file (reviewer)", func(t *testing.T) {
+	t.Run("enclosing repository's .git pointer file (Astra)", func(t *testing.T) {
 		outer := t.TempDir()
 		admin := filepath.Join(t.TempDir(), "admin")
 		r7Git(t, outer, "init", "-q", "--separate-git-dir", admin)

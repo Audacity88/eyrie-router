@@ -149,6 +149,35 @@ Returns: commander, projects with their captains and talons.
 POST /api/hierarchy/commander
 Body: {"instance_id": "..."} or {"agent_name": "..."}
 
+## Local Agent Mesh
+
+### Get local mesh status
+GET /api/mesh/status
+
+Returns a read-only summary of a configured local agent mesh: manifest ownership,
+inbox counts, open requests, latest outbox entry, reports, and Commander Shared
+notice refs. This endpoint never writes mesh files. Mesh root lookup uses
+EYRIE_AGENT_MESH_DIR, then [mesh].agent_mesh_dir in ~/.eyrie/config.toml, then an
+optional local-only docs/agent-mesh under the current working directory or one of
+its parents.
+
+### Get command-room state
+GET /api/command-room
+
+Returns the command-room aggregate: local mesh status, Captain Board items,
+runtime registry entries, Development mesh import state, provisioned ZeroClaw
+agent metadata, data sources, and approval boundaries.
+
+### Dispatch a board item to a running agent
+POST /api/command-room/dispatch
+Body: {"target_agent":"captain-a","board_item":{"id":"...","title":"...","summary":"...","next_action":"..."},"note":"optional operator note"}
+
+Streams the target agent response through SSE. Eyrie builds the assignment
+envelope server-side and uses a stable session key of
+eyrie-command-room:<board-item-id>. This sends a runtime message to the selected
+agent, but it does not write mesh files, commit, push, mutate GitHub, change
+credentials, or launch/stop runtimes.
+
 ## Registry
 
 ### List available personas
@@ -186,7 +215,7 @@ unreachable or unmapped state. Missing/ambiguous bindings and model drift never
 project ready. Ready describes observed availability; dispatch still runs its
 own preflight. Unknown/failed execution and unresolved mailbox attempts are
 unreachable. No prompt previews, transcripts, traces, secrets or tool events.
-This route requires a loopback Host and peer.
+This route requires a loopback Host and peer and is absent from the bridge.
 
 ### Agent chat (streaming, SSE)
 POST /api/agents/{name}/chat

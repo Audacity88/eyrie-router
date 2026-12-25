@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-// Round 15 fix cycle 3 (review finding, by class): a program accepted by
+// Round 15 fix cycle 3 (Astra on 39a2f04, by class): a program accepted by
 // name was accepted with any pure flag in any program setting, so
 // git-apply --unsafe-paths as a clean filter wrote outside the workspace
 // and ssh-keygen -D as textconv would load git's file argument as a
@@ -25,7 +25,7 @@ func TestRound15RoleAndFlagAllowlist(t *testing.T) {
 	}
 	const prog, flag = "does not know to treat its input as data only in this setting", "flag Eyrie does not know to be safe"
 	for _, c := range []want{
-		// reviewer's two findings.
+		// Astra's two findings.
 		{cfgEntry("filter", "x", "clean", "git-apply --unsafe-paths"), prog},
 		{cfgEntry("filter", "x", "clean", "/usr/lib/git-core/git-apply --unsafe-paths"), prog},
 		{cfgEntry("filter", "x", "smudge", "git-apply"), prog},
@@ -147,7 +147,7 @@ func TestRound15FlaggedProgramMustResolveToItself(t *testing.T) {
 	}
 }
 
-// reviewer's reproduction, through host git: git-apply --unsafe-paths as a
+// Astra's reproduction, through host git: git-apply --unsafe-paths as a
 // clean filter applies a patch the command writes, outside the worktree.
 // The test shows the vector is live, then that exec refuses.
 func TestRound15GitApplyFilterRefused(t *testing.T) {

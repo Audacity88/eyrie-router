@@ -1,4 +1,4 @@
-// PK-D7: how the page states cost, timing and the ranker. Pure functions
+// picker: how the page states cost, timing and the ranker. Pure functions
 // so web/test can check the wording.
 
 export interface MetaLike {
@@ -45,7 +45,7 @@ export function fullAnswerFailure(msg: string, haveQuick: boolean): string {
 /** Report a failed full answer, unless this request was superseded. The
  *  preview gets a bounded moment to land first; the abort signal is checked
  *  again after that wait, so an older request that fails late never writes
- *  its error over a newer request's answer (PK-D7 review). */
+ *  its error over a newer request's answer (picker review). */
 export async function reportFullAnswerFailure(opts: {
   error: unknown;
   signal: AbortSignal;

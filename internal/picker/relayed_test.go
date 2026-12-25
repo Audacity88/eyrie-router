@@ -90,11 +90,11 @@ func TestZZRealCounts(t *testing.T) {
 		o, _ := LoadObservations([]string{ObservationsDir()}, nil)
 		return o
 	}
-	count := func(obs []Observation) (n, external, all int) {
+	count := func(obs []Observation) (n, nessie, all int) {
 		for _, o := range obs {
 			all++
-			if strings.HasPrefix(o.ID, "external:") {
-				external++
+			if strings.HasPrefix(o.ID, "nessie:") {
+				nessie++
 			}
 			if o.Model != nil {
 				n++
@@ -125,5 +125,5 @@ func TestZZRealCounts(t *testing.T) {
 			rel++
 		}
 	}
-	t.Logf("COUNTS all=%d mapped before=%d after=%d; external=%d mapped before=%d after=%d; relayed=%d", all, b, a, nes, mapped(before, "external:"), mapped(after, "external:"), rel)
+	t.Logf("COUNTS all=%d mapped before=%d after=%d; nessie=%d mapped before=%d after=%d; relayed=%d", all, b, a, nes, mapped(before, "nessie:"), mapped(after, "nessie:"), rel)
 }

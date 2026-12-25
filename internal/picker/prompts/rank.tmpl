@@ -5,7 +5,7 @@ priorities. Data:
   .Types               task types from the classifier
   .Priority            the user's stated priority (balanced = no single priority)
   .HavePlans           plans the user says they already pay for (may be empty)
-  .Audience            "team" or "operator"
+  .Audience            "team" or "dan"
   .Offerings           []offeringView (already filtered by surface/plan/model)
   .Observations        []obsView (evidence the model may quote)
   .Aggregates          []aggView (private evidence as counts only)
@@ -28,7 +28,7 @@ PROMPT>>>
 Classified as: {{join .Types ", "}}
 Their stated priority: {{.Priority}} (score all four dimensions anyway).
 {{- if .HavePlans}}
-They already have: {{join .HavePlans ", "}}. A subscription they pay for makes its offerings cost them nothing extra; reflect that in the price score. The TrueFoundry gateway is different: the team pays per token, so gateway offerings are scored on per-token cost.
+They already have: {{join .HavePlans ", "}}. A subscription they pay for makes its offerings cost them nothing extra; reflect that in the price score. A shared API gateway is different: usage is billed per token, so gateway offerings are scored on per-token cost.
 {{- else}}
 They have not said which plans they pay for.
 {{- end}}
@@ -36,7 +36,7 @@ They have not said which plans they pay for.
 ## Offerings you may pick from
 
 Only these ids are valid. Anything else is ruled out already. "status" is fixed by code: ready = usable now (a plan they have, a free plan, or installed); needs_plan = needs a subscription they may not have; needs_setup = needs an API key or install.
-"TrueFoundry gateway (team)" in their plans means they can use any API-capable offering of a model the gateway serves (see usage below) without a plan of their own.
+"API gateway (shared)" in their plans means they can use any API-capable offering of a model the gateway serves (see usage below) without a separate plan.
 Notes come from the makers' pages and carry real limits (usage caps, which plan includes what); use them in "watch_out".
 {{range .Offerings}}
 - id: {{.ID}}
@@ -67,7 +67,7 @@ Private usage, counts only (cite the id; never describe the sessions beyond thes
 {{- end}}
 {{- if .Usage}}
 
-How the team uses these models through its TrueFoundry gateway ({{.UsageWindow}}; counts and medians across all teammates, cite the id as team_usage):
+How these models perform through the configured API gateway ({{.UsageWindow}}; aggregate counts and medians, cite the id as team_usage):
 {{range .Usage}}
 [{{.ID}}] {{.Text}}
 {{- end}}
@@ -100,7 +100,7 @@ Each candidate has:
   - "team_note": what a teammate said or did themselves. refs = evidence ids whose kind is opinion, post_mortem or session (not relayed).
   - "relayed": a teammate passing on someone else's claim (news, a launch post, a benchmark they read about). refs = evidence ids marked relayed. Weaker than a team_note: it is not their own result, so never the only reason for a pick.
   - "own_data": the user's own usage. refs = [agg:private:...] ids or private evidence ids.
-  - "team_usage": the team's gateway usage numbers. refs = [usage:tfy:...] ids.
+  - "team_usage": the team's gateway usage numbers. refs = [usage:gateway:...] ids.
   - "benchmark": a published measurement. refs = evidence ids of kind benchmark that are not marked relayed.
   - "judgement": your own view or general knowledge, including anything about prices, speed, context size or privacy that the evidence above does not state. refs = [].
   A claim without an evidence id is a judgement. Never invent ids. Never put words in a teammate's mouth.

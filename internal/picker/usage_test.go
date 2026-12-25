@@ -36,14 +36,14 @@ func TestUsageAggregateAndGatewayStatus(t *testing.T) {
 	if txt := usageText("Claude Opus 5.5", m); !strings.Contains(txt, "2.0k requests by at least 40") || !strings.Contains(txt, "0.5% of requests failed") {
 		t.Errorf("usage text: %s", txt)
 	}
-	r := Request{HavePlans: []string{PlanTFY}, gateway: map[string]bool{"claude-opus-5-5": true}}
+	r := Request{HavePlans: []string{PlanGateway}, gateway: map[string]bool{"claude-opus-5-5": true}}
 	if s := Status(c.Offerings[0], r); s != "ready" {
 		t.Errorf("gateway API offering status %s", s)
 	}
 	if s := Status(c.Offerings[1], r); s != "needs_plan" {
 		t.Errorf("web offering must not be ready via the gateway: %s", s)
 	}
-	r.OnlyPlans = []string{PlanTFY}
+	r.OnlyPlans = []string{PlanGateway}
 	keep, _ := Filter(c.Offerings, r)
 	if len(keep) != 1 || keep[0].ID != "a@cli" {
 		t.Errorf("only_plans=gateway kept %+v", keep)
@@ -62,12 +62,12 @@ func TestUsageAggregateAndGatewayStatus(t *testing.T) {
 
 // TestUsageLive fetches real gateway usage (network). Gated.
 func TestUsageLive(t *testing.T) {
-	if os.Getenv("EYRIE_PICKER_TFY_LIVE") != "1" {
-		t.Skip("set EYRIE_PICKER_TFY_LIVE=1")
+	if os.Getenv("EYRIE_PICKER_Gateway_LIVE") != "1" {
+		t.Skip("set EYRIE_PICKER_Gateway_LIVE=1")
 	}
 	src := NewUsageSource(nil)
 	if src == nil {
-		t.Fatal("no TFY key")
+		t.Fatal("no Gateway key")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 	defer cancel()

@@ -156,7 +156,6 @@ func TestProbeHZC92859ff2ServerRequestDuringCancelNotSilentlyDropped(t *testing.
 }
 
 func TestZeroClawACPExecutionServerRequestCancelEvidence(t *testing.T) {
-	t.Skip("flaky (timing-dependent): see docs/KNOWN_ISSUES.md")
 	for _, resume := range []bool{false, true} {
 		for _, tc := range []struct {
 			name, outcome string

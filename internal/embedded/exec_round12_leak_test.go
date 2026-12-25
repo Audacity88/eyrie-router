@@ -13,7 +13,7 @@ import (
 	"testing"
 )
 
-// review finding and the Round 12 audit of its class: a refusal never
+// Astra 9168858 #1 and the Round 12 audit of its class: a refusal never
 // carries a config value, file contents, a symlink target or an
 // environment value. Each case plants the marker in exactly the place one
 // refusal path reads, runs exec through AgentLoop, and checks the error,
@@ -162,7 +162,7 @@ func r12LeakCases() []r12LeakCase {
 	return append(cases, r13WalkerLeakCases()...)
 }
 
-// Round 13 (review finding): the walkers that follow config, pointer
+// Round 13 (Astra e9109a9 #3): the walkers that follow config, pointer
 // files, enclosing directories and symlinks outside the workspace refuse
 // without spelling any path they resolved or derived there. Each case puts
 // the secret in an outside directory name the walker reaches and then

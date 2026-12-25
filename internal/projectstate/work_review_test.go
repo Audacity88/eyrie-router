@@ -90,7 +90,7 @@ func TestWorkApprovalRequestsPreserveItemAndRecovery(t *testing.T) {
 			_, err := f.call(actor, step+"/apply", "", apply)
 			assertWorkErr(t, err, ErrRetrySameChange)
 			f.g.store.testApplyPhase = nil
-			// Other eligible owners may ask Operator without invalidating recovery,
+			// Other eligible owners may ask Dan without invalidating recovery,
 			// including the original requester.
 			for _, actor := range []string{"other-owner", actor} {
 				f.request(actor, step+"/request", req)

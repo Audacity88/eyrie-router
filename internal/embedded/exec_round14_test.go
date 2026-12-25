@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-// Round 14 (review finding, by class): every read or exec grant outside the
+// Round 14 (Astra 5cffb53, by class): every read or exec grant outside the
 // workspace is a root-owned system root, or a Homebrew keg or link that
 // homebrewGrant resolved; never a user-owned prefix, never configuration or
 // data. sandboxReadGrants comes from the platform's own profile builder.

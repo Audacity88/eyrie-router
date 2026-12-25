@@ -22,7 +22,7 @@ func (owner legacyZeroClawOwner) matches(argv []string) bool {
 
 func TestLegacyZeroClawOwnershipArguments(t *testing.T) {
 	t.Setenv("HOME", "/tmp")
-	owner := legacyZeroClawOwnership("/tmp/.zeroclaw/config.toml", true)
+	owner := legacyZeroClawOwnership("/tmp/.config/zeroclaw/config.toml", true)
 	for _, command := range []string{"zeroclaw daemon", "/usr/bin/zeroclaw daemon", "/usr/bin/zeroclaw daemon --config-dir /tmp/.zeroclaw", "/usr/bin/zeroclaw --config-dir /tmp/.zeroclaw daemon"} {
 		if !owner.matches(strings.Fields(command)) {
 			t.Fatalf("legacy daemon missed: %s", command)
@@ -422,7 +422,7 @@ func TestLegacyZeroClawTildeConfigOwnership(t *testing.T) {
 }
 
 func TestLegacyZeroClawProcessSelectors(t *testing.T) {
-	owner := legacyZeroClawOwnership("/tmp/daemon-home/.zeroclaw/config.toml", true)
+	owner := legacyZeroClawOwnership("/tmp/daemon-home/.config/zeroclaw/config.toml", true)
 	for _, tc := range []struct {
 		name, env string
 		argv      []string
@@ -516,7 +516,7 @@ func TestLegacyZeroClawProcessSelectors(t *testing.T) {
 					kill:  func(legacyZeroClawOwner) error { running, killed = false, true; return nil },
 					start: func(bool) error { started = true; return nil },
 				}
-				err := controlDiscoveredZeroClaw(context.Background(), "/tmp/daemon-home/.zeroclaw/config.toml", true, false, action, c)
+				err := controlDiscoveredZeroClaw(context.Background(), "/tmp/daemon-home/.config/zeroclaw/config.toml", true, false, action, c)
 				blocked := tc.ambiguous || (tc.matched && action == ActionStart)
 				if (err != nil) != blocked || killed != (tc.matched && action != ActionStart) || started != (!blocked && action != ActionStop) {
 					t.Fatalf("%s: killed=%v, started=%v, err=%v", action, killed, started, err)

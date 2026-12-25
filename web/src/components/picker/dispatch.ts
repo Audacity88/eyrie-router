@@ -1,4 +1,4 @@
-// PK-D3: how a pick gets run, and where, as shown on a pick card.
+// picker: how a pick gets run, and where, as shown on a pick card.
 // Pure functions so web/test can check them without a browser.
 
 export type DispatchMode = "eyrie" | "handoff" | "manual";

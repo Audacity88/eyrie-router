@@ -7,7 +7,7 @@ import (
 )
 
 func TestFRUNSetupPreviewUnavailable(t *testing.T) {
-	want := "Quick preview needs a configured Jev endpoint (EYRIE_PICKER_JEV_URL) and TFY_API_KEY. The full ranking below still works."
+	want := "Quick preview needs a fast scorer endpoint (EYRIE_PICKER_FAST_SCORER_URL). The full ranking below still works."
 	e := &Engine{}
 	for _, path := range []string{"direct", "live", "without-live-source"} {
 		t.Run(path, func(t *testing.T) {
@@ -35,6 +35,6 @@ func TestFRUNSetupFullRankingStillWorksWithoutPreviewKey(t *testing.T) {
 	e, _ := testEngine(t, []Offering{off("model@web", "model", "web", nil, false)}, nil,
 		reply(`{"offering":"model@web",`+scores+`,"why":"A good fit.","basis":[]}`, ""))
 	if _, err := e.RecommendWithLive(context.Background(), Request{Task: "Write a Go function"}, nil, false); err != nil {
-		t.Fatalf("full ranking without Jev: %v", err)
+		t.Fatalf("full ranking without FastScorer: %v", err)
 	}
 }

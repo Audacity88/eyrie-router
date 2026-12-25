@@ -41,8 +41,8 @@ func ValidateRequest(r *Request) error {
 	if r.Audience == "" {
 		r.Audience = "team"
 	}
-	if r.Audience != "team" && r.Audience != "operator" {
-		return fmt.Errorf("audience must be team or operator")
+	if r.Audience != "team" && r.Audience != "dan" {
+		return fmt.Errorf("audience must be team or dan")
 	}
 	for _, s := range r.Surfaces {
 		if !contains(Surfaces, s) {
@@ -126,7 +126,7 @@ func Status(o Offering, r Request) string {
 		return "needs_setup"
 	}
 	have := append(append([]string{}, r.HavePlans...), r.OnlyPlans...)
-	if o.Access.API && r.gateway[o.Model.ID] && contains(have, PlanTFY) {
+	if o.Access.API && r.gateway[o.Model.ID] && contains(have, PlanGateway) {
 		return "ready"
 	}
 	if len(o.Access.Plans) > 0 {
@@ -287,7 +287,7 @@ type selection struct {
 	byID      map[string]Observation // quotable observations sent
 	aggIDs    map[string]bool
 	aggCounts map[string][3]int // agg id -> success, partial, failure
-	private   map[string]bool   // private observation ids sent with text (audience operator)
+	private   map[string]bool   // private observation ids sent with text (audience dan)
 	used      int               // observations that informed the prompt (sent + aggregated)
 	// aggConflicts: private aggregates with both successes and failures.
 	aggConflicts []Conflict
@@ -297,7 +297,7 @@ type selection struct {
 // audience (README section 2: team site quotes team + public only;
 // private shows as counts).
 func quotable(o Observation, audience string) bool {
-	if audience == "operator" {
+	if audience == "dan" {
 		return true
 	}
 	return o.Visibility == "team" || o.Visibility == "public"
@@ -495,9 +495,9 @@ func pickBenchmarks(in []cand) []Observation {
 }
 
 // passesPlansFor adds the team gateway to passesPlans: an API-capable
-// offering of a model the gateway serves passes when PlanTFY is listed.
+// offering of a model the gateway serves passes when PlanGateway is listed.
 func passesPlansFor(o Offering, r Request) bool {
-	if o.Access.API && r.gateway[o.Model.ID] && contains(r.OnlyPlans, PlanTFY) {
+	if o.Access.API && r.gateway[o.Model.ID] && contains(r.OnlyPlans, PlanGateway) {
 		return true
 	}
 	return passesPlans(o, r.OnlyPlans)

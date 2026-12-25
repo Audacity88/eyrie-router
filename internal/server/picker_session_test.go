@@ -161,7 +161,7 @@ func productionPickerFixtureState(t *testing.T) (*Server, string, pickerWorkerSe
 func pickerBootstrap(t *testing.T, s *Server) string {
 	t.Helper()
 	var launch string
-	// Replace only the OS transport so tests don't open Operator's actual browser.
+	// Replace only the OS transport so tests don't open Dan's actual browser.
 	s.pickerBrowserLaunch = func(_ context.Context, value string) error { launch = value; return nil }
 	w := pickerWorkerCall(s, "/api/picker/workers/open-session", struct{}{})
 	if w.Code != http.StatusAccepted || w.Header().Get("Set-Cookie") != "" || w.Header().Get("Cache-Control") != "no-store" {
@@ -210,7 +210,7 @@ func TestPickerSessionProductionLaunchAllowsApprovalAndDenial(t *testing.T) {
 				t.Fatalf("authenticated production %s = %d", decision, w.Code)
 			}
 			approval, err := s.pickerApprovals.Get(context.Background(), p.ApprovalID)
-			if err != nil || approval.DecidedBy != "operator" || approval.DecidedVia != approvals.ViaLocalUI {
+			if err != nil || approval.DecidedBy != "dan" || approval.DecidedVia != approvals.ViaLocalUI {
 				t.Fatal("production decision lost authenticated identity")
 			}
 			if decision == "approve" {
@@ -475,7 +475,7 @@ func TestPickerSessionRefusesChangedOrExpiredPendingRequest(t *testing.T) {
 			case "expired":
 				*now = now.Add(pickerWorkerApprovalTTL)
 			case "denied":
-				if _, err := s.pickerApprovals.Decide(context.Background(), p.ApprovalID, false, "operator", approvals.ViaLocalUI); err != nil {
+				if _, err := s.pickerApprovals.Decide(context.Background(), p.ApprovalID, false, "dan", approvals.ViaLocalUI); err != nil {
 					t.Fatal(err)
 				}
 			}

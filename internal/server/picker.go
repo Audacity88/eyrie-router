@@ -21,6 +21,46 @@ func (s *Server) registerPickerRoutes() {
 	s.mux.HandleFunc("POST /api/picker/recommend", s.handlePickerRecommend)
 	s.mux.HandleFunc("POST /api/picker/preview", s.handlePickerPreview)
 	s.mux.HandleFunc("GET /api/picker/catalog", s.handlePickerCatalog)
+	s.mux.HandleFunc("GET /api/picker/sources/{task}", s.handlePickerSources)
+	s.mux.HandleFunc("POST /api/picker/feedback/preview", s.handlePickerFeedbackPreview)
+	s.mux.HandleFunc("POST /api/picker/feedback/save", s.handlePickerFeedbackSave)
+	s.mux.HandleFunc("GET /api/picker/feedback/{answer}", s.handlePickerFeedbackList)
+}
+
+// pickerSourcesDir is swapped in tests.
+var pickerSourcesDir = picker.SourcesDir
+
+// handlePickerSources returns the task's source index (task sources): which
+// agents' native Nessie sessions and which cited evidence belong to one
+// task, with ingestion/access state and a Nessie link where permitted.
+// References only; no trace content. ?audience=dan shows Dan's own view;
+// anything else (or nothing) is the team view.
+func (s *Server) handlePickerSources(w http.ResponseWriter, r *http.Request) {
+	ts, err := picker.LoadTaskSources(pickerSourcesDir(), r.PathValue("task"))
+	// Fixed messages only: a load error's detail can name another task or
+	// quote the file, so it goes to the local log (Codex #490 P2).
+	switch {
+	case err == nil:
+	case errors.Is(err, picker.ErrNoTaskSources):
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "no source index for this task", "code": "not_found"})
+		return
+	case errors.Is(err, picker.ErrBadTaskID):
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "task id must be 1-64 letters, digits, - or _", "code": "bad_task_id"})
+		return
+	case errors.Is(err, picker.ErrBadTaskSources):
+		slog.Warn("picker: task source index rejected", "error", err)
+		writeJSON(w, http.StatusUnprocessableEntity, map[string]string{"error": "this task's source index is invalid; see the server log", "code": "invalid_index"})
+		return
+	default:
+		slog.Warn("picker: task source index unreadable", "error", err)
+		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "could not read this task's source index", "code": "read_failed"})
+		return
+	}
+	aud := "team"
+	if r.URL.Query().Get("audience") == "dan" {
+		aud = "dan"
+	}
+	writeJSON(w, http.StatusOK, picker.ProjectTaskSources(ts, aud))
 }
 
 // pickerEngine is swapped in tests.
@@ -37,7 +77,7 @@ func (s *Server) handlePickerRecommend(w http.ResponseWriter, r *http.Request) {
 	s.handlePicker(w, r, false)
 }
 
-// handlePickerPreview returns Jev's quick estimate (same request body).
+// handlePickerPreview returns the fast scorer's quick estimate (same request body).
 func (s *Server) handlePickerPreview(w http.ResponseWriter, r *http.Request) {
 	s.handlePicker(w, r, true)
 }
@@ -51,14 +91,14 @@ func (s *Server) handlePicker(w http.ResponseWriter, r *http.Request, preview bo
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "cannot read body"})
 		return
 	}
-	var req picker.Request
+	var req picker.FeedbackRecommendationRequest
 	dec := json.NewDecoder(bytes.NewReader(body))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&req); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON: " + err.Error()})
 		return
 	}
-	if err := picker.ValidateRequest(&req); err != nil {
+	if err := picker.ValidateFeedbackRecommendationRequest(&req); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
 		return
 	}
@@ -69,7 +109,7 @@ func (s *Server) handlePicker(w http.ResponseWriter, r *http.Request, preview bo
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 3*time.Minute)
 	defer cancel()
-	live, err := eng.RecommendWithLive(ctx, req, s.pickerLiveSource(), preview)
+	live, err := eng.RecommendWithLive(ctx, req.Request, s.pickerLiveSource(), preview)
 	if err != nil {
 		if picker.IsRequestError(err) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
@@ -77,7 +117,7 @@ func (s *Server) handlePicker(w http.ResponseWriter, r *http.Request, preview bo
 		}
 		if errors.Is(err, picker.ErrRankerUnavailable) {
 			// No key for the ranking model: say so plainly; the page keeps
-			// the quick estimate it already has (PK-D7).
+			// the quick estimate it already has (picker).
 			writeJSON(w, http.StatusServiceUnavailable, map[string]string{
 				"error": picker.ConfigurationHint() + " Only the quick estimate is available.",
 				"code":  "ranker_unavailable",
@@ -88,8 +128,16 @@ func (s *Server) handlePicker(w http.ResponseWriter, r *http.Request, preview bo
 		writeJSON(w, http.StatusBadGateway, map[string]string{"error": err.Error()})
 		return
 	}
+	answer := &picker.FeedbackRecommendationResponse{Response: live.Response}
+	if !preview {
+		store := &picker.FeedbackStore{Dir: pickerFeedbackDir()}
+		if err := store.RememberAnswer(req, answer); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "could not retain this answer's feedback reference"})
+			return
+		}
+	}
 	w.Header().Set("Cache-Control", "no-store")
-	writeJSON(w, http.StatusOK, pickerLiveAnswer{Response: live.Response, LiveAgents: live.LiveAgents, Offerings: live.Offerings})
+	writeJSON(w, http.StatusOK, pickerLiveAnswer{FeedbackRecommendationResponse: answer, LiveAgents: live.LiveAgents, Offerings: live.Offerings})
 }
 
 // pickerCatalogView is what the "using" popover needs: surfaces, plans,
@@ -179,8 +227,7 @@ func buildPickerCatalogView(cat *picker.Catalog) pickerCatalogView {
 		v.Plans = append(v.Plans, p)
 	}
 	sort.Strings(v.Plans)
-	// The team reaches most cloud models through its TrueFoundry gateway.
-	v.Plans = append([]string{picker.PlanTFY}, v.Plans...)
+		v.Plans = append([]string{picker.PlanGateway}, v.Plans...)
 	for _, id := range order {
 		v.Models = append(v.Models, *models[id])
 	}

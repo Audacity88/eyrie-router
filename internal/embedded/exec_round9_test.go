@@ -31,7 +31,7 @@ func r9Refused(t *testing.T, ws, gitDir, command, marker string, want ...string)
 	}
 }
 
-// review finding: git expands "%(prefix)/" to its runtime prefix and keeps
+// Astra a6f401f #1: git expands "%(prefix)/" to its runtime prefix and keeps
 // the rest, "..", included, so it can name a workspace file. Eyrie cannot
 // know which git installation a host tool runs, so a %(prefix)/ path in any
 // key that delegates (include.path, includeIf.*.path, core.hooksPath,
@@ -85,7 +85,7 @@ func TestExecPrefixConfigPathRefused(t *testing.T) {
 	})
 }
 
-// review finding: protection must not depend on the order repositories
+// Astra a6f401f #2: protection must not depend on the order repositories
 // are found in. ws/main and its linked worktree ws/wt share main's config,
 // so core.hooksPath=.githooks names main/.githooks and wt/.githooks; both
 // stay read-only whichever directory the walk reaches first.
@@ -129,7 +129,7 @@ func TestExecSharedHooksPathEveryWorktree(t *testing.T) {
 	})
 }
 
-// review finding: a read-only mount or path rule protects a path, not the
+// Astra a6f401f #3: a read-only mount or path rule protects a path, not the
 // file behind it, so a second hard link elsewhere in the workspace would
 // still write it. Any protected file (git metadata, in the workspace or
 // outside, and every file git config points to) with more than one link

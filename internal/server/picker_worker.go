@@ -272,7 +272,7 @@ func (s *Server) handlePickerWorkerDecisionUsing(w http.ResponseWriter, r *http.
 		return
 	}
 	if input.Decision == "deny" {
-		_, err = s.pickerApprovals.Decide(r.Context(), input.ApprovalID, false, "operator", approvals.ViaLocalUI)
+		_, err = s.pickerApprovals.Decide(r.Context(), input.ApprovalID, false, "dan", approvals.ViaLocalUI)
 		if err != nil {
 			writeJSON(w, http.StatusConflict, map[string]string{"error": "approval could not be denied"})
 			return
@@ -313,7 +313,7 @@ func (s *Server) handlePickerWorkerDecisionUsing(w http.ResponseWriter, r *http.
 		if err != nil || current.binding() != approval.Binding {
 			return approvals.ErrMismatch
 		}
-		if _, err := s.pickerApprovals.Decide(r.Context(), approval.ID, true, "operator", approvals.ViaLocalUI); err != nil {
+		if _, err := s.pickerApprovals.Decide(r.Context(), approval.ID, true, "dan", approvals.ViaLocalUI); err != nil {
 			return err
 		}
 		_, err = s.pickerApprovals.Consume(r.Context(), approval.ID, current.binding())

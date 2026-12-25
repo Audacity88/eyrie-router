@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// Round 15 fix cycle 3 (review finding, marker class): the macOS marker
+// Round 15 fix cycle 3 (Astra on 39a2f04, marker class): the macOS marker
 // pair lives in Eyrie's private marker directory, which no workspace may
 // contain or lie inside, on every OS (the guard is shared).
 func TestRound15MarkerDirOutsideEveryWorkspace(t *testing.T) {

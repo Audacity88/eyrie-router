@@ -6,7 +6,6 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
-const needsMake = existsSync("/usr/bin/make") ? false : "requires /usr/bin/make (see docs/KNOWN_ISSUES.md)";
 const makefile = fileURLToPath(new URL("../../Makefile", import.meta.url));
 
 function webBuild(t, { pathNode, nvmNodes = [], dependencies = true }) {
@@ -36,7 +35,7 @@ function webBuild(t, { pathNode, nvmNodes = [], dependencies = true }) {
   return { ...result, version: existsSync(marker) ? readFileSync(marker, "utf8").trim() : null, dir };
 }
 
-test("FRUNSetup web build prefers any supported PATH Node over nvm", { skip: needsMake }, (t) => {
+test("FRUNSetup web build prefers any supported PATH Node over nvm", (t) => {
   for (const pathNode of ["v22.0.0", "v23.5.0", "v24.1.0"]) {
     const result = webBuild(t, { pathNode, nvmNodes: ["v22.9.0"] });
     assert.equal(result.status, 0, result.stderr);
@@ -44,7 +43,7 @@ test("FRUNSetup web build prefers any supported PATH Node over nvm", { skip: nee
   }
 });
 
-test("FRUNSetup web build falls back to supported nvm Node for old or absent PATH Node", { skip: needsMake }, (t) => {
+test("FRUNSetup web build falls back to supported nvm Node for old or absent PATH Node", (t) => {
   for (const pathNode of ["v20.19.0", undefined]) {
     const result = webBuild(t, { pathNode, nvmNodes: ["v18.0.0", "v24.1.0"] });
     assert.equal(result.status, 0, result.stderr);
@@ -52,7 +51,7 @@ test("FRUNSetup web build falls back to supported nvm Node for old or absent PAT
   }
 });
 
-test("FRUNSetup web build rejects unsupported or absent Node before npm", { skip: needsMake }, (t) => {
+test("FRUNSetup web build rejects unsupported or absent Node before npm", (t) => {
   for (const pathNode of ["v20.19.0", undefined, "unparseable"]) {
     const result = webBuild(t, { pathNode, nvmNodes: ["v18.0.0"] });
     assert.notEqual(result.status, 0);
@@ -62,7 +61,7 @@ test("FRUNSetup web build rejects unsupported or absent Node before npm", { skip
   }
 });
 
-test("FRUNSetup web build retains dependency-free placeholder path without Node", { skip: needsMake }, (t) => {
+test("FRUNSetup web build retains dependency-free placeholder path without Node", (t) => {
   const result = webBuild(t, { dependencies: false });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /Skipping web build/);

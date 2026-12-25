@@ -23,11 +23,11 @@ type LLM interface {
 	ModelName() string
 }
 
-// ---- OpenAI-compatible chat completions (OpenRouter, TrueFoundry) ----
+// ---- OpenAI-compatible chat completions (OpenRouter, OpenAI-compatible) ----
 
 // compatLLM is a minimal OpenAI-compatible client. It exists beside
 // embedded.OpenAICompatProvider only to read the provider-reported cost
-// (OpenRouter usage.cost, TrueFoundry usage.costInUSD), which the
+// (OpenRouter usage.cost, gateway usage.costInUSD), which the
 // embedded provider drops.
 type compatLLM struct {
 	base, key, model string
@@ -165,7 +165,7 @@ func NewRanker(vault *config.KeyVault) (LLM, error) {
 		if key == "" {
 			return nil, fmt.Errorf("no OpenRouter API key in vault (Settings or OPENROUTER_API_KEY)")
 		}
-		// Default ranker: Gemini 3.8 Flash at low reasoning effort (Operator,
+		// Default ranker: Gemini 3.8 Flash at low reasoning effort (Dan,
 		// 2026-10-07: faster model). Measured on eval rows 1, 4, 9, 15:
 		// 8.5 s and $0.005 a request, against 21 s and $0.025 for
 		// anthropic/claude-sonnet-4.6, with the same top picks.
@@ -192,6 +192,26 @@ func NewRanker(vault *config.KeyVault) (LLM, error) {
 			extra["response_format"] = map[string]any{"type": "json_object"}
 		}
 		return newCompatLLM("https://openrouter.ai/api/v1", key, model, extra), nil
+	case "openai-compatible", "openai":
+		key := strings.TrimSpace(os.Getenv("EYRIE_PICKER_API_KEY"))
+		if key == "" {
+			key = strings.TrimSpace(os.Getenv("OPENAI_API_KEY"))
+		}
+		if key == "" {
+			key = vault.Get("openai")
+		}
+		if key == "" {
+			return nil, fmt.Errorf("EYRIE_COMMANDER_PROVIDER=openai-compatible requires EYRIE_PICKER_API_KEY or OPENAI_API_KEY")
+		}
+		base := strings.TrimSpace(os.Getenv("EYRIE_PICKER_BASE_URL"))
+		if base == "" {
+			base = "https://api.openai.com/v1"
+		}
+		model := "gpt-4o-mini"
+		if override != "" {
+			model = override
+		}
+		return newCompatLLM(base, key, model, nil), nil
 	default:
 		return nil, fmt.Errorf("unknown EYRIE_COMMANDER_PROVIDER=%q", os.Getenv("EYRIE_COMMANDER_PROVIDER"))
 	}
@@ -200,7 +220,7 @@ func NewRanker(vault *config.KeyVault) (LLM, error) {
 // RankerSetupHint says, for the person at the page, how to get a ranking
 // model working under the current configuration. It reads only the
 // provider choice (EYRIE_COMMANDER_PROVIDER), never a key, so it is safe to
-// show (PK-D7 review: an OpenRouter key can't fix an Anthropic setup).
+// show (an OpenRouter key cannot fix an Anthropic setup).
 func RankerSetupHint() string {
 	switch p := strings.ToLower(strings.TrimSpace(os.Getenv("EYRIE_COMMANDER_PROVIDER"))); p {
 	case "", "openrouter":
@@ -208,68 +228,77 @@ func RankerSetupHint() string {
 	case "anthropic":
 		return "No ranking model is set up: the provider is set to Anthropic, so add an Anthropic key in Settings."
 	default:
-		return "No ranking model is set up: the commander provider setting is not one the picker supports (openrouter or anthropic). Fix it in Settings."
+		return "No ranking model is set up: the commander provider setting is not one the picker supports (openrouter, anthropic, or openai-compatible). Fix it in Settings."
 	}
 }
 
-// TFY gateway (TrueFoundry), used for the cheap classifier calls.
+// Optional fast classifier and fast scorer clients.
+// Both are disabled (return nil) unless explicitly configured via env vars.
 const (
-	jevModel      = "jev-1.13.0"
-	// Jev list price (docs.typesafe.ai/models): $0.042 per Mtok input,
-	// output free. The gateway proxy does not report cost, so it is
-	// estimated from input tokens.
-	jevUSDPerMTokIn = 0.042
+	defaultFastClassifierModel = "anthropic/claude-haiku-4.5"
+	defaultFastScorerModel     = "fast-scorer-v1"
+	fastScorerUSDPerMTokIn     = 0.042
 )
 
-// NewHaiku returns Haiku 4.5 through the TrueFoundry gateway (key: vault
-// "tfy", i.e. TFY_API_KEY). Nil when no key.
-func NewHaiku(vault *config.KeyVault) LLM {
+// NewFastLLM returns a cheap OpenAI-compatible classifier LLM when configured.
+func NewFastLLM(vault *config.KeyVault) LLM {
 	if vault == nil {
 		vault = config.GetKeyVault()
 	}
-	key := vault.Get("tfy")
-	base := os.Getenv("EYRIE_TFY_BASE_URL") // OpenAI-compatible gateway base URL; no default
-	model := os.Getenv("EYRIE_TFY_MODEL")   // gateway model route; no default
-	if key == "" || base == "" || model == "" {
+	model := strings.TrimSpace(os.Getenv("EYRIE_PICKER_FAST_MODEL"))
+	if model == "" {
 		return nil
 	}
-	return newCompatLLM(base, key, model, nil)
+	if base := strings.TrimSpace(os.Getenv("EYRIE_PICKER_BASE_URL")); base != "" {
+		key := strings.TrimSpace(os.Getenv("EYRIE_PICKER_API_KEY"))
+		if key == "" {
+			key = strings.TrimSpace(os.Getenv("OPENAI_API_KEY"))
+		}
+		if key != "" {
+			return newCompatLLM(base, key, model, nil)
+		}
+	}
+	if key := vault.Get("openrouter"); key != "" {
+		return newCompatLLM("https://openrouter.ai/api/v1", key, model, nil)
+	}
+	return nil
 }
 
-// ---- Jev (TypeSafe System One) ---------------------------------------
-
-// JevClient calls TypeSafe's systemone endpoint through the TrueFoundry
-// proxy. It pins jev-1.13.0 and rejects responses naming another model
-// (team practice: aliases drift).
-type JevClient struct {
+// FastScorerClient calls an optional external fast-scoring HTTP endpoint.
+type FastScorerClient struct {
 	URL, Key string
+	Model    string
 	client   *http.Client
 }
 
-func NewJev(vault *config.KeyVault) *JevClient {
-	if vault == nil {
-		vault = config.GetKeyVault()
-	}
-	key := vault.Get("tfy")
-	url := os.Getenv("EYRIE_PICKER_JEV_URL") // endpoint URL; no default
-	if key == "" || url == "" {
+func NewFastScorer(vault *config.KeyVault) *FastScorerClient {
+	url := strings.TrimSpace(os.Getenv("EYRIE_PICKER_FAST_SCORER_URL"))
+	key := strings.TrimSpace(os.Getenv("EYRIE_PICKER_FAST_SCORER_KEY"))
+	if url == "" || key == "" {
 		return nil
 	}
-	return &JevClient{URL: url, Key: key, client: &http.Client{Timeout: 30 * time.Second}}
+	model := strings.TrimSpace(os.Getenv("EYRIE_PICKER_FAST_SCORER_MODEL"))
+	if model == "" {
+		model = defaultFastScorerModel
+	}
+	return &FastScorerClient{URL: url, Key: key, Model: model, client: &http.Client{Timeout: 30 * time.Second}}
 }
 
-type JevChoiceAnswer struct {
+type FastChoiceAnswer struct {
 	Type          string             `json:"type"`
 	Choice        string             `json:"choice"`
-	Score         *float64           `json:"score,omitempty"` // score questions: expected index 0..len(criteria)-1
+	Score         *float64           `json:"score,omitempty"`
 	Probabilities map[string]float64 `json:"probabilities"`
 	Confidence    float64            `json:"confidence"`
 }
 
-// Ask sends one state with any number of questions; returns raw answers.
-func (j *JevClient) Ask(ctx context.Context, state any, questions map[string]any) (map[string]JevChoiceAnswer, CallStat, error) {
-	st := CallStat{Model: jevModel}
-	b, _ := json.Marshal(map[string]any{"model": jevModel, "state": state, "questions": questions})
+func (j *FastScorerClient) Ask(ctx context.Context, state any, questions map[string]any) (map[string]FastChoiceAnswer, CallStat, error) {
+	model := j.Model
+	if model == "" {
+		model = defaultFastScorerModel
+	}
+	st := CallStat{Model: model}
+	b, _ := json.Marshal(map[string]any{"model": model, "state": state, "questions": questions})
 	req, err := http.NewRequestWithContext(ctx, "POST", j.URL, bytes.NewReader(b))
 	if err != nil {
 		return nil, st, err
@@ -285,24 +314,24 @@ func (j *JevClient) Ask(ctx context.Context, state any, questions map[string]any
 	defer resp.Body.Close()
 	rb, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
 	if resp.StatusCode != 200 {
-		return nil, st, fmt.Errorf("jev returned %d%s", resp.StatusCode, safeErrorCode(rb))
+		return nil, st, fmt.Errorf("fast scorer returned %d%s", resp.StatusCode, safeErrorCode(rb))
 	}
 	var out struct {
-		Model   string                     `json:"model"`
-		Answers map[string]JevChoiceAnswer `json:"answers"`
+		Model   string                      `json:"model"`
+		Answers map[string]FastChoiceAnswer `json:"answers"`
 		Usage   struct {
 			InputTokens  int `json:"input_tokens"`
 			OutputTokens int `json:"output_tokens"`
 		} `json:"usage"`
 	}
 	if err := json.Unmarshal(rb, &out); err != nil {
-		return nil, st, fmt.Errorf("parse jev response: %w", err)
+		return nil, st, fmt.Errorf("parse fast scorer response: %w", err)
 	}
-	if out.Model != jevModel {
-		return nil, st, fmt.Errorf("jev answered with another model than the pinned %s", jevModel)
+	if out.Model != "" && out.Model != model {
+		return nil, st, fmt.Errorf("fast scorer answered with another model than the pinned %s", model)
 	}
 	st.InputTokens, st.OutputTokens = out.Usage.InputTokens, out.Usage.OutputTokens
-	cost := float64(out.Usage.InputTokens) * jevUSDPerMTokIn / 1e6
+	cost := float64(out.Usage.InputTokens) * fastScorerUSDPerMTokIn / 1e6
 	st.CostUSD = &cost
 	return out.Answers, st, nil
 }

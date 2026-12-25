@@ -21,7 +21,7 @@ func (s *Server) registerRealtimeMailboxRoutes() {
 	s.mux.HandleFunc("POST /api/mailbox/agents/{agent}/messages", s.handleMailboxSend)
 }
 
-// MailboxStore shares the dashboard's store with the mailbox ingress worker.
+// MailboxStore shares the dashboard's store with the optional bridge ingress.
 func (s *Server) MailboxStore() *mailbox.Store { return s.mailboxStore }
 
 func (s *Server) mailboxIdentity(w http.ResponseWriter, r *http.Request) (string, bool) {

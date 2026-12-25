@@ -51,6 +51,7 @@ const overrides = {
   '../lib/DataContext': moduleURL('export const useData = () => ({backendPollingPaused: globalThis.__frunPolishChat.paused});'),
   '../lib/useAutoScroll': moduleURL('export const useAutoScroll = () => ({ref:{current:null}});'),
   '../lib/safeMarkdown': moduleURL('export const SafeMarkdown = () => null;'),
+  './ChiefChat': moduleURL('export default () => null;'),
 };
 async function loadComponent(path, extraOverrides = {}) {
   const url = new URL(`../src/components/${path}.tsx`, import.meta.url);

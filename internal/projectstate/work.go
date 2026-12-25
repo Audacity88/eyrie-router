@@ -43,7 +43,7 @@ func workOwner(ctx context.Context, tx *sql.Tx, actor, project, target string) e
 }
 
 // Check current owner rows inside the operation's write transaction, including
-// retries and replays. A Operator approval never substitutes for project ownership.
+// retries and replays. A Dan approval never substitutes for project ownership.
 func authorizeWorkApproval(ctx context.Context, tx *sql.Tx, actor, project, item, action string, r WorkRequest) error {
 	switch action {
 	case "merge-yes/request", "merge-yes/apply", "abort-dispatch/request", "abort-dispatch/apply":
@@ -1084,7 +1084,7 @@ func editWork(ctx context.Context, tx *sql.Tx, actor string, w *WorkItem, r Work
 		}
 		if kindChanged {
 			// A new kind adds its profile without discarding requirements from
-			// the old policy. Only a separate Operator-approved lowering may do that.
+			// the old policy. Only a separate Dan-approved lowering may do that.
 			gates = canonicalOwners(append(append([]string{}, gates...), profile(w.Kind, risky)...))
 		}
 		if risky && !contains(gates, "probe") {

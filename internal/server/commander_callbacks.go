@@ -33,7 +33,7 @@ import (
 //
 // wait=true (v0 dot step): run the exchange synchronously and return the
 // messages it produced, so the commander can reconcile in the same turn
-// instead of Operator coming back to ask what the agents said.
+// instead of Dan coming back to ask what the agents said.
 func (s *Server) sendCommanderMessageToProject(ctx context.Context, projectID, message string, wait bool, to []string, waitS int) (string, error) {
 	proj, err := s.projectStore.Get(projectID)
 	if err != nil {

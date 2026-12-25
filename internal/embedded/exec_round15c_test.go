@@ -10,7 +10,7 @@ import (
 	"testing"
 )
 
-// Round 15 fix cycle 2 (review finding, by class): no list of programs
+// Round 15 fix cycle 2 (Astra on 81f7d95, by class): no list of programs
 // that read their input as code can be complete (/usr/bin/erb passed as a
 // plain program), so a program setting is accepted only for a program on
 // the allowlist (programAllowed), judged by its name and by what it
@@ -68,7 +68,7 @@ func TestRound15ProgramAllowlist(t *testing.T) {
 	}
 }
 
-// reviewer's reproduction, through git: a filter program outside the
+// Astra's reproduction, through git: a filter program outside the
 // workspace that runs what it reads (a stand-in for erb under a name no
 // list knows, and the real /usr/bin/erb where it exists) is a live host
 // code path, and exec refuses before the command can write the file.

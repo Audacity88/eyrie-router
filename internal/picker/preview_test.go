@@ -33,7 +33,7 @@ func TestPreviewScorersAndFamily(t *testing.T) {
 	}
 }
 
-func TestPreviewWithFakeJev(t *testing.T) {
+func TestPreviewWithFakeFastScorer(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var body struct {
 			Questions map[string]any `json:"questions"`
@@ -46,12 +46,12 @@ func TestPreviewWithFakeJev(t *testing.T) {
 			ans[k] = map[string]any{"type": "score", "score": s}
 			i++
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"model": jevModel, "answers": ans})
+		_ = json.NewEncoder(w).Encode(map[string]any{"model": defaultFastScorerModel, "answers": ans})
 	}))
 	defer srv.Close()
 	offs := []Offering{off("a@web", "m-a", "web", nil, false), off("b@cli", "m-b", "cli", nil, true), off("c@web", "m-c", "web", nil, false)}
 	e, _ := testEngine(t, offs, nil)
-	e.Jev = &JevClient{URL: srv.URL, Key: "k", client: srv.Client()}
+	e.FastScorer = &FastScorerClient{URL: srv.URL, Key: "k", client: srv.Client()}
 	resp, err := e.Preview(context.Background(), Request{Task: "write a spec", Surfaces: []string{"web", "desktop", "cli", "local"}})
 	if err != nil {
 		t.Fatal(err)

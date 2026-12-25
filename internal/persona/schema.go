@@ -20,9 +20,9 @@ type Persona struct {
 	Category    string `json:"category"`    // "personal", "business", "creative", "technical"
 
 	// LLM preferences
-	PreferredModel string  `json:"preferred_model"`           // e.g. "claude-opus-4-6"
-	Temperature    float64 `json:"temperature,omitempty"`     // 0.0-1.0
-	MaxTokens      int     `json:"max_tokens,omitempty"`      // Max response length
+	PreferredModel string  `json:"preferred_model"`          // e.g. "claude-opus-4-6"
+	Temperature    float64 `json:"temperature,omitempty"`    // 0.0-1.0
+	MaxTokens      int     `json:"max_tokens,omitempty"`     // Max response length
 	ReasoningLevel string  `json:"reasoning_level,omitempty"` // "low", "medium", "high"
 
 	// Behavior
@@ -44,9 +44,9 @@ type Persona struct {
 	HierarchyRole string `json:"hierarchy_role,omitempty"`
 
 	// Status (set at runtime, not in registry)
-	Installed  bool   `json:"installed,omitempty"`
-	AgentName  string `json:"agent_name,omitempty"`  // Name of the running agent instance
-	AgentAlive bool   `json:"agent_alive,omitempty"` // Whether the agent is currently running
+	Installed   bool   `json:"installed,omitempty"`
+	AgentName   string `json:"agent_name,omitempty"`   // Name of the running agent instance
+	AgentAlive  bool   `json:"agent_alive,omitempty"`  // Whether the agent is currently running
 }
 
 // Validate checks that the Persona's fields are valid.

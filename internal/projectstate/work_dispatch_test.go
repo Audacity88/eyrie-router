@@ -115,7 +115,7 @@ func TestWorkA7g_OwnerRemovalPreservesOnlyExistingReservation(t *testing.T) {
 	f.approved()
 	f.gate("merge_yes")
 	reserved := workReserve(f, "reviewer")
-	// Exercise the real Operator-only owner-change flow after reservation commit.
+	// Exercise the real Dan-only owner-change flow after reservation commit.
 	setOwners(t, f.g, "merge", "runner")
 	before := f.unchanged()
 	_, err := f.call("runner", "merge", "", workMergeRequest(reserved, strings.Repeat("b", 40)))

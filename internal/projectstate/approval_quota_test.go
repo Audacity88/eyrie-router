@@ -42,9 +42,9 @@ func TestPendingStateApprovalClassificationDoesNotDecide(t *testing.T) {
 			// A stale pending snapshot must not classify an ended request as
 			// pending, or change the completed decision while checking it.
 			if native {
-				_, err = g.appr.DecideNative(ctx, record.ID, "deny", OperatorDecider, approvals.ViaLocalUI)
+				_, err = g.appr.DecideNative(ctx, record.ID, "deny", DanDecider, approvals.ViaLocalUI)
 			} else {
-				_, err = g.appr.Decide(ctx, record.ID, false, OperatorDecider, approvals.ViaLocalUI)
+				_, err = g.appr.Decide(ctx, record.ID, false, DanDecider, approvals.ViaLocalUI)
 			}
 			if err != nil {
 				t.Fatal(err)
@@ -130,7 +130,7 @@ func TestApprovalQuotaPerRequester(t *testing.T) {
 		if _, err := g.RequestOwnerChange(ctx, "bob", "project", "state", []string{"bob"}); err != nil {
 			t.Fatalf("other requester was limited: %v", err)
 		}
-		if _, err := g.store.CreateProject(ctx, "other", "Other project", OperatorDecider); err != nil {
+		if _, err := g.store.CreateProject(ctx, "other", "Other project", DanDecider); err != nil {
 			t.Fatal(err)
 		}
 		if _, err := g.RequestOwnerChange(ctx, "alice", "other", "state", []string{"bob"}); err != nil {
@@ -155,7 +155,7 @@ func TestApprovalQuotaPerRequester(t *testing.T) {
 				clock.mu.Lock()
 				clock.t = clock.t.Add(72*time.Hour + time.Second)
 				clock.mu.Unlock()
-			} else if _, err := g.appr.Decide(ctx, first.ID, release == "approve", OperatorDecider, approvals.ViaLocalUI); err != nil {
+			} else if _, err := g.appr.Decide(ctx, first.ID, release == "approve", DanDecider, approvals.ViaLocalUI); err != nil {
 				t.Fatal(err)
 			}
 			if _, err := g.RequestOwnerChange(ctx, "alice", "project", "state", []string{"bob"}); err != nil {

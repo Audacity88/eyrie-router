@@ -363,7 +363,7 @@ func listPersonasTool() Tool {
 func listAgentsTool(discover func(ctx context.Context) discovery.Result, projects *project.Store) Tool {
 	return Tool{
 		Name:        "list_agents",
-		Description: "List all discovered agents (frameworks and provisioned instances), with their running/stopped status and what each runs on. Returns a JSON array of {name, display_name, framework, port, alive, instance_id, model, provider, gateway, harness, host, continuity, notes}: model is the model id the agent uses; provider the provider profile or route it goes through (e.g. anthropic.tokenfix, tfy-v1); harness how Eyrie talks to it (zeroclaw-acp, zeroclaw-gateway, codex-app-server, ...); host the machine it runs on (laptop, mini, ...); continuity the persisted sessions per project (ZeroClaw ACP: status not_started|active|killed, generation, message_count, last_activity; Codex thread ids); route_configured / route_last_used say which provider and model the config names and which the agent's last request actually went through. Use to answer 'what agents are running', 'which model is X on', or before any agent-targeted action.",
+		Description: "List all discovered agents (frameworks and provisioned instances), with their running/stopped status and what each runs on. Returns a JSON array of {name, display_name, framework, port, alive, instance_id, model, provider, gateway, harness, host, continuity, notes}: model is the model id the agent uses; provider the provider profile or route it goes through (e.g. anthropic, openrouter); harness how Eyrie talks to it (zeroclaw-acp, zeroclaw-gateway, codex-app-server, ...); host the machine it runs on (laptop, mini, ...); continuity the persisted sessions per project (ZeroClaw ACP: status not_started|active|killed, generation, message_count, last_activity; Codex thread ids); route_configured / route_last_used say which provider and model the config names and which the agent's last request actually went through. Use to answer 'what agents are running', 'which model is X on', or before any agent-targeted action.",
 		Parameters: map[string]any{
 			"type":       "object",
 			"properties": map[string]any{},
@@ -917,7 +917,7 @@ func readFileTool(roots []string) Tool {
 // stringList reads a JSON array of strings from tool args, dropping
 // non-strings and blanks.
 // defaultWaitS / maxWaitS bound send_to_project wait=true per expected
-// agent. Short by default (Operator, 2026-10-06): the commander raises it for
+// agent. Short by default (Dan, 2026-10-06): the commander raises it for
 // requests that need reading or thought.
 const (
 	defaultWaitS = 30

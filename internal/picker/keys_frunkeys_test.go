@@ -14,7 +14,7 @@ import (
 
 func TestFRUNKeysRuntimeEngineUsesCurrentVault(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	for _, name := range []string{"OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "TFY_API_KEY", "EYRIE_COMMANDER_PROVIDER"} {
+	for _, name := range []string{"OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "EYRIE_PICKER_FAST_SCORER_KEY", "EYRIE_COMMANDER_PROVIDER"} {
 		t.Setenv(name, "")
 	}
 	vault, err := config.NewKeyVault()
@@ -77,7 +77,7 @@ func TestFRUNKeysConfigurationHint(t *testing.T) {
 
 func TestFRUNKeysRuntimeEnvironmentOverrides(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())
-	t.Setenv("TFY_API_KEY", "")
+	t.Setenv("EYRIE_PICKER_FAST_SCORER_KEY", "")
 	t.Setenv("EYRIE_COMMANDER_PROVIDER", "openrouter")
 	t.Setenv("OPENROUTER_API_KEY", "TESTFAKE-env-first")
 	vault, err := config.NewKeyVault()

@@ -55,11 +55,11 @@ func TestConsumeForRefusals(t *testing.T) {
 			}
 			want := ErrNotApproved
 			if state == Denied {
-				if _, err := s.Decide(ctx, r.ID, false, "operator", ViaLocalUI); err != nil {
+				if _, err := s.Decide(ctx, r.ID, false, "dan", ViaLocalUI); err != nil {
 					t.Fatal(err)
 				}
 			} else if state == Expired {
-				if _, err := s.Decide(ctx, r.ID, true, "operator", ViaLocalUI); err != nil {
+				if _, err := s.Decide(ctx, r.ID, true, "dan", ViaLocalUI); err != nil {
 					t.Fatal(err)
 				}
 				clock.advance(time.Minute)
@@ -164,7 +164,7 @@ func TestConsumeForNativeDecisionReplay(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.DecideNative(ctx, r.ID, "approve_session", "operator", ViaLocalUI); err != nil {
+	if _, err := s.DecideNative(ctx, r.ID, "approve_session", "dan", ViaLocalUI); err != nil {
 		t.Fatal(err)
 	}
 	for i := 0; i < 2; i++ {

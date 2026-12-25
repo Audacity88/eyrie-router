@@ -9,7 +9,7 @@ test("a 200 JSON answer is returned", async () => {
   assert.deepEqual(await asJSON(res(200, '{"a":1}')), { a: 1 });
 });
 
-test("a 200 that isn't JSON says the backend is down (review #581 a)", async () => {
+test("a 200 that isn't JSON says the backend is down (chief #581 a)", async () => {
   await assert.rejects(asJSON(res(200, "<!doctype html><html></html>", "text/html")), { message: BACKEND_DOWN });
   await assert.rejects(asJSON(res(200, "")), { message: BACKEND_DOWN });
 });

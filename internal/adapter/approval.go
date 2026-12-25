@@ -12,7 +12,7 @@ import (
 // pass each such request to the Approver carried in the turn's context and
 // answer the runtime with its decision, in the runtime's own vocabulary.
 // No Approver in the context means the request is declined, as before, so
-// callers that never install one (agent chat panel, briefing)
+// callers that never install one (agent chat panel, command room, briefing)
 // see no change.
 
 // Approval kinds.
@@ -32,7 +32,7 @@ const (
 	ApprovalDeny           = "deny"
 )
 
-// ApprovalRequest is one agent request for Operator's decision.
+// ApprovalRequest is one agent request for Dan's decision.
 type ApprovalRequest struct {
 	Method  string `json:"-"`
 	Target  string `json:"-"`

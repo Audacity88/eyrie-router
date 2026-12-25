@@ -12,7 +12,7 @@ import (
 )
 
 const codexMiniWrapper = `#!/bin/sh
-# Eyrie v0 spike: forward app-server stdio to the remote machine.
+# Eyrie v0 spike: forward app-server stdio to the local worker.
 exec /usr/bin/ssh -T -o RequestTTY=no -o BatchMode=yes -o ConnectTimeout=10 \
   -o ServerAliveInterval=15 -o ServerAliveCountMax=12 \
   mini '/bin/zsh -l -c "exec /opt/homebrew/bin/codex app-server"'
@@ -34,8 +34,8 @@ func TestSSHWrapperHost(t *testing.T) {
 	if h := adapter.SSHWrapperHost(write(t, filepath.Join(dir, "codex-mini"), codexMiniWrapper, 0o755)); h != "mini" {
 		t.Fatalf("wrapper host = %q, want mini", h)
 	}
-	other := "#!/bin/sh\nexec ssh -p 2222 -i ~/.ssh/k user@box.local codex app-server\n"
-	if h := adapter.SSHWrapperHost(write(t, filepath.Join(dir, "w2"), other, 0o755)); h != "user@box.local" {
+	other := "#!/bin/sh\nexec ssh -p 2222 -i ~/.ssh/k dan@box.local codex app-server\n"
+	if h := adapter.SSHWrapperHost(write(t, filepath.Join(dir, "w2"), other, 0o755)); h != "dan@box.local" {
 		t.Fatalf("host = %q", h)
 	}
 	if h := adapter.SSHWrapperHost(write(t, filepath.Join(dir, "plain"), "#!/bin/sh\nexec codex \"$@\"\n", 0o755)); h != "" {
@@ -52,10 +52,10 @@ func TestSSHWrapperHost(t *testing.T) {
 func TestCodexStatusReportsConfiguredProvider(t *testing.T) {
 	dir := t.TempDir()
 	home := filepath.Join(dir, "codex-home")
-	write(t, filepath.Join(home, "config.toml"), "model_provider = \"tfy-v1\"\nmodel = \"x\"\n[profiles.p]\nmodel_provider = \"other\"\n", 0o600)
+	write(t, filepath.Join(home, "config.toml"), "model_provider = \"gateway-v1\"\nmodel = \"x\"\n[profiles.p]\nmodel_provider = \"other\"\n", 0o600)
 	cfg := write(t, filepath.Join(dir, "config.json"), `{"model":"openai-primary/gpt-6.1-sol","codex_home":"`+home+`","binary_path":"/bin/echo"}`, 0o600)
 	st, err := adapter.NewCodexAdapter("m", "m", cfg, "").Status(context.Background())
-	if err != nil || st.Provider != "tfy-v1" || st.Model != "openai-primary/gpt-6.1-sol" || st.ProviderStatus != "" {
+	if err != nil || st.Provider != "gateway-v1" || st.Model != "openai-primary/gpt-6.1-sol" || st.ProviderStatus != "" {
 		t.Fatalf("local status = %+v, %v", st, err)
 	}
 
@@ -81,15 +81,15 @@ func TestDescribeCodexRemote(t *testing.T) {
 	cfg := write(t, filepath.Join(dir, "config.json"),
 		`{"model":"openai-primary/gpt-6.1-sol","binary_path":"`+wrapper+`","threads":{"proj-1":"thread-abc"}}`, 0o600)
 	f := &fake{}
-	f.on("mini", "model_provider = \"tfy-v1\"\nmodel = \"openai-primary/gpt-6.1-sol\"\n", nil, "/bin/sh -c", "awk")
+	f.on("mini", "model_provider = \"gateway-v1\"\nmodel = \"openai-primary/gpt-6.1-sol\"\n", nil, "/bin/sh -c", "awk")
 	s := testSource(t, f, nil)
 	in := AgentInput{
-		Agent:    adapter.DiscoveredAgent{Name: "coordinator", Framework: adapter.FrameworkCodex, ConfigPath: cfg},
+		Agent:    adapter.DiscoveredAgent{Name: "magnus", Framework: adapter.FrameworkCodex, ConfigPath: cfg},
 		Status:   &adapter.AgentStatus{Model: "openai-primary/gpt-6.1-sol"},
 		Projects: []ProjectRef{{ID: "proj-1", Name: "Eyrie v0"}},
 	}
 	info := s.DescribeAgent(context.Background(), in)
-	if info.Host != "mini" || info.Provider != "tfy-v1" || info.Harness != "codex-app-server" || info.Model != "openai-primary/gpt-6.1-sol" {
+	if info.Host != "mini" || info.Provider != "gateway-v1" || info.Harness != "codex-app-server" || info.Model != "openai-primary/gpt-6.1-sol" {
 		t.Fatalf("info = %+v", info)
 	}
 	if len(info.Continuity) != 1 || info.Continuity[0].ID != "thread-abc" || info.Continuity[0].Project != "Eyrie v0" {
@@ -200,7 +200,7 @@ func TestLastUsedRouteFromLedger(t *testing.T) {
 	write(t, filepath.Join(state, "runtime-trace.jsonl"),
 		// a tool call whose arguments mention parse_response.rs and cost_usd: must be ignored
 		`{"@timestamp":"2026-10-06T19:08:49Z","attributes":{"_file":"crates/x/tool_execution.rs","input":"grep parse_response.rs cost_usd","input_tokens":"2000","cost_usd":"0.25"},"zeroclaw":{"agent_alias":"fable","model_provider":"WRONG"}}
-{"@timestamp":"2026-10-06T19:00:01Z","attributes":{"_file":"crates/zeroclaw-runtime/src/agent/turn/parse_response.rs","input_tokens":"1000","cost_usd":"0.5"},"zeroclaw":{"agent_alias":"fable","model_provider":"anthropic.truefoundry"}}
+{"@timestamp":"2026-10-06T19:00:01Z","attributes":{"_file":"crates/zeroclaw-runtime/src/agent/turn/parse_response.rs","input_tokens":"1000","cost_usd":"0.5"},"zeroclaw":{"agent_alias":"fable","model_provider":"anthropic.gateway"}}
 {"@timestamp":"2026-10-06T19:08:50Z","attributes":{"_file":"crates/zeroclaw-runtime/src/agent/turn/parse_response.rs","input_tokens":"2000","cost_usd":"0.25000000001"},"zeroclaw":{"agent_alias":"fable","model_provider":"anthropic.tokenfix"}}
 `, 0o600)
 	r, err := lastUsedRoute(dir, "fable")
@@ -211,7 +211,7 @@ func TestLastUsedRouteFromLedger(t *testing.T) {
 		t.Fatalf("unknown alias = %+v, %v", r, err)
 	}
 	// configured vs used, through DescribeAgent
-	cfg := write(t, filepath.Join(dir, "config.toml"), "[acp]\ndefault_agent = \"fable\"\n[agents.fable]\nmodel_provider = \"anthropic.truefoundry\"\n[providers.models.anthropic.truefoundry]\nmodel = \"claude-group/claude-opus-5-5\"\n", 0o600)
+	cfg := write(t, filepath.Join(dir, "config.toml"), "[acp]\ndefault_agent = \"fable\"\n[agents.fable]\nmodel_provider = \"anthropic.gateway\"\n[providers.models.anthropic.gateway]\nmodel = \"claude-group/claude-opus-5-5\"\n", 0o600)
 	write(t, filepath.Join(dir, "data", "daemon.sock"), "", 0o600)
 	// the daemon's data dir is dir/data: move state there
 	os.MkdirAll(filepath.Join(dir, "data"), 0o700)
@@ -221,10 +221,10 @@ func TestLastUsedRouteFromLedger(t *testing.T) {
 	t.Setenv("EYRIE_ZEROCLAW_SOCKET", "")
 	info := testSource(t, &fake{}, nil).DescribeAgent(context.Background(), AgentInput{
 		Agent: adapter.DiscoveredAgent{Name: "zeroclaw", Framework: adapter.FrameworkZeroClaw, Host: "127.0.0.1", ConfigPath: cfg}})
-	if info.RouteConfigured == nil || info.RouteConfigured.Provider != "anthropic.truefoundry" || info.RouteLastUsed == nil || info.RouteLastUsed.Provider != "anthropic.tokenfix" {
+	if info.RouteConfigured == nil || info.RouteConfigured.Provider != "anthropic.gateway" || info.RouteLastUsed == nil || info.RouteLastUsed.Provider != "anthropic.tokenfix" {
 		t.Fatalf("routes = %+v / %+v", info.RouteConfigured, info.RouteLastUsed)
 	}
-	if !strings.Contains(strings.Join(info.Notes, " "), "config says anthropic.truefoundry") {
+	if !strings.Contains(strings.Join(info.Notes, " "), "config says anthropic.gateway") {
 		t.Fatalf("notes = %v", info.Notes)
 	}
 }

@@ -108,8 +108,8 @@ func TestBaseKeyMatchesBuilds(t *testing.T) {
 func TestCalibrationAndLaptopInPipeline(t *testing.T) {
 	dir := t.TempDir()
 	f := &fake{}
-	f.on("", strings.Replace(statusFixture, `"mode": "local"`, `"mode": "mini"`, 1), nil, "model-route status")
-	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "model-route check")
+	f.on("", strings.Replace(statusFixture, `"mode": "local"`, `"mode": "mini"`, 1), nil, "local-route status")
+	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "local-route check")
 	f.on("", dbFixture, nil, "llmfit --json list")
 	withCal := func(m map[string]any, quality float64) map[string]any {
 		m["estimated_tps"] = m["estimated_tps"].(float64) * 3
@@ -163,8 +163,8 @@ func TestCalibrationAndLaptopInPipeline(t *testing.T) {
 func TestProfileRequestGetsNoMiniFactor(t *testing.T) {
 	dir := t.TempDir()
 	f := &fake{}
-	f.on("", statusFixture, nil, "model-route status")
-	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "model-route check")
+	f.on("", statusFixture, nil, "local-route status")
+	f.on("", checkFixture(routeConfigFixture(t, dir)), nil, "local-route check")
 	f.on("", dbFixture, nil, "llmfit --json list")
 	f.on("", "", errors.New("exited 1: Error: --profile cannot be combined with --force-runtime yet"), "--force-runtime")
 	f.on("", fitJSON(fm("Qwen/Qwen3.5-9B", "MLX", "mlx-8bit", "Good", 70, 5.7)), nil, "--profile apple-m2-16gb", "recommend -n 100000 --no-dashboard")

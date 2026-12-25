@@ -34,39 +34,39 @@ type Classifier interface {
 	Name() string
 }
 
-// ---- Jev Choice --------------------------------------------------------
+// ---- FastScorer Choice --------------------------------------------------------
 
-// Bands for reading Jev's distribution (tuned on the example task set,
+// Bands for reading FastScorer's distribution (tuned on docs/picker/examples.md,
 // see classify_compare_test.go). The top choice always counts; another
 // type joins when it carries real probability mass.
 const (
-	jevSecondTypeMinP = 0.20
+	fastScorerSecondTypeMinP = 0.20
 )
 
-type jevClassifier struct {
-	j        *JevClient
+type fastScorerClassifier struct {
+	j        *FastScorerClient
 	question map[string]any
 }
 
-func NewJevClassifier(j *JevClient) (Classifier, error) {
+func NewFastScorerClassifier(j *FastScorerClient) (Classifier, error) {
 	if j == nil {
-		return nil, errors.New("no Jev client (TFY_API_KEY unset)")
+		return nil, errors.New("no FastScorer client (EYRIE_PICKER_FAST_SCORER_KEY unset)")
 	}
-	b, err := promptFS.ReadFile("prompts/jev_task_type.json")
+	b, err := promptFS.ReadFile("prompts/fast_scorer_task_type.json")
 	if err != nil {
 		return nil, err
 	}
 	var q map[string]any
 	if err := json.Unmarshal(b, &q); err != nil {
-		return nil, fmt.Errorf("prompts/jev_task_type.json: %w", err)
+		return nil, fmt.Errorf("prompts/fast_scorer_task_type.json: %w", err)
 	}
 	q["type"] = "choice"
-	return &jevClassifier{j: j, question: q}, nil
+	return &fastScorerClassifier{j: j, question: q}, nil
 }
 
-func (c *jevClassifier) Name() string { return "jev:" + jevModel }
+func (c *fastScorerClassifier) Name() string { return "fast-scorer:" + defaultFastScorerModel }
 
-func (c *jevClassifier) Classify(ctx context.Context, text string) ([]string, CallStat, error) {
+func (c *fastScorerClassifier) Classify(ctx context.Context, text string) ([]string, CallStat, error) {
 	a, st, err := c.answer(ctx, text)
 	if err != nil {
 		return nil, st, err
@@ -74,24 +74,24 @@ func (c *jevClassifier) Classify(ctx context.Context, text string) ([]string, Ca
 	return typesFromDistribution(a.Choice, a.Probabilities), st, nil
 }
 
-func (c *jevClassifier) answer(ctx context.Context, text string) (JevChoiceAnswer, CallStat, error) {
+func (c *fastScorerClassifier) answer(ctx context.Context, text string) (FastChoiceAnswer, CallStat, error) {
 	state := map[string]any{"request": clip(text, 60000)}
 	ans, st, err := c.j.Ask(ctx, state, map[string]any{"task_type": c.question})
 	st.Purpose = "classify"
 	if err != nil {
-		return JevChoiceAnswer{}, st, err
+		return FastChoiceAnswer{}, st, err
 	}
 	a, ok := ans["task_type"]
 	if !ok || !contains(TaskTypes, a.Choice) {
 		// Fixed text: the rejected value is model output and may echo the
 		// prompt; it is not logged (Codex #562 P2).
-		return a, st, errors.New("jev returned no usable task_type")
+		return a, st, errors.New("fast-scorer returned no usable task_type")
 	}
 	return a, st, nil
 }
 
 // typesFromDistribution: the top choice, then up to two more types whose
-// probability is at least jevSecondTypeMinP, highest first.
+// probability is at least fastScorerSecondTypeMinP, highest first.
 func typesFromDistribution(top string, p map[string]float64) []string {
 	out := []string{top}
 	type kv struct {
@@ -100,7 +100,7 @@ func typesFromDistribution(top string, p map[string]float64) []string {
 	}
 	var rest []kv
 	for k, v := range p {
-		if k != top && v >= jevSecondTypeMinP && contains(TaskTypes, k) {
+		if k != top && v >= fastScorerSecondTypeMinP && contains(TaskTypes, k) {
 			rest = append(rest, kv{k, v})
 		}
 	}

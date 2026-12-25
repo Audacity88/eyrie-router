@@ -15,7 +15,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-const copilotSupervisorArg = "--eyrie-private-copilot-supervisor"
+const copilotSupervisorArg = "--eyrie-copilot-supervisor"
 
 type copilotSupervisorNotice struct {
 	PID    int

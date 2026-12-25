@@ -14,7 +14,7 @@ func TestSSHWrapperHostCases(t *testing.T) {
 	dir := t.TempDir()
 	cases := []struct{ name, body, want string }{
 		{"codex-mini wrapper", "#!/bin/sh\n# comment mentioning ssh host\nexec /usr/bin/ssh -T -o RequestTTY=no -o BatchMode=yes -o ConnectTimeout=10 \\\n  -o ServerAliveInterval=15 -o ServerAliveCountMax=12 \\\n  mini '/bin/zsh -l -c \"exec /opt/homebrew/bin/codex app-server\"'\n", "mini"},
-		{"user@host and -p", "#!/bin/bash\nssh -p 2222 user@build-box.example codex app-server\n", "user@build-box.example"},
+		{"user@host and -p", "#!/bin/bash\nssh -p 2222 dan@build-box.example codex app-server\n", "dan@build-box.example"},
 		{"-oOption form", "#!/bin/sh\nexec ssh -oBatchMode=yes gpu1 codex\n", "gpu1"},
 		{"stderr redirection", "#!/bin/sh\nexec ssh mini codex app-server 2>/dev/null\n", "mini"},
 		{"preceding cd retains host", "#!/bin/sh\ncd /other/configs\nexec ssh -F ./ssh_config mini codex app-server\n", "mini"},
@@ -44,8 +44,8 @@ func TestSSHWrapperRouteKeepsShellWords(t *testing.T) {
 	}{
 		{"quoted -F path with a space", "#!/bin/sh\nexec ssh -T -F '/tmp/ssh config' mini codex app-server\n",
 			[]string{"-T", "-F", "/tmp/ssh config"}, "mini", ""},
-		{"double quotes and escaped space", "#!/bin/sh\nexec ssh -o \"ProxyCommand=nc %h 22\" -i ~/my\\ key \"user@mini\" codex\n",
-			[]string{"-o", "ProxyCommand=nc %h 22", "-i", "~/my key"}, "user@mini", ""},
+		{"double quotes and escaped space", "#!/bin/sh\nexec ssh -o \"ProxyCommand=nc %h 22\" -i ~/my\\ key \"user@worker-host\" codex\n",
+			[]string{"-o", "ProxyCommand=nc %h 22", "-i", "~/my key"}, "user@worker-host", ""},
 		{"attached argument", "#!/bin/sh\nexec ssh -p2222 -oBatchMode=yes mini codex\n",
 			[]string{"-p2222", "-oBatchMode=yes"}, "mini", ""},
 		{"-- before destination", "#!/bin/sh\nexec ssh -T -- mini codex\n", []string{"-T"}, "mini", ""},

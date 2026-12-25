@@ -161,11 +161,11 @@ func TestWorkA7l_FirstUseAbortApprovalRefusals(t *testing.T) {
 			f.gate("merge_yes")
 			reserved := workReserve(f, "runner")
 			a := f.request("reviewer", "abort-dispatch/request", WorkRequest{DispatchID: reserved.DispatchID})
-			decider := OperatorDecider
+			decider := DanDecider
 			if refusal == "wrong-decider-case" {
-				decider = "Operator"
+				decider = "Dan"
 			} else if refusal == "wrong-decider-ui" {
-				decider = "operator (eyrie web; account confirmed)"
+				decider = "dan (eyrie web; account confirmed)"
 			}
 			if _, err := f.g.appr.Decide(ctx, a.ID, true, decider, approvals.ViaLocalUI); err != nil {
 				t.Fatal(err)
@@ -200,9 +200,9 @@ func TestWorkA7c_FirstUseLowerGatesRefusals(t *testing.T) {
 			f.approved()
 			policy := WorkRequest{GatesRequired: []string{"tests", "merge_yes"}, Risky: workBool(false)}
 			a := f.request("alice", "lower-gates/request", policy)
-			decider := OperatorDecider
+			decider := DanDecider
 			if refusal == "wrong-decider" {
-				decider = "Operator"
+				decider = "Dan"
 			}
 			if _, err := f.g.appr.Decide(ctx, a.ID, true, decider, approvals.ViaLocalUI); err != nil {
 				t.Fatal(err)
@@ -235,11 +235,11 @@ func TestWorkA8_FirstUseMergeApprovalRefusals(t *testing.T) {
 			f := newWorkFixture(t)
 			f.approved()
 			a := f.request("reviewer", "merge-yes/request", WorkRequest{Submission: f.item.Submission, Head: f.item.Head, TargetBranch: f.item.TargetBranch})
-			decider := OperatorDecider
+			decider := DanDecider
 			if refusal == "wrong-decider-case" {
-				decider = "Operator"
+				decider = "Dan"
 			} else if refusal == "wrong-decider-ui" {
-				decider = "operator (eyrie web; account confirmed)"
+				decider = "dan (eyrie web; account confirmed)"
 			}
 			if _, err := f.g.appr.Decide(ctx, a.ID, true, decider, approvals.ViaLocalUI); err != nil {
 				t.Fatal(err)

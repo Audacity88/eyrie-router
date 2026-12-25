@@ -50,21 +50,21 @@ func TestNativeApprovalDurabilityAndConsumption(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Decide(ctx, r.ID, true, "operator", ViaLocalUI); !errors.Is(err, ErrOptionNotOffered) {
+	if _, err := s.Decide(ctx, r.ID, true, "dan", ViaLocalUI); !errors.Is(err, ErrOptionNotOffered) {
 		t.Fatalf("boolean decision = %v", err)
 	}
-	for _, via := range []Via{"chat", "agent", "remote", ""} {
-		if _, err := s.DecideNative(ctx, r.ID, "approve", "operator", via); !errors.Is(err, ErrUntrustedVia) {
+	for _, via := range []Via{"chat", "chief", "bridge", ""} {
+		if _, err := s.DecideNative(ctx, r.ID, "approve", "dan", via); !errors.Is(err, ErrUntrustedVia) {
 			t.Fatalf("via %s = %v", via, err)
 		}
 	}
-	if _, err := s.DecideNative(ctx, r.ID, "always", "operator", ViaLocalUI); !errors.Is(err, ErrOptionNotOffered) {
+	if _, err := s.DecideNative(ctx, r.ID, "always", "dan", ViaLocalUI); !errors.Is(err, ErrOptionNotOffered) {
 		t.Fatal(err)
 	}
-	if _, err := s.DecideNative(ctx, r.ID, "approve_session", "operator", ViaLocalUI); err != nil {
+	if _, err := s.DecideNative(ctx, r.ID, "approve_session", "dan", ViaLocalUI); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.DecideNative(ctx, r.ID, "deny", "operator", ViaLocalUI); !errors.Is(err, ErrNotPending) {
+	if _, err := s.DecideNative(ctx, r.ID, "deny", "dan", ViaLocalUI); !errors.Is(err, ErrNotPending) {
 		t.Fatalf("duplicate = %v", err)
 	}
 	// Read and race Consume through another handle, as after reopening.
@@ -117,18 +117,18 @@ func TestNativeApprovalExpiryCancelAndOptions(t *testing.T) {
 					t.Fatal(err)
 				}
 			case "cancel approved":
-				if _, err := s.DecideNative(ctx, r.ID, "approve", "operator", ViaLocalUI); err != nil {
+				if _, err := s.DecideNative(ctx, r.ID, "approve", "dan", ViaLocalUI); err != nil {
 					t.Fatal(err)
 				}
 				if err := s.Cancel(ctx, r.ID, binding()); err != nil {
 					t.Fatal(err)
 				}
 			case "deny":
-				if _, err := s.DecideNative(ctx, r.ID, "deny", "operator", ViaLocalUI); err != nil {
+				if _, err := s.DecideNative(ctx, r.ID, "deny", "dan", ViaLocalUI); err != nil {
 					t.Fatal(err)
 				}
 			case "not offered":
-				if _, err := s.DecideNative(ctx, r.ID, "approve_session", "operator", ViaLocalUI); !errors.Is(err, ErrOptionNotOffered) {
+				if _, err := s.DecideNative(ctx, r.ID, "approve_session", "dan", ViaLocalUI); !errors.Is(err, ErrOptionNotOffered) {
 					t.Fatal(err)
 				}
 			}

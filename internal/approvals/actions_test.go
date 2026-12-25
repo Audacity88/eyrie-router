@@ -24,7 +24,7 @@ func TestActionRecordsSnapshotsDoNotTakeWriteLocks(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := writer.Decide(ctx, row.Request.ID, true, "Operator", ViaLocalUI); err != nil {
+		if _, err := writer.Decide(ctx, row.Request.ID, true, "Dan", ViaLocalUI); err != nil {
 			t.Fatal(err)
 		}
 		ids = append(ids, row.Request.ID)
@@ -113,7 +113,7 @@ func TestActionRecordsConcurrentReadConsumeAndFinish(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := stores[0].Decide(ctx, row.Request.ID, true, "Operator", ViaLocalUI); err != nil {
+		if _, err := stores[0].Decide(ctx, row.Request.ID, true, "Dan", ViaLocalUI); err != nil {
 			t.Fatal(err)
 		}
 		ids = append(ids, row.Request.ID)
@@ -241,7 +241,7 @@ func TestActionRecordsConcurrentDraftRetriesAcrossStores(t *testing.T) {
 	if err := a.FinishAction(ctx, id, "delivered"); !errors.Is(err, ErrNotPending) {
 		t.Fatalf("unconsumed outcome: %v", err)
 	}
-	if _, err := a.Decide(ctx, id, true, "Operator", ViaLocalUI); err != nil {
+	if _, err := a.Decide(ctx, id, true, "Dan", ViaLocalUI); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := b.Consume(ctx, id, binding); err != nil {

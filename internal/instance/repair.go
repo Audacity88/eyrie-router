@@ -70,7 +70,7 @@ func zeroClawDaemonRunning(ctx context.Context, configPath string) (bool, error)
 // RepairZeroClaw ports the reviewed zc-instances repair sequence. It backs up
 // config and metadata, fixes a stamped pre-V3 body, delegates migration and
 // encryption to one pinned executable, and follows the migrated workspace.
-// No lifecycle actions or cleanup run here. Operator must authorize real repair.
+// No lifecycle actions or cleanup run here. Dan must authorize real repair.
 func RepairZeroClaw(ctx context.Context, store *Store, inst *Instance, opts RepairOptions) (*RepairReport, error) {
 	if store == nil || inst == nil {
 		return nil, errors.New("repair requires an instance store and instance")

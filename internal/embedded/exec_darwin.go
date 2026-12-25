@@ -177,7 +177,7 @@ func darwinExecProfile(workspace string, git *gitProtection, marker, denied stri
 	p.WriteString(`(allow file-read* (literal "/dev/null") (literal "/dev/zero") (literal "/dev/random") (literal "/dev/urandom"))
 (allow file-write-data (literal "/dev/null"))
 `)
-	// Round 15 (review finding): the marker pair identifies this call's
+	// Round 15 (Astra on 39a2f04): the marker pair identifies this call's
 	// processes only while the call can never see denied nor change
 	// either file. They live in Eyrie's private marker directory, which no
 	// workspace may hold or lie inside (gitsafe.ExecMarkDir); as a second

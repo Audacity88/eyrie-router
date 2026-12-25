@@ -23,9 +23,9 @@ func TestResolveProjectParticipantsPrefersAliveCaptain(t *testing.T) {
 	disc := discovery.Result{Agents: []discovery.AgentResult{
 		{Agent: adapter.DiscoveredAgent{Name: "zeroclaw", Framework: "zeroclaw", Port: 42619}, Alive: false},
 		{Agent: adapter.DiscoveredAgent{Name: "zeroclaw", DisplayName: "fable", Framework: "zeroclaw", Port: 42617}, Alive: true},
-		{Agent: adapter.DiscoveredAgent{Name: "coordinator", DisplayName: "Coordinator", Framework: "codex"}, Alive: true},
+		{Agent: adapter.DiscoveredAgent{Name: "magnus", DisplayName: "Magnus", Framework: "codex"}, Alive: true},
 	}}
-	proj := &project.Project{OrchestratorID: "zeroclaw", RoleAgentIDs: []string{"zeroclaw", "coordinator"}}
+	proj := &project.Project{OrchestratorID: "zeroclaw", RoleAgentIDs: []string{"zeroclaw", "magnus"}}
 	got := resolveProjectParticipants(proj, disc, nil)
 	if len(got) != 2 {
 		t.Fatalf("want 2 participants, got %d: %+v", len(got), got)
@@ -33,8 +33,8 @@ func TestResolveProjectParticipantsPrefersAliveCaptain(t *testing.T) {
 	if got[0].role != "captain" || got[0].agent.Port != 42617 || got[0].agent.DisplayName != "fable" {
 		t.Fatalf("captain resolved to %+v, want the live fable on 42617", got[0])
 	}
-	if got[1].name != "coordinator" || got[1].role != "talon" {
-		t.Fatalf("second participant %+v, want coordinator talon", got[1])
+	if got[1].name != "magnus" || got[1].role != "talon" {
+		t.Fatalf("second participant %+v, want magnus talon", got[1])
 	}
 }
 
@@ -72,12 +72,12 @@ func TestProjectParticipantMatchesDisplayName(t *testing.T) {
 			t.Errorf("matches(%q) = false, want true", m)
 		}
 	}
-	for _, m := range []string{"coordinator", "talon", ""} {
+	for _, m := range []string{"magnus", "talon", ""} {
 		if p.matches(m) {
 			t.Errorf("matches(%q) = true, want false", m)
 		}
 	}
-	noDisplay := projectParticipant{name: "coordinator", role: "talon"}
+	noDisplay := projectParticipant{name: "magnus", role: "talon"}
 	if noDisplay.matches("") {
 		t.Error("empty mention must not match an empty display name")
 	}
@@ -86,10 +86,10 @@ func TestProjectParticipantMatchesDisplayName(t *testing.T) {
 func TestParticipantLabels(t *testing.T) {
 	parts := []projectParticipant{
 		{name: "zeroclaw", role: "captain", agent: adapter.DiscoveredAgent{DisplayName: "fable"}},
-		{name: "coordinator", role: "talon", agent: adapter.DiscoveredAgent{DisplayName: "Coordinator"}},
+		{name: "magnus", role: "talon", agent: adapter.DiscoveredAgent{DisplayName: "Magnus"}},
 	}
 	got := participantLabels(parts)
-	want := "zeroclaw (fable, captain), coordinator (talon)"
+	want := "zeroclaw (fable, captain), magnus (talon)"
 	if got != want {
 		t.Fatalf("participantLabels = %q, want %q", got, want)
 	}
@@ -110,15 +110,15 @@ func TestProjectParticipantMatchesZeroClawAliasBesideIdentityName(t *testing.T) 
 		name: "zeroclaw",
 		role: "captain",
 		agent: adapter.DiscoveredAgent{
-			Name: "zeroclaw", DisplayName: "Nova", Framework: adapter.FrameworkZeroClaw, ConfigPath: cfg,
+			Name: "zeroclaw", DisplayName: "Danya", Framework: adapter.FrameworkZeroClaw, ConfigPath: cfg,
 		},
 	}
-	for _, m := range []string{"fable", "Nova", "zeroclaw", "captain"} {
+	for _, m := range []string{"fable", "Danya", "zeroclaw", "captain"} {
 		if !p.matches(m) {
 			t.Errorf("matches(%q) = false, want true", m)
 		}
 	}
-	if got, want := participantLabels([]projectParticipant{p}), "zeroclaw (Nova, fable, captain)"; got != want {
+	if got, want := participantLabels([]projectParticipant{p}), "zeroclaw (Danya, fable, captain)"; got != want {
 		t.Errorf("participantLabels = %q, want %q", got, want)
 	}
 }
@@ -205,9 +205,9 @@ func TestExternalSenderCannotClaimDisplayNameOrAlias(t *testing.T) {
 		t.Fatal(err)
 	}
 	disc := discovery.Result{Agents: []discovery.AgentResult{{Agent: adapter.DiscoveredAgent{
-		Name: "zeroclaw", DisplayName: "nova", Framework: "zeroclaw", ConfigPath: cfg,
+		Name: "zeroclaw", DisplayName: "danya", Framework: "zeroclaw", ConfigPath: cfg,
 	}}}}
-	for _, name := range []string{"nova", "fable"} {
+	for _, name := range []string{"danya", "fable"} {
 		if err := validateExternalSender(name, &project.Project{}, disc, nil); err == nil {
 			t.Fatalf("external sender claimed %q", name)
 		}

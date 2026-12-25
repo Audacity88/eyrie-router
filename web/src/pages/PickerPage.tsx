@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "../components/picker/picker.css";
 import { reportFullAnswerFailure } from "../components/picker/meta";
 import { quickPreviewNotice } from "../components/picker/preview";
+import { SourcesPanel } from "../components/picker/SourcesPanel";
 import { answerText, newAnswerId } from "../components/picker/ask";
 import type {
   CatalogView,
@@ -11,7 +12,7 @@ import type {
 } from "../components/picker/pickerApi";
 import {
   PRIORITIES,
-  TFY_PLAN,
+  GATEWAY_PLAN,
   fetchPickerCatalog,
   preview,
   recommend,
@@ -81,7 +82,7 @@ const PRIORITY_IDS = PRIORITIES.map((p) => p.id);
 function loadPlans(): Set<string> {
   try {
     const stored = localStorage.getItem(PLANS_KEY);
-    if (stored === null) return new Set([TFY_PLAN]); // team default until changed
+    if (stored === null) return new Set([GATEWAY_PLAN]); // team default until changed
     const v = JSON.parse(stored);
     return new Set(
       Array.isArray(v) ? v.filter((x) => typeof x === "string") : [],
@@ -94,7 +95,7 @@ function loadPlans(): Set<string> {
 // Answers are cached per exact request for this browser session, so
 // switching between examples (or back) is instant. "ask again" re-runs.
 // answerId: a random id minted when an answer arrives and stored with it,
-// so a cached answer keeps its id and two answers never share one (PK-D2W).
+// so a cached answer keeps its id and two answers never share one (picker).
 type CacheEntry = { key: string; res: PickerResponse; answerId?: string };
 function loadCache(): CacheEntry[] {
   try {
@@ -144,7 +145,7 @@ function considered(catalog: CatalogView | null, req: PickerRequest) {
       only &&
       o.surface !== "local" &&
       !(o.access.plans ?? []).some((p) => only.has(p)) &&
-      !(o.access.api && only.has(TFY_PLAN))
+      !(o.access.api && only.has(GATEWAY_PLAN))
     )
       continue;
     n++;
@@ -164,14 +165,15 @@ function pickedNames(res: PickerResponse | null, tab: Priority): Set<string> {
 
 /**
  * /picker: "I want to ___ using ___, and my priority is ___".
- * Standalone demo page (no Eyrie chrome); layout from the original design mock.
- * ?audience=operator quotes private notes; ?task=&priority= prefill and run once.
- * ?send=1 offers to run agent-dispatchable picks.
+ * Standalone demo page (no Eyrie chrome); layout from docs/picker/mock.html.
+ * ?audience=dan quotes private notes; ?task=&priority= prefill and run once.
+ * ?task_id= shows that task's source index (picker) beside the results.
+ * ?send=1 offers "Export pick" on agent-dispatchable picks (picker).
  */
 export default function PickerPage() {
   const params = new URLSearchParams(window.location.search);
-  const audience: "team" | "operator" =
-    params.get("audience") === "operator" ? "operator" : "team";
+  const audience: "team" | "dan" =
+    params.get("audience") === "dan" ? "dan" : "team";
   const initialTask = params.get("task") ?? "";
   const taskId = params.get("task_id") ?? "";
   const initialPrio = (PRIORITY_IDS.find((p) => p === params.get("priority")) ??
@@ -192,7 +194,7 @@ export default function PickerPage() {
   const [tab, setTab] = useState<Priority>(initialPrio);
   const [open, setOpen] = useState<"using" | "prio" | null>(null);
   const [res, setRes] = useState<PickerResponse | null>(null);
-  const [quick, setQuick] = useState<PickerResponse | null>(null); // Jev preview while the full answer loads
+  const [quick, setQuick] = useState<PickerResponse | null>(null); // fast preview while the full answer loads
   const [fromCache, setFromCache] = useState(false);
   const [phase, setPhase] = useState<Phase | null>(null);
   const [ranker, setRanker] = useState<string>(
@@ -214,7 +216,7 @@ export default function PickerPage() {
   const cache = useRef<CacheEntry[]>(loadCache());
   const lastReq = useRef<PickerRequest | null>(null);
   // The request that produced the answer on screen (fresh or cached); the
-  // ask sends its text, not whatever is in the box now (PK-D2W).
+  // ask sends its text, not whatever is in the box now (picker).
   const [answerReq, setAnswerReq] = useState<PickerRequest | null>(null);
   const [answerId, setAnswerId] = useState<string>("");
 
@@ -284,6 +286,7 @@ export default function PickerPage() {
         models: allModels || using.models.size === 0 ? null : [...using.models],
         priority: overridePrio ?? prio,
         audience,
+        task_id: taskId || undefined,
         ...((catalog?.rankers?.length ?? 0) > 0
           ? { ranker: overrideRanker ?? ranker }
           : {}),
@@ -340,8 +343,8 @@ export default function PickerPage() {
       setRes(null);
       setFromCache(false);
       setPhase("options");
-      // Jev's quick estimate shows until the full answer lands, and stays
-      // if the full answer fails (PK-D7).
+      // fast quick estimate shows until the full answer lands, and stays
+      // if the full answer fails (picker).
       let gotQuick = false;
       const quickDone = preview(req, ac.signal)
         .then((p) => {
@@ -414,7 +417,7 @@ export default function PickerPage() {
       <main>
         <h1 className="pk-title">Model Picker</h1>
         <div className="bar">
-          Team use only. Picks come from team notes, your own data where shared,
+          Picks combine public benchmarks, catalog pricing, and optional seed opinions,
           published benchmarks, and the picker's labelled judgement.
         </div>
 
@@ -561,8 +564,10 @@ export default function PickerPage() {
             handoffText={answerText(answerReq)}
             answerId={answerId}
             taskId={taskId || undefined}
+            audience={audience}
           />
         )}
+        {taskId && <SourcesPanel taskId={taskId} audience={audience} />}
       </main>
     </div>
   );

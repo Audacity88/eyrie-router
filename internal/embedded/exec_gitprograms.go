@@ -24,7 +24,7 @@ import (
 // workspace. Everything else refuses exec. The usability cost is in the
 // threat model (provider.go, (c)).
 //
-// Round 13 (review finding): every program-valued setting, whatever its
+// Round 13 (Astra e9109a9 #2): every program-valued setting, whatever its
 // syntax (a shell command, one literal program, a helper name git
 // prefixes), goes through programSetting, and every program word in it
 // through checkProgram, the only code that adds to configRefs.progPaths
@@ -763,7 +763,7 @@ func versionStem(name string) string {
 }
 
 // programKind classifies a program by its name and by that name without a
-// trailing version (Round 15, review finding: tclsh8.5 passed as plain).
+// trailing version (Round 15, Astra on d250df1: tclsh8.5 passed as plain).
 // The resolved file is classified the same way (refuseInside), so a link
 // named like a plain program is judged by what it runs.
 func programKind(word string) int {
@@ -806,7 +806,7 @@ var editorPrograms = map[string]bool{
 
 // programRole is what host git runs a program for: what it feeds the
 // program and what the program's arguments mean there. Round 15 fix cycle
-// 3 (review finding: git-apply --unsafe-paths as a clean filter wrote
+// 3 (Astra on 39a2f04: git-apply --unsafe-paths as a clean filter wrote
 // outside the workspace; ssh-keygen -D as textconv loads git's file
 // argument as a native library) makes the allowlist a list of (program,
 // role, flags): a program is accepted only for the roles it is listed

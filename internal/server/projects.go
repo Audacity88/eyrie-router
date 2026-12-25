@@ -355,8 +355,8 @@ func (s *Server) projectChatSend(w http.ResponseWriter, r *http.Request, discove
 
 	var body struct {
 		Message string `json:"message"`
-		// Sender attributes the message to someone other than Operator, e.g. an
-		// agent outside Eyrie posting from its own session ("coordinator-desktop",
+		// Sender attributes the message to someone other than Dan, e.g. an
+		// agent outside Eyrie posting from its own session ("magnus-desktop",
 		// "fable-zerocode"). Stored with role "external". Must not collide
 		// with a project participant (see validateExternalSender).
 		Sender            string `json:"sender,omitempty"`
@@ -476,7 +476,7 @@ func findProjectParticipant(participants []projectParticipant, ref string) (int,
 // agentOwnNames are the names an agent goes by besides its Eyrie name: the
 // display name, and for ZeroClaw the agent alias Eyrie binds to (?agent=).
 // The alias is checked on its own because a top-level IDENTITY.md can set
-// a display name ("Nova") that differs from the alias ("fable").
+// a display name ("Danya") that differs from the alias ("fable").
 func agentOwnNames(a adapter.DiscoveredAgent) []string {
 	var names []string
 	if a.DisplayName != "" {

@@ -138,7 +138,7 @@ func TestExecStateDirs(t *testing.T) {
 	}
 }
 
-// Round 15 fix cycle 1 (review finding): a refusal describes the
+// Round 15 fix cycle 1 (Astra on d250df1 #2): a refusal describes the
 // marked folder only relative to the refused workspace; it never spells a
 // path outside it, and a reason that could is withheld. Detail (operator
 // CLI) keeps the full text.

@@ -19,24 +19,24 @@ type Engine struct {
 	DataDir         string
 	ObsDirs         []string
 	Ranker          LLM
-	Classifier      Classifier // primary (Jev)
+	Classifier      Classifier // primary (FastScorer)
 	Fallback        Classifier // used when the primary errors or is unsure (Haiku)
-	MinClassifyConf float64    // below this Jev confidence, ask the fallback too
+	MinClassifyConf float64    // below this FastScorer confidence, ask the fallback too
 	Now             func() time.Time
 	// rankers: per-request ranker choice (nil = e.Ranker only).
 	rankers *rankerPool
-	// Jev scores the quick preview. Nil = no preview.
-	Jev *JevClient
-	// Usage is the team's TrueFoundry gateway usage. Nil = none.
+	// FastScorer scores the quick preview. Nil = no preview.
+	FastScorer *FastScorerClient
+	// Usage is the team's API Gateway gateway usage. Nil = none.
 	Usage *UsageSource
 	// Local returns the local inventory (lane 2). Nil = catalog only.
 	Local func(ctx context.Context, taskType string, withCandidates bool) ([]byte, error)
 	// LocalTimeout bounds one inventory call (and the warm-up). Zero means
-	// DefaultLocalTimeout. An unreachable remote machine costs at most this.
+	// DefaultLocalTimeout. An unreachable local worker costs at most this.
 	LocalTimeout time.Duration
 	// RankerErr is why no ranker could be built (no key). The engine still
-	// serves the catalog and the Jev preview; Recommend returns
-	// ErrRankerUnavailable wrapping it (PK-D7).
+	// serves the catalog and the FastScorer preview; Recommend returns
+	// ErrRankerUnavailable wrapping it (picker).
 	RankerErr error
 }
 
@@ -111,15 +111,15 @@ func Default() (*Engine, error) {
 	return defaultEng, nil
 }
 
-// NewEngine wires the ranker (commander provider), Jev classifier with a
+// NewEngine wires the ranker (commander provider), FastScorer classifier with a
 // Haiku fallback, the repo data dir and ~/.eyrie/picker/observations.
 func NewEngine(vault *config.KeyVault) (*Engine, error) {
 	dir, err := DataDir()
 	if err != nil {
 		return nil, err
 	}
-	// No ranker (no key) is not fatal: the catalog and the Jev preview
-	// still work, and Recommend says what is missing (PK-D7).
+	// No ranker (no key) is not fatal: the catalog and the FastScorer preview
+	// still work, and Recommend says what is missing (picker).
 	ranker, rankerErr := NewRanker(vault)
 	if rankerErr != nil {
 		slog.Warn("picker: no ranking model; preview only", "error", rankerErr)
@@ -128,16 +128,16 @@ func NewEngine(vault *config.KeyVault) (*Engine, error) {
 	if ranker != nil {
 		e.rankers = newRankerPool(vault)
 	}
-	e.Jev = NewJev(vault)
-	if jc, err := NewJevClassifier(e.Jev); err == nil {
+	e.FastScorer = NewFastScorer(vault)
+	if jc, err := NewFastScorerClassifier(e.FastScorer); err == nil {
 		e.Classifier = jc
 	} else {
-		slog.Warn("picker: Jev classifier unavailable", "error", err)
+		slog.Warn("picker: FastScorer classifier unavailable", "error", err)
 	}
-	if h := NewHaiku(vault); h != nil {
+	if h := NewFastLLM(vault); h != nil {
 		e.Fallback = NewLLMClassifier(h)
 	} else if ranker != nil {
-		// No TFY key: classify with the ranker's provider.
+		// No Gateway key: classify with the ranker's provider.
 		e.Fallback = NewLLMClassifier(ranker)
 	}
 	if e.Classifier == nil {
@@ -216,7 +216,7 @@ func (e *Engine) observationsFor(cat *Catalog, snap *obsSnapshot) []Observation 
 // (an early error path) is treated as team too.
 func (e *Engine) project(resp *Response, req Request, snap *obsSnapshot) {
 	aud := req.Audience
-	if aud != "operator" {
+	if aud != "dan" {
 		aud = "team"
 	}
 	var private []Observation
@@ -337,7 +337,7 @@ func (e *Engine) recommend(ctx context.Context, req Request, snap *obsSnapshot) 
 	sort.Slice(usageViews, func(i, j int) bool { return usageViews[i].ID < usageViews[j].ID })
 	data["Usage"] = usageViews
 	if len(usageViews) > 0 {
-		data["UsageWindow"] = usage[strings.TrimPrefix(usageViews[0].ID, "usage:tfy:")].WindowStart + " to " + usage[strings.TrimPrefix(usageViews[0].ID, "usage:tfy:")].WindowEnd
+		data["UsageWindow"] = usage[strings.TrimPrefix(usageViews[0].ID, "usage:gateway:")].WindowStart + " to " + usage[strings.TrimPrefix(usageViews[0].ID, "usage:gateway:")].WindowEnd
 	}
 	prompt, err := render("rank.tmpl", data)
 	if err != nil {
@@ -405,13 +405,13 @@ func (e *Engine) classify(ctx context.Context, req Request) ([]string, []CallSta
 	}
 	var calls []CallStat
 	if e.Classifier != nil {
-		if jc, ok := e.Classifier.(*jevClassifier); ok {
+		if jc, ok := e.Classifier.(*fastScorerClassifier); ok {
 			a, st, err := jc.answer(ctx, text)
 			calls = append(calls, st)
 			if err == nil && a.Confidence >= e.MinClassifyConf {
 				return typesFromDistribution(a.Choice, a.Probabilities), calls, jc.Name()
 			}
-			slog.Info("picker: Jev classification not used", "error", err, "confidence", a.Confidence)
+			slog.Info("picker: FastScorer classification not used", "error", err, "confidence", a.Confidence)
 		} else {
 			types, st, err := e.Classifier.Classify(ctx, text)
 			calls = append(calls, st)
@@ -453,7 +453,7 @@ func (e *Engine) finish(resp *Response, t0 time.Time, used int) {
 			"cost_usd", fmtCost(c.CostUSD), "ms", c.LatencyMS)
 	}
 	// A total is reported only when every call was priced; otherwise the
-	// priced part is a lower bound and says so (PK-D7: unknown cost is
+	// priced part is a lower bound and says so (picker: unknown cost is
 	// labelled, never shown as a complete figure).
 	switch {
 	case priced > 0 && unpriced == 0:
@@ -670,8 +670,8 @@ func conflictModels(refs []string, sel selection) []string {
 			if p := strings.SplitN(r, ":", 4); len(p) == 4 {
 				add(p[2])
 			}
-		case strings.HasPrefix(r, "usage:tfy:"):
-			add(strings.TrimPrefix(r, "usage:tfy:"))
+		case strings.HasPrefix(r, "usage:gateway:"):
+			add(strings.TrimPrefix(r, "usage:gateway:"))
 		default:
 			if o, ok := sel.byID[r]; ok && o.Model != nil {
 				add(*o.Model)

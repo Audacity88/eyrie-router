@@ -189,6 +189,7 @@ test("pick cards offer handoff only for full answers and reset review for a new 
   const send = { text, priority: "balanced", answerId: "answer-1" };
   for (const dispatch of [{ mode: "handoff" }, { mode: "manual" }, { mode: "eyrie", adapter: "missing" }]) {
     const tree = PickCard({ ...props, send, off: { ...offering, dispatch } });
+    assert.equal(nodes(tree).filter((n) => n.type?.name === "SendToWorkbench").length, 0);
     assert.equal(nodes(tree).filter((n) => n.type === ManualHandoff).length, 1);
   }
 });

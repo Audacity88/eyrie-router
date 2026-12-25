@@ -47,7 +47,7 @@ func approved(t *testing.T, s *Store) Request {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r, err = s.Decide(ctx, r.ID, true, "operator", ViaLocalUI); err != nil {
+	if r, err = s.Decide(ctx, r.ID, true, "dan", ViaLocalUI); err != nil {
 		t.Fatal(err)
 	}
 	return r
@@ -67,7 +67,7 @@ func TestCreateGrantsNothing(t *testing.T) {
 func TestApproveThenConsumeOnce(t *testing.T) {
 	s, _, _ := open(t)
 	r := approved(t, s)
-	if r.DecidedBy != "operator" || r.DecidedVia != ViaLocalUI || r.DecidedAt.IsZero() {
+	if r.DecidedBy != "dan" || r.DecidedVia != ViaLocalUI || r.DecidedAt.IsZero() {
 		t.Fatalf("decision audit fields: %+v", r)
 	}
 	got, err := s.Consume(ctx, r.ID, binding())
@@ -82,13 +82,13 @@ func TestApproveThenConsumeOnce(t *testing.T) {
 func TestDenyNeverDispatches(t *testing.T) {
 	s, _, _ := open(t)
 	r, _ := s.Create(ctx, binding(), "stop", time.Hour)
-	if r, _ = s.Decide(ctx, r.ID, false, "operator", ViaLocalUI); r.State != Denied {
+	if r, _ = s.Decide(ctx, r.ID, false, "dan", ViaLocalUI); r.State != Denied {
 		t.Fatalf("state = %s", r.State)
 	}
 	if _, err := s.Consume(ctx, r.ID, binding()); !errors.Is(err, ErrNotApproved) {
 		t.Fatalf("consume denied: %v", err)
 	}
-	if _, err := s.Decide(ctx, r.ID, true, "operator", ViaLocalUI); !errors.Is(err, ErrNotPending) {
+	if _, err := s.Decide(ctx, r.ID, true, "dan", ViaLocalUI); !errors.Is(err, ErrNotPending) {
 		t.Fatalf("flip denied to approved: %v, want ErrNotPending", err)
 	}
 }
@@ -96,8 +96,8 @@ func TestDenyNeverDispatches(t *testing.T) {
 func TestOnlyLocalUICanDecide(t *testing.T) {
 	s, _, _ := open(t)
 	r, _ := s.Create(ctx, binding(), "stop", time.Hour)
-	for _, via := range []Via{"", "chat", "agent", "remote", "relay", "LOCAL-UI", "local-ui "} {
-		if _, err := s.Decide(ctx, r.ID, true, "operator", via); !errors.Is(err, ErrUntrustedVia) {
+	for _, via := range []Via{"", "chat", "chief", "bridge", "workbench", "LOCAL-UI", "local-ui "} {
+		if _, err := s.Decide(ctx, r.ID, true, "dan", via); !errors.Is(err, ErrUntrustedVia) {
 			t.Fatalf("via %q: %v, want ErrUntrustedVia", via, err)
 		}
 	}
@@ -110,12 +110,12 @@ func TestExpiryBeforeDecisionAndBeforeConsume(t *testing.T) {
 	s, c, _ := open(t)
 	r, _ := s.Create(ctx, binding(), "stop", time.Minute)
 	c.advance(time.Minute)
-	if _, err := s.Decide(ctx, r.ID, true, "operator", ViaLocalUI); !errors.Is(err, ErrExpired) {
+	if _, err := s.Decide(ctx, r.ID, true, "dan", ViaLocalUI); !errors.Is(err, ErrExpired) {
 		t.Fatalf("decide after expiry: %v, want ErrExpired", err)
 	}
 
 	r2, _ := s.Create(ctx, binding(), "stop", time.Minute)
-	_, _ = s.Decide(ctx, r2.ID, true, "operator", ViaLocalUI)
+	_, _ = s.Decide(ctx, r2.ID, true, "dan", ViaLocalUI)
 	c.advance(time.Minute)
 	if _, err := s.Consume(ctx, r2.ID, binding()); !errors.Is(err, ErrExpired) {
 		t.Fatalf("consume after expiry: %v, want ErrExpired", err)
@@ -213,12 +213,12 @@ func TestMalformedRecordsFailClosed(t *testing.T) {
 	s, _, _ := open(t)
 	cases := map[string]string{
 		"unknown state":          `UPDATE approvals SET state = 'granted'`,
-		"approved without UI":    `UPDATE approvals SET state = 'approved', decided_by = 'operator', decided_via = 'chat', decided_at = 1`,
+		"approved without UI":    `UPDATE approvals SET state = 'approved', decided_by = 'dan', decided_via = 'chat', decided_at = 1`,
 		"approved, no decider":   `UPDATE approvals SET state = 'approved', decided_by = '', decided_via = 'local-ui', decided_at = 1`,
 		"bad hash":               `UPDATE approvals SET payload_hash = 'x'`,
-		"consumed, no time":      `UPDATE approvals SET state = 'consumed', decided_by = 'operator', decided_via = 'local-ui', decided_at = 1, consumed_at = 0`,
-		"approved, consumed_at":  `UPDATE approvals SET state = 'approved', decided_by = 'operator', decided_via = 'local-ui', decided_at = 1, consumed_at = 5`,
-		"requested with decider": `UPDATE approvals SET decided_by = 'operator', decided_via = 'local-ui', decided_at = 1`,
+		"consumed, no time":      `UPDATE approvals SET state = 'consumed', decided_by = 'dan', decided_via = 'local-ui', decided_at = 1, consumed_at = 0`,
+		"approved, consumed_at":  `UPDATE approvals SET state = 'approved', decided_by = 'dan', decided_via = 'local-ui', decided_at = 1, consumed_at = 5`,
+		"requested with decider": `UPDATE approvals SET decided_by = 'dan', decided_via = 'local-ui', decided_at = 1`,
 		"expires before create":  `UPDATE approvals SET expires_at = created_at`,
 	}
 	for name, q := range cases {
@@ -271,7 +271,7 @@ func TestUnknownID(t *testing.T) {
 	if _, err := s.Consume(ctx, "nope", binding()); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("consume unknown: %v", err)
 	}
-	if _, err := s.Decide(ctx, "nope", true, "operator", ViaLocalUI); !errors.Is(err, ErrNotFound) {
+	if _, err := s.Decide(ctx, "nope", true, "dan", ViaLocalUI); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("decide unknown: %v", err)
 	}
 }
@@ -323,7 +323,7 @@ func TestConsumeCannotCommitAfterExpiryUsingAStaleClock(t *testing.T) {
 	b, _ := Open(path, Options{Now: c.now})
 	defer b.Close()
 	r, _ := a.Create(ctx, binding(), "stop", time.Minute)
-	_, _ = a.Decide(ctx, r.ID, true, "operator", ViaLocalUI)
+	_, _ = a.Decide(ctx, r.ID, true, "dan", ViaLocalUI)
 
 	bAcquired := make(chan struct{})
 	bFinished := make(chan struct{})

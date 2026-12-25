@@ -51,7 +51,7 @@ func openTestStore(t *testing.T) (*Store, *testClock, string) {
 func projectStore(t *testing.T) (*Store, *testClock, string) {
 	t.Helper()
 	s, c, path := openTestStore(t)
-	if _, err := s.CreateProject(ctx, "project", "A shared project", "operator"); err != nil {
+	if _, err := s.CreateProject(ctx, "project", "A shared project", "dan"); err != nil {
 		t.Fatal(err)
 	}
 	return s, c, path
@@ -251,7 +251,7 @@ func TestResolvedAndEncodedPaths(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer s.Close()
-	if _, err := s.CreateProject(ctx, "project", "Resolved", "operator"); err != nil {
+	if _, err := s.CreateProject(ctx, "project", "Resolved", "dan"); err != nil {
 		t.Fatal(err)
 	}
 	other, err := Open(filepath.Join(real, "state.db"), Options{})
@@ -273,7 +273,7 @@ func TestResolvedAndEncodedPaths(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if _, err := s.CreateProject(ctx, "test", "Filename", "operator"); err != nil {
+			if _, err := s.CreateProject(ctx, "test", "Filename", "dan"); err != nil {
 				t.Fatal(err)
 			}
 			if err := s.Close(); err != nil {
@@ -306,7 +306,7 @@ func TestDefaultPath(t *testing.T) {
 
 func TestCreateProject(t *testing.T) {
 	s, c, _ := openTestStore(t)
-	p, err := s.CreateProject(ctx, "project", "Shared project", "operator")
+	p, err := s.CreateProject(ctx, "project", "Shared project", "dan")
 	want := Project{ID: "project", Title: "Shared project", CreatedAt: c.now().UTC(), UpdatedAt: c.now().UTC()}
 	if err != nil || p != want {
 		t.Fatalf("CreateProject = %+v, %v; want %+v", p, err, want)
@@ -332,7 +332,7 @@ func TestCreateProject(t *testing.T) {
 	}
 	for _, id := range []string{"", ".hidden", "-dash", "bad space", "bad/slash", "bad\nline", "é", "a\x00b", strings.Repeat("a", 129)} {
 		t.Run(fmt.Sprintf("bad ID %q", id), func(t *testing.T) {
-			if _, err := s.CreateProject(ctx, id, "Title", "operator"); !errors.Is(err, ErrBadID) {
+			if _, err := s.CreateProject(ctx, id, "Title", "dan"); !errors.Is(err, ErrBadID) {
 				t.Fatalf("project ID: %v", err)
 			}
 			if _, err := s.CreateProject(ctx, "valid", "Title", id); !errors.Is(err, ErrBadID) {
@@ -341,17 +341,17 @@ func TestCreateProject(t *testing.T) {
 		})
 	}
 	for _, title := range []string{"", "two\nlines", "two\rlines", strings.Repeat("a", 201), strings.Repeat("é", 101)} {
-		if _, err := s.CreateProject(ctx, "valid", title, "operator"); !errors.Is(err, ErrBadTitle) {
+		if _, err := s.CreateProject(ctx, "valid", title, "dan"); !errors.Is(err, ErrBadTitle) {
 			t.Fatalf("bad title: %v", err)
 		}
 	}
-	if _, err := s.CreateProject(ctx, "invalid-title", "bad\xffUTF-8", "operator"); !errors.Is(err, ErrBadBody) {
+	if _, err := s.CreateProject(ctx, "invalid-title", "bad\xffUTF-8", "dan"); !errors.Is(err, ErrBadBody) {
 		t.Fatalf("invalid UTF-8 title: %v", err)
 	}
 	if _, err := s.Get(ctx, "invalid-title"); !errors.Is(err, ErrNotFound) {
 		t.Fatal("invalid UTF-8 title created a project")
 	}
-	if _, err := s.CreateProject(ctx, "max-title", strings.Repeat("é", 100), "operator"); err != nil {
+	if _, err := s.CreateProject(ctx, "max-title", strings.Repeat("é", 100), "dan"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -376,7 +376,7 @@ func TestUnknownProjectsAndBadReadIDs(t *testing.T) {
 		if _, _, err := s.PutSection(ctx, put); !errors.Is(err, tc.want) {
 			t.Fatalf("PutSection: %v", err)
 		}
-		if _, _, err := s.Revert(ctx, RevertRequest{ProjectID: tc.id, Section: "state", Actor: "operator", ToVersion: 1}); !errors.Is(err, tc.want) {
+		if _, _, err := s.Revert(ctx, RevertRequest{ProjectID: tc.id, Section: "state", Actor: "dan", ToVersion: 1}); !errors.Is(err, tc.want) {
 			t.Fatalf("Revert: %v", err)
 		}
 	}
@@ -429,9 +429,9 @@ func TestPutSection(t *testing.T) {
 		t.Fatalf("Pending = %+v, %v", pending, err)
 	}
 	clock.advance()
-	req.Body, req.BasedOn, req.Actor = "Next state", 1, "operator"
+	req.Body, req.BasedOn, req.Actor = "Next state", 1, "dan"
 	next, second := mustPut(t, s, req)
-	if next.Version != 2 || next.UpdatedBy != "operator" || next.UpdatedAt != clock.now().UTC() ||
+	if next.Version != 2 || next.UpdatedBy != "dan" || next.UpdatedAt != clock.now().UTC() ||
 		second.FromVersion != 1 || second.ToVersion != 2 || second.ProjectVersion != 2 || second.Seq <= change.Seq {
 		t.Fatal("second write did not advance metadata")
 	}
@@ -528,7 +528,7 @@ func TestWriteValidation(t *testing.T) {
 func TestSecretPatterns(t *testing.T) {
 	s, _, _ := projectStore(t)
 	// These are synthetic pattern matches, not credentials.
-	bodies := []string{"-----BEGIN PRIVATE KEY-----", "-----BEGIN RSA PRIVATE KEY-----",
+	bodies := []string{"-----BEGIN " + "PRIVATE KEY-----", "-----BEGIN " + "RSA PRIVATE KEY-----",
 		"AKIA" + strings.Repeat("A", 16), "sk-" + strings.Repeat("a", 20), "AIza" + strings.Repeat("a", 35)}
 	for _, prefix := range []string{"ghp_", "gho_", "ghu_", "ghs_", "ghr_"} {
 		bodies = append(bodies, prefix+strings.Repeat("a", 30))
@@ -571,7 +571,7 @@ func TestEyrieCredentialsRejectedAcrossStoredText(t *testing.T) {
 			case "revert summary":
 				_, _, err = s.Revert(ctx, RevertRequest{ProjectID: "project", Section: "state", Actor: "writer", Summary: key, ToVersion: 1})
 			case "title":
-				_, err = s.CreateProject(ctx, "another-project", key, "operator")
+				_, err = s.CreateProject(ctx, "another-project", key, "dan")
 			}
 			if !errors.Is(err, ErrSecretLike) {
 				t.Fatal("credential was not rejected as secret_like")
@@ -613,7 +613,7 @@ func TestStrandsAndSectionOrder(t *testing.T) {
 
 func TestChangesSinceAndRecent(t *testing.T) {
 	s, clock, _ := projectStore(t)
-	if _, err := s.CreateProject(ctx, "other", "Other project", "operator"); err != nil {
+	if _, err := s.CreateProject(ctx, "other", "Other project", "dan"); err != nil {
 		t.Fatal(err)
 	}
 	for i := uint64(0); i < 505; i++ {
@@ -665,14 +665,14 @@ func TestRevert(t *testing.T) {
 	one, _ := mustPut(t, s, request("state", "original", 0))
 	mustPut(t, s, request("state", "replacement", 1))
 	clock.advance()
-	req := RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "operator"}
+	req := RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "dan"}
 	section, change, err := s.Revert(ctx, req)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if section.Body != one.Body || section.Version != 3 || section.UpdatedBy != "operator" || section.UpdatedAt != clock.now().UTC() ||
+	if section.Body != one.Body || section.Version != 3 || section.UpdatedBy != "dan" || section.UpdatedAt != clock.now().UTC() ||
 		change.FromVersion != 2 || change.ToVersion != 3 || change.RevertOf != 1 || change.ProjectVersion != 3 ||
-		change.Summary != "revert to v1" || change.Actor != "operator" || change.TS != clock.now().UTC() || change.Imported {
+		change.Summary != "revert to v1" || change.Actor != "dan" || change.TS != clock.now().UTC() || change.Imported {
 		t.Fatal("revert metadata is incorrect")
 	}
 	if got := mustGet(t, s, "project"); got.Recent[0] != change || got.Sections[0] != section {
@@ -759,7 +759,7 @@ func TestTransactionRollsBackAllRows(t *testing.T) {
 			}
 			var err error
 			if revert {
-				_, _, err = s.Revert(ctx, RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "operator"})
+				_, _, err = s.Revert(ctx, RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "dan"})
 			} else {
 				_, _, err = s.PutSection(ctx, request("state", "third body excluded from errors", 2))
 			}
@@ -1005,7 +1005,7 @@ func TestReopen(t *testing.T) {
 	s, clock, path := projectStore(t)
 	mustPut(t, s, request("state", "persistent first", 0))
 	mustPut(t, s, request("state", "persistent second", 1))
-	if _, _, err := s.Revert(ctx, RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "operator"}); err != nil {
+	if _, _, err := s.Revert(ctx, RevertRequest{ProjectID: "project", Section: "state", ToVersion: 1, BasedOn: 2, Actor: "dan"}); err != nil {
 		t.Fatal(err)
 	}
 	before := mustGet(t, s, "project")

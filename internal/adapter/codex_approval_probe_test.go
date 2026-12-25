@@ -256,12 +256,12 @@ func TestProbeCodexPermissionsSummaryNamesGrantedScope(t *testing.T) {
 		name, perms, mustShow string
 	}{
 		{"project_roots subpath", `{"fileSystem":{"entries":[{"access":"write","path":{"type":"special","value":{"kind":"project_roots","subpath":"../../.."}}}]}}`, "../../.."},
-		{"unknown special path", `{"fileSystem":{"entries":[{"access":"write","path":{"type":"special","value":{"kind":"unknown","path":"/Users/example"}}}]}}`, "/Users/example"},
+		{"unknown special path", `{"fileSystem":{"entries":[{"access":"write","path":{"type":"special","value":{"kind":"unknown","path":"/home/example"}}}]}}`, "/home/example"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			raw := json.RawMessage(`{"itemId":"i3","threadId":"t","turnId":"u","startedAtMs":1,"cwd":"/w","permissions":` + tc.perms + `}`)
-			r := codexApprovalRequest("coordinator", codexMethodPermissionsApproval, raw, nil)
+			r := codexApprovalRequest("magnus", codexMethodPermissionsApproval, raw, nil)
 			resp, _ := json.Marshal(codexApprovalResponse(codexMethodPermissionsApproval, raw, ApprovalDecision{Decision: ApprovalApprove}))
 			if !strings.Contains(string(resp), tc.mustShow) {
 				t.Fatalf("precondition: approve response %s does not grant %q", resp, tc.mustShow)
@@ -279,7 +279,7 @@ func TestCodexPermissionEntriesDescribeEachScope(t *testing.T) {
   {"access":"write","path":{"type":"path","path":"/work/../outside"}},
   {"access":"read","path":{"type":"glob_pattern","pattern":"/private/**/*.txt"}},
   {"access":"deny","path":{"type":"special","value":{"kind":"root"}}},
-  {"access":"write","path":{"type":"special","value":{"kind":"unknown","path":"/Users/example","subpath":"../../.."}}},
+  {"access":"write","path":{"type":"special","value":{"kind":"unknown","path":"/home/example","subpath":"../../.."}}},
   {"access":"read","path":{"type":"future","path":"/future"}},
   {"path":{}}
  ],"globScanMaxDepth":4}}}`)
@@ -293,7 +293,7 @@ func TestCodexPermissionEntriesDescribeEachScope(t *testing.T) {
 			`write type=path path="/work/../outside"`,
 			`read type=glob_pattern pattern="/private/**/*.txt"`,
 			`deny type=special kind=root entire filesystem`,
-			`write type=special kind=unknown path="/Users/example" subpath="../../.." scope cannot be fully described`,
+			`write type=special kind=unknown path="/home/example" subpath="../../.." scope cannot be fully described`,
 			`read type=future path="/future" scope cannot be fully described`,
 			`access not specified type=unspecified scope cannot be fully described`,
 			`glob scan maximum depth: 4`,

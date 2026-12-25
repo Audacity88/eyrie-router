@@ -82,7 +82,7 @@ WHEN EXISTS (SELECT 1 FROM section_history WHERE project_id = NEW.project_id
 BEGIN SELECT RAISE(ABORT, 'projectstate: section history is immutable'); END`},
 }
 
-// SPS-2 adds mutable identity, ownership, and decision records. Their audit
+// picker adds mutable identity, ownership, and decision records. Their audit
 // history remains in the append-only v1 logs. These are also the migration DDL.
 var rightsSchemaObjects = []schemaObject{
 	{"table", "agents", "agents", `CREATE TABLE agents (
@@ -110,11 +110,11 @@ var rightsSchemaObjects = []schemaObject{
 )`},
 }
 
-// V2 is exactly v1 plus the SPS-2 objects. Never derive the frozen v1 list by
+// V2 is exactly v1 plus the picker objects. Never derive the frozen v1 list by
 // filtering this list: v1 validation must not silently inherit future edits.
 var schemaV2Objects = append(append([]schemaObject(nil), schemaV1Objects...), rightsSchemaObjects...)
 
-// FAC-QUEUE v4 migration DDL. These objects are installed only under BEGIN IMMEDIATE.
+// picker v4 migration DDL. These objects are installed only under BEGIN IMMEDIATE.
 var workSchemaObjects = []schemaObject{
 	{"table", "work_items", "work_items", `CREATE TABLE work_items (
   id TEXT PRIMARY KEY,
@@ -201,7 +201,7 @@ WHEN EXISTS (SELECT 1 FROM work_events WHERE seq = NEW.seq
 BEGIN SELECT RAISE(ABORT, 'projectstate: work events are immutable'); END`},
 }
 
-// Frozen v3 object list (FAC-WAKES notifications), retained for v3 -> v4 migration validation.
+// Frozen v3 object list (picker notifications), retained for v3 -> v4 migration validation.
 var schemaV3Objects = append(append([]schemaObject(nil), schemaV2Objects...), notificationSchemaObjects...)
 
 var schemaObjects = append(append([]schemaObject(nil), schemaV3Objects...), workSchemaObjects...)

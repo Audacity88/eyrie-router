@@ -12,7 +12,7 @@ import (
 
 // agentBinaryExists is frameworkBinaryExists with one addition for Codex:
 // when EYRIE_CODEX_BINARY is unset, the agent's own config.json may name
-// the binary (binary_path, e.g. Coordinator's ssh wrapper to the remote machine).
+// the binary (binary_path, e.g. Magnus's ssh wrapper to the Mac mini).
 // Without this a Codex instance whose runtime is only reachable through
 // its wrapper disappears from discovery unless the env var is set.
 // The env var still wins (frameworkBinaryExists checks it first).

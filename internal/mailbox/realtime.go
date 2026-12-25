@@ -22,13 +22,13 @@ const realtimeSchema = `CREATE TABLE IF NOT EXISTS connected_agents (
 
 var connectedName = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,64}$`)
 
-// DefaultPath is shared by the dashboard and the local connect action.
+// DefaultPath is shared by the dashboard, bridge and local connect action.
 func DefaultPath() (string, error) {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(home, ".eyrie", "mailbox", "mailbox.db"), nil
+	return filepath.Join(home, ".eyrie", "bridge", "mailbox.db"), nil
 }
 
 // IsRealtimeAgent identifies the reserved transport namespace, including

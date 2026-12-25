@@ -483,7 +483,7 @@ func (o *ChatOrchestrator) RunProjectChat(ctx context.Context, proj *project.Pro
 
 	// Build the message with context
 	// External posts (role "external") are labelled with their sender so the
-	// agent does not mistake them for Operator. Everything else keeps the old
+	// agent does not mistake them for Dan. Everything else keeps the old
 	// "[user]:" label, including commander-triggered messages.
 	triggerLabel := "[user]: " + message
 	if userMsg.Role == externalRole || userMsg.Role == "commander" {
